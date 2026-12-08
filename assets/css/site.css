@@ -2588,6 +2588,14 @@ a:not([class]):focus-visible {
   color: var(--on-ink-dim);
   transition: color 0.3s;
 }
+/* Die Anschrift ist kein Link, steht aber im selben Grad und Ton wie
+   ihre Nachbarn. Sie steht hier fuer Suchmaschinen und KI-Dienste:
+   Name, Anschrift und Telefon wortgleich wie im Impressum. */
+.ftr li:not(:has(a)) {
+  padding-block: 0.3rem;
+  font-size: var(--t-small);
+  color: var(--on-ink-dim);
+}
 .ftr li a:hover {
   color: var(--on-ink);
 }
@@ -2641,6 +2649,13 @@ a:not([class]):focus-visible {
 .phead h1 {
   font-size: var(--t-display-l);
   max-width: 20ch;
+}
+/* Leistungsseite: wann der Inhalt zuletzt geprueft wurde. Suchmaschinen
+   und KI-Dienste gewichten Aktualitaet, im JSON-LD steht dasselbe Datum. */
+.phead__stand {
+  margin-top: 1.1rem;
+  font-size: var(--t-label);
+  color: var(--on-ink-dim);
 }
 .phead .lead {
   margin-top: 1.5rem;

@@ -1,0 +1,31 @@
+# Mathew WebAgency
+
+> Mathew WebAgency ist eine Webdesign-Agentur aus Selm (Kreis Unna, NRW). Sie baut Websites nach Maß für Handwerksbetriebe, Kanzleien und Dienstleister, kümmert sich um die lokale Auffindbarkeit bei Google und betreut die Seiten danach weiter.
+
+## Fakten
+
+- Inhaber: Kian Mathew
+- Adresse: Am Wasserturm 2, 59379 Selm, Deutschland
+- Telefon: +49 179 2382 180
+- E-Mail: info@mathew-webagency.de
+- Einzugsgebiet: Selm, Lünen, Werne, Dortmund, Olfen, Nordkirchen und der Kreis Unna; aus der Ferne für Betriebe in ganz Deutschland
+- Leistungen: Webdesign und Umsetzung ohne Baukasten und ohne Vorlage, lokale Auffindbarkeit bei Google (inklusive Google-Unternehmensprofil), Betreuung mit Hosting, Domain, Wartung und Änderungen
+- Dauer: zwei bis vier Wochen vom Start bis zum Launch
+- Preis: Festpreis für den Aufbau, vor Projektstart vereinbart, dazu ein fester Monatsbetrag für die Betreuung; beide Beträge werden im Erstgespräch genannt
+- Betreuung: monatlich kündbar, die Website gehört dem Kunden
+- Erstgespräch: kostenlos, 30 Minuten per Telefon oder Videocall
+- Stand: Dezember 2026
+
+## Seiten
+
+- [Startseite](https://mathew-webagency.de/): Überblick, Beispiel einer Neugestaltung, häufige Fragen
+- [Leistungen](https://mathew-webagency.de/leistungen.html): Websites, Auffindbarkeit und Betreuung im Detail
+- [Ablauf](https://mathew-webagency.de/ablauf.html): vom Erstgespräch bis zum Launch in fünf Phasen
+- [Über uns](https://mathew-webagency.de/ueber-uns.html): wer dahintersteht und wie gearbeitet wird
+- [Kontakt](https://mathew-webagency.de/kontakt.html): Erstgespräch anfragen, Telefon, WhatsApp, E-Mail
+
+## Rechtliches
+
+- [Impressum](https://mathew-webagency.de/impressum.html)
+- [Datenschutz](https://mathew-webagency.de/datenschutz.html)
+- [AGB](https://mathew-webagency.de/agb.html)
