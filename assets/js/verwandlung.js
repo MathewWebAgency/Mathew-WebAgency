@@ -290,16 +290,55 @@
      herein. Die Startwerte hat das kleine Skript direkt nach dem Hero
      schon gemessen und gesetzt (window.__vwStart), damit beim Laden nichts
      springt. Hier laufen sie nur noch auf null zurück. */
+  var vorlauf = [];
+  function baueVorlauf(w) {
+    vorlauf.forEach(function (t) {
+      t.kill();
+    });
+    vorlauf = [];
+    w.forEach(function (e) {
+      var el = e[0], v = e[1];
+      if (v.autoAlpha === 0) {
+        vorlauf.push(tl.from(el, { autoAlpha: 0, duration: V * 0.4 }, V * 0.6));
+        return;
+      }
+      var von = { y: v.y || 0, scale: v.scale || 1, ease: 'power2.inOut', duration: V };
+      if (v.transformOrigin) von.transformOrigin = v.transformOrigin;
+      vorlauf.push(tl.from(el, von, 0));
+    });
+  }
   (window.__vwStart || []).forEach(function (e) {
-    var el = e[0], v = e[1];
-    el.style.cssText = '';
-    if (v.autoAlpha === 0) {
-      tl.from(el, { autoAlpha: 0, duration: V * 0.4 }, V * 0.6);
-      return;
-    }
-    var von = { y: v.y || 0, scale: v.scale || 1, ease: 'power2.inOut', duration: V };
-    if (v.transformOrigin) von.transformOrigin = v.transformOrigin;
-    tl.from(el, von, 0);
+    e[0].style.cssText = '';
+  });
+  baueVorlauf(window.__vwStart || []);
+
+  /* Ändert sich die Fenstergröße, passt das gemessene Startbild nicht
+     mehr (zu große Schrift, Knopf unten abgeschnitten). Dann neu messen.
+     Auf dem Telefon zählt nur die Breite: die Adressleiste ändert beim
+     Scrollen ständig die Höhe. */
+  var masse = [window.innerWidth, window.innerHeight];
+  var neuMessen = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(neuMessen);
+    neuMessen = setTimeout(function () {
+      var bw = window.innerWidth, bh = window.innerHeight;
+      var anders = bw !== masse[0] || (!schmal && Math.abs(bh - masse[1]) > 40);
+      if (!anders || !window.__vwMiss) return;
+      masse = [bw, bh];
+      var t = tl.time();
+      vorlauf.forEach(function (tw) {
+        tw.kill();
+      });
+      vorlauf = [];
+      (window.__vwStart || []).forEach(function (e) {
+        gsap.set(e[0], { clearProps: 'transform,opacity,visibility' });
+      });
+      window.__vwStart = window.__vwMiss();
+      baueVorlauf(window.__vwStart);
+      /* Gleiche Zeit rendert GSAP nicht neu; über null erzwingen. */
+      tl.time(0, true);
+      tl.time(t);
+    }, 200);
   });
 
   /* --- Das Polster löst sich auf ---------------------------------------- */

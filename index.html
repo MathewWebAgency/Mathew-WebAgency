@@ -485,6 +485,9 @@
     var stage = q('.vw__stage') || vw, copy = q('.vw__copy'), h1 = q('.vw__h');
     var device = q('.vw__device'), liste = q('.vw__list'), note = q('.vw__note');
     var R = function (el) { return el.getBoundingClientRect(); };
+    /* Misst das Startbild. verwandlung.js ruft das nach einer Änderung der
+       Fenstergröße erneut auf. */
+    window.__vwMiss = function () {
     var w = [];
     if (!schmal && copy) {
       var hdr = document.querySelector('.hdr');
@@ -506,6 +509,9 @@
     }
     if (liste && !schmal) w.push([liste, { autoAlpha: 0 }]);
     if (note) w.push([note, { autoAlpha: 0 }]);
+    return w;
+    };
+    var w = window.__vwMiss();
     w.forEach(function (e) {
       var el = e[0], v = e[1], st = el.style;
       if (v.autoAlpha === 0) { st.opacity = '0'; st.visibility = 'hidden'; return; }
@@ -780,6 +786,6 @@
 <script src="/assets/js/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/lenis.min.js" defer></script>
 <script src="/assets/js/site.js?v=20261218f" defer></script>
-<script src="/assets/js/verwandlung.js?v=20261218j" defer></script>
+<script src="/assets/js/verwandlung.js?v=20261218l" defer></script>
 </body>
 </html>
