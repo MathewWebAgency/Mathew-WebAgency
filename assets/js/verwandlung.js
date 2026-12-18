@@ -282,43 +282,47 @@
     gsap.set(p.firstElementChild, { xPercent: -118, skewX: 9 });
   });
 
-  /* --- Vorlauf am Rechner: Text groß in der Mitte, Fenster von rechts --- */
+  /* --- Vorlauf am Rechner: Text groß, dann wächst das Fenster von unten -
+     Der Text bleibt links an seiner Kante und oben an seiner Linie stehen
+     und wird nur kleiner; kein Schwenk. Wie groß er anfangs sein darf,
+     hängt am freien Platz bis zum unteren und rechten Rand. */
   var copy = vw.querySelector('.vw__copy');
   var buehne0 = vw.querySelector('.vw__stage') || vw;
   if (!schmal && copy) {
-    var GROSS_PC = 1.3;
     var device0 = vw.querySelector('.vw__device');
     var kopfH = vw.querySelector('.vw__h');
-    tl.from(
-      copy,
-      {
-        /* Die sichtbare Breite ist die der Überschrift, nicht die der Spalte. */
-        x: function () {
-          var b = buehne0.getBoundingClientRect();
-          var c = copy.getBoundingClientRect();
-          var breit = (kopfH ? kopfH.getBoundingClientRect().width : c.width) * GROSS_PC;
-          return b.left + b.width / 2 - breit / 2 - c.left;
-        },
-        scale: GROSS_PC,
-        transformOrigin: '0 50%',
-        ease: 'power2.inOut',
-        duration: V
-      },
-      0
-    );
     var liste = vw.querySelector('.vw__list');
+    var hdr0 = document.querySelector('.hdr');
+    /* Oben fängt der Text knapp unter dem Seitenkopf an; die Liste der
+       Beispiele ist anfangs ausgeblendet und zählt nicht mit. */
+    var hoch0 = function () {
+      var c = copy.getBoundingClientRect();
+      return liste ? liste.getBoundingClientRect().top - c.top : c.height;
+    };
+    var oben0 = function () {
+      var c = copy.getBoundingClientRect();
+      var ziel = (hdr0 ? hdr0.getBoundingClientRect().bottom : 80) + 36;
+      return Math.min(0, ziel - c.top);
+    };
+    var gross = function () {
+      var b = buehne0.getBoundingClientRect();
+      var c = copy.getBoundingClientRect();
+      var w = kopfH ? kopfH.getBoundingClientRect().width : c.width;
+      var hoch = (b.bottom - 56 - (c.top + oben0())) / hoch0();
+      var breit = (b.right - 64 - c.left) / w;
+      return Math.max(1, Math.min(1.8, hoch, breit));
+    };
+    tl.from(copy, { y: oben0, scale: gross, transformOrigin: '0 0', ease: 'power2.inOut', duration: V }, 0);
     if (liste) tl.from(liste, { autoAlpha: 0, duration: V * 0.4 }, V * 0.6);
     if (device0) {
       tl.from(
         device0,
         {
-          x: function () {
+          y: function () {
             var b = buehne0.getBoundingClientRect();
             var d = device0.getBoundingClientRect();
-            return b.right - d.left + 40;
+            return b.bottom - d.top + 24;
           },
-          rotation: 4,
-          transformOrigin: '0 100%',
           ease: 'power2.inOut',
           duration: V
         },
