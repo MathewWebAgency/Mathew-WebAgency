@@ -1985,9 +1985,13 @@ a:not([class]):focus-visible {
    Skript die Steuerung übernommen hat, setzt es .is-live. Andersherum wäre
    die Seite leer, sobald GSAP nicht lädt – die Tafeln sind ja versteckt,
    bis jemand sie schaltet. */
-.track {
+.track.band--ink {
   position: relative;
   background: var(--ink);
+  /* Die Zeitleiste ist kein .band, trägt aber dasselbe ruhige Raster wie
+     der Seitenkopf darüber, sonst bricht es direkt darunter ab. */
+  background-image: radial-gradient(circle, rgba(240, 238, 227, 0.08) 1px, transparent 1.5px);
+  background-size: 16px 16px;
   color: var(--on-ink);
 }
 .track__stage {
@@ -2674,6 +2678,10 @@ a:not([class]):focus-visible {
    hinter dem Header durch. */
 .phead {
   background: var(--ink);
+  /* Dasselbe feine Raster wie auf den Bändern, über die ganze Fläche. Das
+     Moos in den Ecken liegt darüber. */
+  background-image: radial-gradient(circle, rgba(240, 238, 227, 0.08) 1px, transparent 1.5px);
+  background-size: 16px 16px;
   color: var(--on-ink);
   padding-top: clamp(7.5rem, 16vh, 11rem);
   padding-bottom: clamp(3rem, 8vh, 5rem);
