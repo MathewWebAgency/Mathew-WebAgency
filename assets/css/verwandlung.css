@@ -316,7 +316,8 @@
 
 @media (max-width: 819px) {
   .vw {
-    --vw-len: 430svh;
+    /* 0,7 Einheiten Vorlauf mehr als am Rechner (siehe Skript). */
+    --vw-len: 490svh;
   }
   .vw__h {
     font-size: clamp(2.1rem, 9.2vw, 3.4rem);

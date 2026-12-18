@@ -42,13 +42,17 @@
   vw.classList.add('is-live');
 
   var ZEILEN = roll.children.length;
-  var F = N + 0.25;
+  var schmal = window.matchMedia('(max-width: 819px)').matches;
+  /* Auf dem Telefon steht zuerst nur die Überschrift groß im Bild. Die
+     ersten Scrollmeter verkleinern sie und holen das Fenster groß herein;
+     alles danach rückt um diesen Vorlauf V nach hinten. */
+  var V = schmal ? 0.7 : 0;
+  var F = N + 0.25 + V;
   var ENDE = F + 1.25;
   var START_URL = 'www.dein-betrieb.de';
   var urls = panes.map(function (p) {
     return p.getAttribute('data-url') || START_URL;
   });
-  var schmal = window.matchMedia('(max-width: 819px)').matches;
   var touch = window.matchMedia('(hover: none)').matches;
 
   /* Auf Touch heißt die Einladung anders. */
@@ -223,7 +227,9 @@
       if (e.isPrimary === false) return;
       benutzt = true;
       var r = canvas.getBoundingClientRect();
-      oeffne(e.clientX - r.left, e.clientY - r.top);
+      /* Im Vorlauf auf dem Telefon ist das Fenster noch verkleinert. */
+      var k = r.width ? canvas.offsetWidth / r.width : 1;
+      oeffne((e.clientX - r.left) * k, (e.clientY - r.top) * k);
     }
     canvas.addEventListener('pointermove', zeiger, { passive: true });
     canvas.addEventListener('pointerdown', zeiger, { passive: true });
@@ -276,6 +282,41 @@
     gsap.set(p.firstElementChild, { xPercent: -118, skewX: 9 });
   });
 
+  /* --- Vorlauf auf dem Telefon: Überschrift groß, dann das Fenster ------ */
+  if (V) {
+    var h1 = vw.querySelector('.vw__h');
+    var device = vw.querySelector('.vw__device');
+    var danach = [vw.querySelector('.vw__fuer'), vw.querySelector('.vw .hero__sign')].filter(Boolean);
+    var GROSS = 1.5;
+    var mehr = function () {
+      return h1 ? h1.offsetHeight * (GROSS - 1) : 0;
+    };
+    if (h1) {
+      tl.from(h1, { scale: GROSS, transformOrigin: '0 0', ease: 'power2.inOut', duration: V }, 0);
+    }
+    if (danach.length) {
+      tl.from(danach, { y: mehr, ease: 'power2.inOut', duration: V }, 0);
+    }
+    if (device) {
+      tl.from(
+        device,
+        {
+          y: function () {
+            return mehr() + device.offsetHeight * 0.42;
+          },
+          scale: 0.86,
+          transformOrigin: '50% 0',
+          ease: 'power2.inOut',
+          duration: V
+        },
+        0
+      );
+    }
+    /* Der Hinweis unten läge im Startbild über dem Fenster. */
+    var note = vw.querySelector('.vw__note');
+    if (note) tl.from(note, { autoAlpha: 0, duration: V * 0.4 }, V * 0.6);
+  }
+
   /* --- Das Polster löst sich auf ---------------------------------------- */
   var polster = { p: 0 };
   if (moos) {
@@ -289,10 +330,10 @@
           moos.scroll(polster.p);
         }
       },
-      0.05
+      V + 0.05
     );
   }
-  tl.to(roll, { yPercent: -100 / ZEILEN, ease: 'power3.inOut', duration: 0.4 }, 0.4);
+  tl.to(roll, { yPercent: -100 / ZEILEN, ease: 'power3.inOut', duration: 0.4 }, V + 0.4);
 
   /* --- Wisch je Beispiel ------------------------------------------------- */
   function wisch(k, t) {
@@ -321,7 +362,7 @@
     /* Die Zeile links rollt zur nächsten Branche. */
     tl.to(roll, { yPercent: (-100 / ZEILEN) * (k + 1), ease: 'power3.inOut', duration: 0.5 }, t + 0.06);
   }
-  for (var k = 1; k < N; k++) wisch(k, k + 0.35);
+  for (var k = 1; k < N; k++) wisch(k, k + 0.35 + V);
 
   /* --- Fächer ------------------------------------------------------------ */
   /* Auf dem Telefon ist das Fenster schmal: enger fächern, sonst ragen die
@@ -355,8 +396,8 @@
   /* --- Zustände außerhalb der Zeitleiste: Adresse, Knöpfe ---------------- */
   var szene = null;
   function setzeSzene(t) {
-    var s = t < 0.55 ? -1 : 0;
-    for (var n = 1; n < N; n++) if (t >= n + 0.66) s = n;
+    var s = t < V + 0.55 ? -1 : 0;
+    for (var n = 1; n < N; n++) if (t >= n + 0.66 + V) s = n;
     if (t >= F + 0.3) s = N;
     if (s === szene) return;
     szene = s;
@@ -414,7 +455,7 @@
   knoepfe.forEach(function (b) {
     b.addEventListener('click', function () {
       var n = +b.getAttribute('data-vw-go');
-      var t = n + 1.0;
+      var t = n + 1.0 + V;
       var y = st.start + (st.end - st.start) * (t / tl.duration());
       if (window.lenis) window.lenis.scrollTo(y, { duration: 1.2 });
       else window.scrollTo({ top: y, behavior: 'smooth' });
