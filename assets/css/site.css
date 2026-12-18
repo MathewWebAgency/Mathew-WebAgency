@@ -2574,11 +2574,42 @@ a:not([class]):focus-visible {
 /* --- Footer ----------------------------------------------------------- */
 
 .ftr {
+  position: relative;
+  isolation: isolate;
   background: var(--ink);
   color: var(--on-ink);
   padding-block: clamp(3.5rem, 8vh, 5.5rem) 2rem;
   border-top: 1px solid var(--line-ink);
   --wash: rgba(201, 213, 110, 0.24);
+}
+/* Punkteraster im Fuß: oben kaum da, nach unten langsam dichter, wie
+   Moos, das am Boden wächst. Rund um den Zeiger leuchtet es auf. */
+.ftr::before,
+.ftr::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 16px 16px;
+}
+.ftr::before {
+  background-image:
+    radial-gradient(circle, #3a5229 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgba(240, 238, 227, 0.08) 1px, transparent 1.5px);
+  background-position: 8px 8px, 0 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.35) 35%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, rgba(0, 0, 0, 0.35) 35%, #000 100%);
+}
+.ftr::after {
+  background-image: radial-gradient(circle, rgba(201, 213, 110, 0.6) 1.7px, transparent 2.3px);
+  -webkit-mask-image: radial-gradient(200px circle at var(--mx, -600px) var(--my, -600px), #000 0, rgba(0, 0, 0, 0.3) 50%, transparent 100%);
+  mask-image: radial-gradient(200px circle at var(--mx, -600px) var(--my, -600px), #000 0, rgba(0, 0, 0, 0.3) 50%, transparent 100%);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .ftr::after {
+    display: none;
+  }
 }
 .ftr__top {
   display: grid;
@@ -2713,16 +2744,23 @@ a:not([class]):focus-visible {
     radial-gradient(circle, #3a5229 1.6px, transparent 2.2px);
   background-size: 104px 104px, 16px 16px, 16px 16px;
   background-position: 52px 44px, 0 0, 8px 8px;
+  /* Die erste Ebene ist ein Verlauf nach unten, mit den Flecken
+     geschnitten: das Moos läuft vor der Kante aus, statt an ihr
+     abzureißen. */
   -webkit-mask-image:
-    radial-gradient(38% 70% at 88% 100%, #000 0, rgba(0, 0, 0, 0.55) 45%, transparent 100%),
-    radial-gradient(30% 55% at 62% 110%, rgba(0, 0, 0, 0.8) 0, transparent 100%),
+    linear-gradient(to bottom, #000 0, #000 45%, transparent 100%),
+    radial-gradient(40% 75% at 88% 72%, #000 0, rgba(0, 0, 0, 0.55) 45%, transparent 100%),
+    radial-gradient(30% 60% at 62% 82%, rgba(0, 0, 0, 0.8) 0, transparent 100%),
     radial-gradient(26% 60% at 100% 30%, rgba(0, 0, 0, 0.7) 0, transparent 100%),
-    radial-gradient(22% 40% at 40% 105%, rgba(0, 0, 0, 0.45) 0, transparent 100%);
+    radial-gradient(22% 45% at 40% 85%, rgba(0, 0, 0, 0.45) 0, transparent 100%);
+  -webkit-mask-composite: source-in, source-over, source-over, source-over;
   mask-image:
-    radial-gradient(38% 70% at 88% 100%, #000 0, rgba(0, 0, 0, 0.55) 45%, transparent 100%),
-    radial-gradient(30% 55% at 62% 110%, rgba(0, 0, 0, 0.8) 0, transparent 100%),
+    linear-gradient(to bottom, #000 0, #000 45%, transparent 100%),
+    radial-gradient(40% 75% at 88% 72%, #000 0, rgba(0, 0, 0, 0.55) 45%, transparent 100%),
+    radial-gradient(30% 60% at 62% 82%, rgba(0, 0, 0, 0.8) 0, transparent 100%),
     radial-gradient(26% 60% at 100% 30%, rgba(0, 0, 0, 0.7) 0, transparent 100%),
-    radial-gradient(22% 40% at 40% 105%, rgba(0, 0, 0, 0.45) 0, transparent 100%);
+    radial-gradient(22% 45% at 40% 85%, rgba(0, 0, 0, 0.45) 0, transparent 100%);
+  mask-composite: intersect, add, add, add;
 }
 .phead::after {
   background-image: radial-gradient(circle, rgba(201, 213, 110, 0.85) 1.9px, transparent 2.5px);
@@ -2737,8 +2775,10 @@ a:not([class]):focus-visible {
 }
 @media (max-width: 819px) {
   .phead::before {
-    -webkit-mask-image: radial-gradient(70% 55% at 90% 100%, #000 0, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
-    mask-image: radial-gradient(70% 55% at 90% 100%, #000 0, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%), radial-gradient(75% 60% at 90% 78%, #000 0, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+    -webkit-mask-composite: source-in, source-over;
+    mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%), radial-gradient(75% 60% at 90% 78%, #000 0, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+    mask-composite: intersect, add;
   }
 }
 .phead h1 {

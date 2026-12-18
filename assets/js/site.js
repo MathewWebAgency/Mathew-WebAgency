@@ -1044,7 +1044,7 @@
     document.addEventListener(
       'pointermove',
       function (e) {
-        var el = e.target.closest ? e.target.closest('.phead, .band') : null;
+        var el = e.target.closest ? e.target.closest('.phead, .band, .ftr') : null;
         if (el !== flaeche) {
           if (flaeche) {
             flaeche.style.removeProperty('--mx');
