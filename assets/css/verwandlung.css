@@ -22,6 +22,12 @@
 }
 
 .vw__stage {
+  position: relative;
+  isolation: isolate;
+  /* Der Raum färbt sich mit dem gezeigten Betrieb: ein Hauch, nie mehr. */
+  background-color: var(--paper);
+  background-color: color-mix(in srgb, var(--paper) 90%, var(--vw-tint, var(--paper)));
+  transition: background-color 0.9s var(--ease);
   display: flex;
   flex-direction: column;
   padding-top: calc(var(--hdr-h) + clamp(1.25rem, 4vh, 3rem));
@@ -32,6 +38,35 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+/* Punkteraster im Hintergrund: dieselbe Sprache wie das Moospolster, nur
+   ganz leise. Rund um den Zeiger werden die Punkte kräftiger. Beide
+   Ebenen sind reine Hintergrundbilder; das Skript setzt nur --mx/--my. */
+.vw__stage::before,
+.vw__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 18px 18px;
+  background-position: center top;
+}
+.vw__stage::before {
+  background-image: radial-gradient(circle, rgba(38, 52, 31, 0.16) 1px, transparent 1.5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 70%, transparent);
+}
+.vw__stage::after {
+  background-image: radial-gradient(circle, rgba(59, 101, 38, 0.75) 1.7px, transparent 2.3px);
+  -webkit-mask-image: radial-gradient(200px circle at var(--mx, -500px) var(--my, -500px), #000 0, rgba(0, 0, 0, 0.35) 45%, transparent 100%);
+  mask-image: radial-gradient(200px circle at var(--mx, -500px) var(--my, -500px), #000 0, rgba(0, 0, 0, 0.35) 45%, transparent 100%);
+}
+@media (hover: none) {
+  .vw__stage::after {
+    display: none;
+  }
 }
 
 /* --- Textspalte ---------------------------------------------------------- */

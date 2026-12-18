@@ -338,7 +338,7 @@
       panes[i],
       {
         xPercent: d * SPREIZ,
-        yPercent: Math.abs(d) * 4 - 2,
+        yPercent: Math.abs(d) * 4 - (schmal ? 12 : 9),
         rotation: d * 5.5,
         scale: KLEIN,
         borderRadius: 18,
@@ -361,6 +361,9 @@
     if (s === szene) return;
     szene = s;
     if (url) url.textContent = s < 0 ? START_URL : urls[Math.min(s, N - 1)];
+    var tint = s >= 0 && s < N ? panes[s].getAttribute('data-tint') : '';
+    if (tint) vw.style.setProperty('--vw-tint', tint);
+    else vw.style.removeProperty('--vw-tint');
     knoepfe.forEach(function (b) {
       var n = +b.getAttribute('data-vw-go');
       b.classList.toggle('is-on', s === N || n === s);
@@ -397,6 +400,32 @@
       else window.scrollTo({ top: y, behavior: 'smooth' });
     });
   });
+
+  /* Zeiger für das Punkteraster im Hintergrund: einmal pro Bild. */
+  var buehne = vw.querySelector('.vw__stage');
+  if (buehne && !touch) {
+    var mx = 0, my = 0, offen = false;
+    buehne.addEventListener(
+      'pointermove',
+      function (e) {
+        var r = buehne.getBoundingClientRect();
+        mx = e.clientX - r.left;
+        my = e.clientY - r.top;
+        if (offen) return;
+        offen = true;
+        requestAnimationFrame(function () {
+          offen = false;
+          buehne.style.setProperty('--mx', mx + 'px');
+          buehne.style.setProperty('--my', my + 'px');
+        });
+      },
+      { passive: true }
+    );
+    buehne.addEventListener('pointerleave', function () {
+      buehne.style.removeProperty('--mx');
+      buehne.style.removeProperty('--my');
+    });
+  }
 
   window.__vw = { tl: tl, st: st };
 
