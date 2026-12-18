@@ -371,6 +371,17 @@
     });
   }
 
+  /* Seitenkopf durchsichtig, solange die Bühne klebt. */
+  var hdr = document.querySelector('.hdr');
+  var kopfAn = null;
+  function kopf(self) {
+    if (!hdr) return;
+    var an = window.scrollY < self.end - 2;
+    if (an === kopfAn) return;
+    kopfAn = an;
+    hdr.classList.toggle('in-vw', an);
+  }
+
   var st = ScrollTrigger.create({
     trigger: vw,
     start: 'top top',
@@ -378,10 +389,13 @@
     scrub: 0.6,
     animation: tl,
     invalidateOnRefresh: true,
-    onRefresh: function () {
+    onRefresh: function (self) {
       if (moos) moos.aufbauen();
-    }
+      kopf(self);
+    },
+    onUpdate: kopf
   });
+  kopf(st);
   /* Am Ende der Glättung hängen, nicht am Scrollereignis: sonst steht die
      Adresse eine Szene hinter dem Bild. */
   tl.eventCallback('onUpdate', function () {

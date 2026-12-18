@@ -69,6 +69,16 @@
   }
 }
 
+/* Solange die Bühne klebt, läuft nichts unter dem Seitenkopf durch. Er
+   darf dann durchsichtig sein und färbt sich mit dem Raum. */
+.hdr.in-vw,
+.hdr.in-vw.is-stuck {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
 /* --- Textspalte ---------------------------------------------------------- */
 
 .vw__h {
