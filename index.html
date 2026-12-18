@@ -312,10 +312,12 @@
 
   <!-- ================================================================
        HERO – "Die Verwandlung"
-       Ein Browserfenster, mehrere Betriebe. Beim Scrollen wird aus einer
-       Vorlage nacheinander die Website einer Zahnarztpraxis, eines Cafés,
-       eines Metallbauers und eines Gutachterbüros, jede mit eigener
-       Schrift, Farbe und eigenem Aufbau. Am Ende fächern sich alle auf. Unsere Seite bleibt dabei Leinen und Moos; nur das
+       Ein Browserfenster, sechs Betriebe. Zuerst liegt ein Moospolster aus
+       Punkten über dem Fenster; Maus oder Finger decken darunter die erste
+       Website auf, beim Scrollen löst es sich ganz auf. Danach wischen
+       Praxis, Fahrschule, Café, Metallbau, Gutachter und Energiemakler
+       herein, jede mit eigener Schrift, Farbe und eigenem Aufbau. Am Ende
+       fächern sich alle auf. Unsere Seite bleibt dabei Leinen und Moos; nur das
        Fenster wechselt die Identität.
 
        Ohne Skript und bei reduzierter Bewegung steht dieselbe Sektion als
@@ -333,14 +335,16 @@
           </h1>
 
           <p class="vw__fuer">
-            <span class="vh">Websites nach Maß für Praxen, Cafés, Metallbau, Industrie und Sachverständige.</span>
+            <span class="vh">Websites nach Maß für Praxen, Fahrschulen, Cafés, Metallbau, Sachverständige und Energiemakler.</span>
             <span class="vw__roll" aria-hidden="true">
               <span class="vw__roll-in">
-                <span>Eine Vorlage für alle?</span>
+                <span class="vw__roll-hint">Fahr mal drüber.</span>
                 <span>Für die Zahnarztpraxis.</span>
+                <span>Für die Fahrschule.</span>
                 <span>Für das Café.</span>
                 <span>Für den Metallbau.</span>
                 <span>Für das Gutachterbüro.</span>
+                <span>Für den Energiemakler.</span>
                 <span class="vw__roll-end">Für deinen Betrieb.</span>
               </span>
             </span>
@@ -352,10 +356,12 @@
 
           <!-- Springt direkt zu einem Beispiel. Erst mit Skript sichtbar. -->
           <ol class="vw__list" aria-label="Beispiele">
-            <li><button type="button" data-vw-go="1"><span>Praxis</span></button></li>
+            <li><button type="button" data-vw-go="0"><span>Praxis</span></button></li>
+            <li><button type="button" data-vw-go="1"><span>Fahrschule</span></button></li>
             <li><button type="button" data-vw-go="2"><span>Café</span></button></li>
             <li><button type="button" data-vw-go="3"><span>Metallbau</span></button></li>
             <li><button type="button" data-vw-go="4"><span>Gutachter</span></button></li>
+            <li><button type="button" data-vw-go="5"><span>Energiemakler</span></button></li>
           </ol>
         </div>
 
@@ -363,27 +369,12 @@
           <span class="vw__shell" aria-hidden="true"></span>
           <div class="vw__chrome" aria-hidden="true">
             <span class="vw__lights"><i></i><i></i><i></i></span>
-            <span class="vw__url">www.ihr-betrieb.de/home.html</span>
+            <span class="vw__url">www.dein-betrieb.de</span>
           </div>
 
           <div class="vw__screen">
 
-            <!-- 0 · Die Vorlage: so sehen viele Betriebsseiten aus. -->
-            <div class="vw__pane vw__pane--vorlage" aria-hidden="true">
-              <div class="vw__site s0">
-                <nav class="s0__nav vz"><u>Startseite</u><u>Über uns</u><u>Leistungen</u><u>Gästebuch</u><u>Anfahrt</u></nav>
-                <p class="s0__h vz">Herzlich Willkommen auf unserer Homepage!</p>
-                <div class="s0__body">
-                  <div class="s0__lines vz"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                  <div class="s0__img vz">BILD FOLGT</div>
-                </div>
-                <p class="s0__btn vz">Hier klicken!</p>
-                <p class="s0__count vz">Besucher: 000412</p>
-                <div class="s0__cookie vz"><span>Diese Website verwendet Cookies, um Ihr Erlebnis zu verbessern.</span><b>Alle akzeptieren</b></div>
-              </div>
-            </div>
-
-            <!-- 1 · Zahnarztpraxis Dr. Ahrens (erfunden) -->
+            <!-- Zahnarztpraxis Dr. Ahrens (erfunden) -->
             <div class="vw__pane" data-url="www.praxis-ahrens.de" aria-hidden="true">
               <div class="vw__site s1">
                 <div class="s1__bar vi">
@@ -412,7 +403,20 @@
               </div>
             </div>
 
-            <!-- 2 · Café Kornblume (erfunden) -->
+            <!-- Fahrschule Kemper (erfunden) -->
+            <div class="vw__pane" data-url="www.fahrschule-kemper.de" aria-hidden="true">
+              <div class="vw__site s6">
+                <div class="s6__bar vi"><span class="s6__brand">Fahrschule Kemper</span><span class="s6__nav"><i>Klassen</i><i>Theorie</i><i>Anmelden</i></span></div>
+                <span class="s6__sign vi" aria-hidden="true">Fahrschule</span>
+                <p class="s6__h vi">Führerschein?<br>Machen wir.</p>
+                <p class="s6__copy vi">Theorie dienstags und donnerstags um 18:30 Uhr. Fahrstunden auch samstags.</p>
+                <p class="s6__chips vi"><span>Klasse B</span><span>BE</span><span>A2</span><span>Automatik</span></p>
+                <p class="s6__cta vi">Jetzt anmelden <b>→</b></p>
+                <div class="s6__road"><span class="s6__lane"></span></div>
+              </div>
+            </div>
+
+            <!-- Café Kornblume (erfunden) -->
             <div class="vw__pane" data-url="www.cafe-kornblume.de" aria-hidden="true">
               <div class="vw__site s2">
                 <div class="s2__bar vi"><span>Karte</span><span>Backstube</span><span class="s2__res">Tisch reservieren</span></div>
@@ -431,7 +435,7 @@
               </div>
             </div>
 
-            <!-- 3 · Kortmann Metallbau (erfunden) -->
+            <!-- Kortmann Metallbau (erfunden) -->
             <div class="vw__pane" data-url="www.kortmann-metallbau.de" aria-hidden="true">
               <div class="vw__site s4">
                 <div class="s4__bar vi"><span class="s4__brand">KORTMANN</span><span class="s4__nav"><i>Leistungen</i><i>Referenzen</i><i>Karriere</i></span></div>
@@ -450,7 +454,7 @@
               </div>
             </div>
 
-            <!-- 4 · Hellwig Bausachverständige (erfunden) -->
+            <!-- Hellwig Bausachverständige (erfunden) -->
             <div class="vw__pane" data-url="www.hellwig-gutachten.de" aria-hidden="true">
               <div class="vw__site s5">
                 <div class="s5__bar vi"><span class="s5__brand">Hellwig <small>Bausachverständige</small></span><span class="s5__nav"><i>Gutachten</i><i>Ablauf</i><i>Kontakt</i></span></div>
@@ -482,6 +486,33 @@
                 </ol>
               </div>
             </div>
+
+            <!-- Brandt Energie, Energiemakler (erfunden) -->
+            <div class="vw__pane" data-url="www.brandt-energie.de" aria-hidden="true">
+              <div class="vw__site s7">
+                <div class="s7__bar vi"><span class="s7__brand"><i></i>Brandt Energie</span><span class="s7__nav"><i>Strom</i><i>Gas</i><i>Ablauf</i></span></div>
+                <div class="s7__main">
+                  <div class="s7__text">
+                    <p class="s7__kicker vi">Energiemakler für Betriebe</p>
+                    <p class="s7__h vi">Strom und Gas.<br><em>Neu verhandelt.</em></p>
+                    <p class="s7__copy vi">Wir vergleichen Versorger, verhandeln Rahmenverträge und kümmern uns um den Wechsel.</p>
+                    <p class="s7__cta vi">Rechnung hochladen <b>→</b></p>
+                  </div>
+                  <div class="s7__chart vi">
+                    <svg viewBox="0 0 240 150" aria-hidden="true">
+                      <g class="s7__grid"><path d="M0 30 H240 M0 70 H240 M0 110 H240"/></g>
+                      <path class="s7__alt" d="M0 60 C30 50 50 30 80 34 S130 18 160 22 S210 10 240 14"/>
+                      <path class="s7__neu" d="M0 96 C30 94 60 92 90 93 S150 90 180 91 S220 89 240 90"/>
+                    </svg>
+                    <p class="s7__legend"><span class="a">bisheriger Tarif</span><span class="n">neuer Rahmenvertrag</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Das Moospolster: deckt die erste Seite ab und gibt sie unter
+                 Maus und Finger frei. Erst mit Skript vorhanden. -->
+            <canvas class="vw__cover" aria-hidden="true"></canvas>
 
           </div>
         </figure>

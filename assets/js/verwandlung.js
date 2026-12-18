@@ -2,18 +2,16 @@
    Hero "Die Verwandlung"
    Eine Zeitleiste, die am Scrollfortschritt hängt (scrub). Die Bühne klebt
    per CSS (position: sticky), das Skript schreibt nur transform und
-   opacity.
+   opacity, das Moospolster zeichnet auf ein Canvas.
 
-   Zeitleiste in Einheiten, eine Einheit je Szene:
-     0.00–0.30  Vorlage steht
-     0.25–0.75  Abriss: die Vorlage zerfällt
-     0.50–1.00  Praxis wischt herein
-     k+0.35     Szene k+1 wischt herein (k = 1..N-1)
-     N+0.35     Fächer: alle Beispiele treten zurück und fächern sich auf
-     bis N+1.6  Halten
+   Zeitleiste in Einheiten (N = Zahl der Beispiele im HTML):
+     0.05–0.85  das Moospolster löst sich auf, darunter liegt Beispiel 0
+     k+0.35     Beispiel k wischt herein (k = 1..N-1)
+     N+0.25     Fächer: alle Beispiele treten zurück und fächern sich auf
+     bis N+1.5  Halten
 
-   N ist die Zahl der Beispiele im HTML. Ein weiteres Beispiel braucht nur
-   ein weiteres .vw__pane, eine Zeile in .vw__roll-in und einen Knopf.
+   Ein weiteres Beispiel braucht nur ein weiteres .vw__pane, eine Zeile in
+   .vw__roll-in und einen Knopf. Das Skript zählt selbst.
 
    Der Wisch: das Fenster der neuen Seite fährt von rechts herein, ihr
    Inhalt fährt genau gegenläufig. Der Inhalt steht dadurch still, nur die
@@ -36,26 +34,241 @@
   var chrome = vw.querySelector('.vw__chrome');
   var url = vw.querySelector('.vw__url');
   var roll = vw.querySelector('.vw__roll-in');
+  var canvas = vw.querySelector('.vw__cover');
   var knoepfe = [].slice.call(vw.querySelectorAll('[data-vw-go]'));
-  var N = panes.length - 1; /* ohne Vorlage */
-  if (!screen || N < 2 || roll.children.length !== N + 2) return;
+  var N = panes.length;
+  if (!screen || N < 2 || !roll || roll.children.length !== N + 2) return;
 
   vw.classList.add('is-live');
 
   var ZEILEN = roll.children.length;
-  var F = N + 0.35;
-  var ENDE = N + 1.6;
+  var F = N + 0.25;
+  var ENDE = F + 1.25;
+  var START_URL = 'www.dein-betrieb.de';
   var urls = panes.map(function (p) {
-    return p.getAttribute('data-url') || 'www.ihr-betrieb.de/home.html';
+    return p.getAttribute('data-url') || START_URL;
   });
+  var schmal = window.matchMedia('(max-width: 819px)').matches;
+  var touch = window.matchMedia('(hover: none)').matches;
+
+  /* Auf Touch heißt die Einladung anders. */
+  var hint = roll.querySelector('.vw__roll-hint');
+  if (hint && touch) hint.textContent = 'Wisch mal drüber.';
 
   function breite() {
     return screen.offsetWidth || 600;
   }
 
+  /* ======================================================================
+     Das Moospolster
+     Ein Raster aus Punkten auf dunklem Moos. Farbe und Größe folgen einem
+     weichen Rauschen, dadurch bilden sich Büschel wie bei echtem Moos;
+     vereinzelt sitzt ein heller Punkt in Flechtengrün dazwischen.
+     Jede Zelle hat einen Wert v von 0 (zu) bis 1 (offen). Offen heißt:
+     Quadrat und Punkt schrumpfen auf null, darunter liegt die Website.
+     v kommt aus zwei Quellen: dem Zeiger (heilt nach kurzer Zeit wieder
+     zu) und dem Scrollen (löst das Polster von der Mitte her ganz auf).
+     ====================================================================== */
+  var moos = (function () {
+    if (!canvas || !canvas.getContext || typeof Path2D === 'undefined') return null;
+    var ctx = canvas.getContext('2d');
+    var GRUND = '#22301c';
+    var FARBEN = ['#1d2817', '#2a3a22', '#34492a', '#3f5a30', '#4d6c37', '#5f8040'];
+    var FLECHTE = '#c9d56e';
+
+    var w = 0, h = 0, dpr = 1, zelle = 13, spalten = 0, zeilen = 0;
+    var groesse, farbe, schwelle, pv;
+    var scrollP = 0;
+    var laeuft = false;
+    var zuletzt = 0;
+    var aus = false;
+
+    /* Kleines, festes Zufallsnetz, weich interpoliert: genug für Büschel. */
+    function zufall(i) {
+      var x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+      return x - Math.floor(x);
+    }
+    function rauschen(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y);
+      var xf = x - xi, yf = y - yi;
+      function r(a, b) {
+        return zufall(a * 57 + b * 131);
+      }
+      var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      var a = r(xi, yi) + (r(xi + 1, yi) - r(xi, yi)) * u;
+      var b = r(xi, yi + 1) + (r(xi + 1, yi + 1) - r(xi, yi + 1)) * u;
+      return a + (b - a) * v;
+    }
+
+    function aufbauen() {
+      w = screen.clientWidth;
+      h = screen.clientHeight;
+      if (!w || !h) return;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      zelle = w < 520 ? 10 : 13;
+      spalten = Math.ceil(w / zelle);
+      zeilen = Math.ceil(h / zelle);
+      var n = spalten * zeilen;
+      groesse = new Float32Array(n);
+      farbe = new Uint8Array(n);
+      schwelle = new Float32Array(n);
+      var altPv = pv;
+      pv = new Float32Array(n);
+      if (altPv && altPv.length === n) pv.set(altPv);
+      var mx = spalten / 2, my = zeilen / 2;
+      var maxD = Math.sqrt(mx * mx + my * my);
+      for (var y = 0; y < zeilen; y++) {
+        for (var x = 0; x < spalten; x++) {
+          var i = y * spalten + x;
+          var no = rauschen(x / 5.5, y / 5.5) * 0.7 + rauschen(x / 2.1 + 40, y / 2.1) * 0.3;
+          var j = zufall(i + 7);
+          groesse[i] = 0.22 + no * 0.2 + j * 0.08; /* Radius in Zellen */
+          var k = Math.min(FARBEN.length - 1, Math.floor(no * FARBEN.length * 1.05 + (j - 0.5) * 1.4));
+          farbe[i] = no > 0.55 && zufall(i + 99) < 0.035 ? 255 : Math.max(0, k);
+          var dx = x - mx, dy = y - my;
+          var d = Math.sqrt(dx * dx + dy * dy) / maxD;
+          /* Von der Mitte nach außen, mit Körnung: 0 bis 0.86 */
+          schwelle[i] = 0.86 * (0.55 * d + 0.45 * zufall(i + 13));
+        }
+      }
+      zeichnen();
+    }
+
+    function zeichnen() {
+      if (!w) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      if (aus) return;
+      var n = spalten * zeilen;
+      var pfade = [];
+      for (var f = 0; f <= FARBEN.length; f++) pfade.push(new Path2D());
+      var grund = new Path2D();
+      for (var i = 0; i < n; i++) {
+        var sv = (scrollP - schwelle[i]) / 0.14;
+        sv = sv < 0 ? 0 : sv > 1 ? 1 : sv;
+        var v = pv[i] > sv ? pv[i] : sv;
+        if (v >= 0.999) continue;
+        var s = 1 - v;
+        s = s * s * (3 - 2 * s); /* weich auf und zu */
+        var x = (i % spalten) * zelle;
+        var y = Math.floor(i / spalten) * zelle;
+        var q = zelle * s + (s > 0.98 ? 0.6 : 0);
+        var o = (zelle - q) / 2;
+        grund.rect(x + o, y + o, q, q);
+        var r = groesse[i] * zelle * s;
+        if (r > 0.3) {
+          var p = pfade[farbe[i] === 255 ? FARBEN.length : farbe[i]];
+          p.moveTo(x + zelle / 2 + r, y + zelle / 2);
+          p.arc(x + zelle / 2, y + zelle / 2, r, 0, 6.2832);
+        }
+      }
+      ctx.fillStyle = GRUND;
+      ctx.fill(grund);
+      for (var c = 0; c < pfade.length; c++) {
+        ctx.fillStyle = c === FARBEN.length ? FLECHTE : FARBEN[c];
+        ctx.fill(pfade[c]);
+      }
+    }
+
+    /* Zeiger öffnet einen weichen Kreis. */
+    function oeffne(px, py, radius) {
+      if (!w || aus) return;
+      var R = radius || zelle * (touch ? 6.5 : 5.2);
+      var x0 = Math.max(0, Math.floor((px - R) / zelle));
+      var x1 = Math.min(spalten - 1, Math.ceil((px + R) / zelle));
+      var y0 = Math.max(0, Math.floor((py - R) / zelle));
+      var y1 = Math.min(zeilen - 1, Math.ceil((py + R) / zelle));
+      for (var y = y0; y <= y1; y++) {
+        for (var x = x0; x <= x1; x++) {
+          var dx = x * zelle + zelle / 2 - px;
+          var dy = y * zelle + zelle / 2 - py;
+          var d = Math.sqrt(dx * dx + dy * dy) / R;
+          if (d >= 1) continue;
+          var t = 1.25 - d * d * 1.25;
+          var i = y * spalten + x;
+          if (t > pv[i]) pv[i] = t > 1 ? 1 : t;
+        }
+      }
+      starte();
+    }
+
+    function schritt(jetzt) {
+      var dt = Math.min(0.05, (jetzt - zuletzt) / 1000 || 0.016);
+      zuletzt = jetzt;
+      var offen = false;
+      var n = spalten * zeilen;
+      for (var i = 0; i < n; i++) {
+        if (pv[i] > 0) {
+          /* Heilt langsam wieder zu: man sieht die Spur noch einen Moment. */
+          pv[i] -= dt * 0.55;
+          if (pv[i] < 0) pv[i] = 0;
+          else offen = true;
+        }
+      }
+      zeichnen();
+      if (offen) requestAnimationFrame(schritt);
+      else laeuft = false;
+    }
+    function starte() {
+      if (laeuft) return;
+      laeuft = true;
+      zuletzt = performance.now();
+      requestAnimationFrame(schritt);
+    }
+
+    var benutzt = false;
+    function zeiger(e) {
+      if (e.isPrimary === false) return;
+      benutzt = true;
+      var r = canvas.getBoundingClientRect();
+      oeffne(e.clientX - r.left, e.clientY - r.top);
+    }
+    canvas.addEventListener('pointermove', zeiger, { passive: true });
+    canvas.addEventListener('pointerdown', zeiger, { passive: true });
+
+    /* Einladung: kurz nach dem Laden zieht eine unsichtbare Hand einmal
+       einen Bogen durchs Polster. Wer schon selbst darüberfährt, bekommt
+       sie nicht. */
+    function einladung() {
+      if (benutzt || scrollP > 0.02 || !w) return;
+      var start = performance.now();
+      var dauer = 1300;
+      function tick(jetzt) {
+        if (benutzt || scrollP > 0.02) return;
+        var t = Math.min(1, (jetzt - start) / dauer);
+        var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        var x = w * (0.22 + 0.56 * e);
+        var y = h * (0.62 - Math.sin(e * Math.PI) * 0.26);
+        oeffne(x, y, zelle * 5.8);
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    setTimeout(einladung, 900);
+
+    return {
+      aufbauen: aufbauen,
+      scroll: function (p) {
+        scrollP = p;
+        var weg = p >= 0.999;
+        if (weg !== aus) {
+          aus = weg;
+          canvas.style.visibility = weg ? 'hidden' : '';
+        }
+        if (!laeuft) zeichnen();
+      }
+    };
+  })();
+
+  /* ======================================================================
+     Zeitleiste
+     ====================================================================== */
   var tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
 
-  /* Ausgangslage: alle Beispiele liegen rechts außerhalb. */
+  /* Ausgangslage: Beispiel 0 liegt unter dem Polster, alle anderen rechts
+     außerhalb. */
   panes.forEach(function (p, i) {
     p.style.zIndex = String(i + 1);
     if (i === 0) return;
@@ -63,29 +276,25 @@
     gsap.set(p.firstElementChild, { xPercent: -118, skewX: 9 });
   });
 
-  /* --- Abriss der Vorlage ------------------------------------------------ */
-  var teile = panes[0].querySelectorAll('.vz');
-  tl.to(
-    teile,
-    {
-      y: function (i) {
-        return breite() * (0.35 + (i % 3) * 0.12);
+  /* --- Das Polster löst sich auf ---------------------------------------- */
+  var polster = { p: 0 };
+  if (moos) {
+    tl.to(
+      polster,
+      {
+        p: 1,
+        duration: 0.8,
+        ease: 'power1.inOut',
+        onUpdate: function () {
+          moos.scroll(polster.p);
+        }
       },
-      x: function (i) {
-        return (i % 2 ? 1 : -1) * breite() * (0.04 + (i % 4) * 0.025);
-      },
-      rotation: function (i) {
-        return (i % 2 ? 1 : -1) * (6 + (i * 7) % 14);
-      },
-      opacity: 0,
-      ease: 'power2.in',
-      duration: 0.5,
-      stagger: 0.035
-    },
-    0.25
-  );
+      0.05
+    );
+  }
+  tl.to(roll, { yPercent: -100 / ZEILEN, ease: 'power3.inOut', duration: 0.4 }, 0.4);
 
-  /* --- Wisch je Szene ---------------------------------------------------- */
+  /* --- Wisch je Beispiel ------------------------------------------------- */
   function wisch(k, t) {
     var p = panes[k];
     var site = p.firstElementChild;
@@ -110,26 +319,20 @@
       );
     }
     /* Die Zeile links rollt zur nächsten Branche. */
-    tl.to(roll, { yPercent: (-100 / ZEILEN) * k, ease: 'power3.inOut', duration: 0.5 }, t + 0.06);
+    tl.to(roll, { yPercent: (-100 / ZEILEN) * (k + 1), ease: 'power3.inOut', duration: 0.5 }, t + 0.06);
   }
-
-  wisch(1, 0.5);
-  for (var k = 2; k <= N; k++) wisch(k, k - 1 + 0.35);
+  for (var k = 1; k < N; k++) wisch(k, k + 0.35);
 
   /* --- Fächer ------------------------------------------------------------ */
   /* Auf dem Telefon ist das Fenster schmal: enger fächern, sonst ragen die
-     äußeren Karten aus dem Bild. */
-  var schmal = window.matchMedia('(max-width: 819px)').matches;
-  var SPREIZ = schmal ? 11 : 18;
-  var KLEIN = schmal ? 0.47 : 0.5;
+     äußeren Karten aus dem Bild. Mehr Karten stehen enger. */
+  var SPREIZ = (schmal ? 11 : 18) * Math.min(1.15, 4 / (N - 1));
+  var KLEIN = (schmal ? 0.47 : 0.5) - Math.max(0, N - 5) * 0.03;
+  var mitte = (N - 1) / 2;
   tl.set(screen, { className: 'vw__screen is-open' }, F);
-  tl.to(panes[0], { autoAlpha: 0, duration: 0.2 }, F);
   if (shell) tl.to(shell, { autoAlpha: 0, scale: 0.96, duration: 0.45, ease: 'power2.out' }, F);
   if (chrome) tl.to(chrome, { autoAlpha: 0, y: -10, duration: 0.35, ease: 'power2.out' }, F);
-  var mitte = (N + 1) / 2;
-  /* Weniger Karten dürfen weiter auseinander stehen. */
-  SPREIZ *= Math.min(1.15, 4 / (N - 1));
-  for (var i = 1; i <= N; i++) {
+  for (var i = 0; i < N; i++) {
     var d = i - mitte;
     tl.to(
       panes[i],
@@ -147,21 +350,20 @@
     );
   }
   tl.to(roll, { yPercent: (-100 / ZEILEN) * (N + 1), ease: 'power3.inOut', duration: 0.5 }, F + 0.15);
-  tl.to({}, { duration: ENDE - tl.duration() });
+  tl.to({}, { duration: Math.max(0.01, ENDE - tl.duration()) });
 
   /* --- Zustände außerhalb der Zeitleiste: Adresse, Knöpfe ---------------- */
-  var szene = -1;
+  var szene = null;
   function setzeSzene(t) {
-    var s = 0;
-    if (t >= 0.8) s = 1;
-    for (var n = 2; n <= N; n++) if (t >= n - 1 + 0.66) s = n;
-    if (t >= F + 0.3) s = N + 1;
+    var s = t < 0.55 ? -1 : 0;
+    for (var n = 1; n < N; n++) if (t >= n + 0.66) s = n;
+    if (t >= F + 0.3) s = N;
     if (s === szene) return;
     szene = s;
-    if (url) url.textContent = urls[Math.min(s, N)];
+    if (url) url.textContent = s < 0 ? START_URL : urls[Math.min(s, N - 1)];
     knoepfe.forEach(function (b) {
       var n = +b.getAttribute('data-vw-go');
-      b.classList.toggle('is-on', s === N + 1 || n === s);
+      b.classList.toggle('is-on', s === N || n === s);
       b.setAttribute('aria-current', n === s ? 'true' : 'false');
     });
   }
@@ -172,7 +374,10 @@
     end: 'bottom bottom',
     scrub: 0.6,
     animation: tl,
-    invalidateOnRefresh: true
+    invalidateOnRefresh: true,
+    onRefresh: function () {
+      if (moos) moos.aufbauen();
+    }
   });
   /* Am Ende der Glättung hängen, nicht am Scrollereignis: sonst steht die
      Adresse eine Szene hinter dem Bild. */
@@ -180,13 +385,14 @@
     setzeSzene(tl.time());
   });
   setzeSzene(0);
+  if (moos) moos.aufbauen();
 
   /* Knöpfe springen an das Ende des jeweiligen Wischs. */
   knoepfe.forEach(function (b) {
     b.addEventListener('click', function () {
       var n = +b.getAttribute('data-vw-go');
-      var t = n === 1 ? 1.05 : n - 1 + 1.0;
-      var y = st.start + (st.end - st.start) * (t / ENDE);
+      var t = n + 1.0;
+      var y = st.start + (st.end - st.start) * (t / tl.duration());
       if (window.lenis) window.lenis.scrollTo(y, { duration: 1.2 });
       else window.scrollTo({ top: y, behavior: 'smooth' });
     });
