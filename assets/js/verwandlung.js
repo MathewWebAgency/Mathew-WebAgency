@@ -355,6 +355,12 @@
   var SPREIZ = (schmal ? 11 : 18) * Math.min(1.15, 4 / (N - 1));
   var KLEIN = (schmal ? 0.47 : 0.5) - Math.max(0, N - 5) * 0.03;
   var mitte = (N - 1) / 2;
+  /* Die verdeckten Seiten sind beim Wischen um 9 % nach links gewichen.
+     Solange das Fenster beschneidet, sieht man das nicht; sobald es sich
+     für den Fächer öffnet, stünde ihr Rand plötzlich links heraus und sie
+     sprängen. Unter der obersten Seite rücken sie deshalb vorher unsichtbar
+     zurück, dann schwingen alle aus derselben Lage heraus. */
+  tl.set(panes.slice(0, N - 1), { xPercent: 0 }, F - 0.01);
   tl.set(screen, { className: 'vw__screen is-open' }, F);
   if (shell) tl.to(shell, { autoAlpha: 0, scale: 0.96, duration: 0.45, ease: 'power2.out' }, F);
   if (chrome) tl.to(chrome, { autoAlpha: 0, y: -10, duration: 0.35, ease: 'power2.out' }, F);
