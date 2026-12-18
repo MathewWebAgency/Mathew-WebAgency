@@ -29,6 +29,7 @@
 <link rel="preload" href="/assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="/assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20261208a">
+<link rel="stylesheet" href="/assets/css/verwandlung.css?v=20261218a">
 
 <script type="application/ld+json">
 {
@@ -36,7 +37,7 @@
   "@type": "ProfessionalService",
   "@id": "https://mathew-webagency.de/#organisation",
   "name": "Mathew WebAgency",
-  "description": "Webdesign-Agentur aus Selm: Websites nach Maß, lokale Auffindbarkeit bei Google und laufende Betreuung für Handwerk, Kanzleien und Dienstleister.",
+  "description": "Webdesign-Agentur aus Selm: Websites nach Maß, lokale Auffindbarkeit bei Google und laufende Betreuung für Praxen, Gastronomie, Handwerk, Industrie und Dienstleister.",
   "url": "https://mathew-webagency.de/",
   "logo": {
     "@type": "ImageObject",
@@ -259,13 +260,13 @@
 
 <body>
 <!--
-  THESIS: Der Auftritt eines Handwerkers wird verkauft wie ein Angebot, nicht
-  wie eine Bühne. Die Seite öffnet mit einer Aussage und einem Knopf, zeigt
-  darunter einen Betrieb, der umgebaut wird, und führt dann zum Erstgespräch.
+  THESIS: Jeder Betrieb bekommt seine eigene Website, keine Vorlage. Der
+  Hero zeigt das, statt es zu behaupten: ein Fenster, fünf erfundene
+  Betriebe aus ganz verschiedenen Branchen, jeder mit eigener Schrift und
+  Farbe. Danach Konditionen, Leistungen, Ablauf, Fragen, Erstgespräch.
   WELT "Werkstatt": Leinen, Moos, Olivschwarz, Moosgrün, Flechte. Big Shoulders
-  Display in Versalien wie die Beschriftung auf einem Firmenwagen, Karla für
-  den Text. Die Tischlerei Brinkmann trägt ihre eigene Farbwelt und Archivo.
-  Die Seite verkauft das Ergebnis, nie den Herstellungsweg.
+  Display in Versalien, Karla für den Text. Die Beispielbetriebe tragen ihre
+  eigenen Farbwelten und Schriften, nie unsere.
 -->
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
@@ -310,32 +311,230 @@
 <main id="main">
 
   <!-- ================================================================
-       HERO – das Angebotsblatt
-       Der Hero ist nicht die Behauptung, sondern das Dokument, das der
-       Kunde ohnehin liest: Positionen, Konditionen, eine Zeile zum
-       Unterschreiben. Deshalb Papier statt Tinte, Linien statt Leuchten.
-       ================================================================ -->
-  <section class="hero">
-    <div class="wrap hero__sheet">
-      <h1 class="hero__h">
-        Deine Arbeit ist gut.
-        <span class="claim-b">Deine Website sollte es auch sein.</span>
-      </h1>
+       HERO – "Die Verwandlung"
+       Ein Browserfenster, fünf Betriebe. Beim Scrollen wird aus einer
+       Vorlage nacheinander die Website einer Zahnarztpraxis, eines Cafés,
+       einer Tischlerei, eines Metallbauers und eines Gutachterbüros, jede
+       mit eigener Schrift, Farbe und eigenem Aufbau. Am Ende fächern sich
+       alle fünf auf. Unsere Seite bleibt dabei Leinen und Moos; nur das
+       Fenster wechselt die Identität.
 
-      <div class="hero__sign">
-        <a class="btn" href="/kontakt.html">Erstgespräch anfragen <span class="btn__arrow" aria-hidden="true">→</span></a>
+       Ohne Skript und bei reduzierter Bewegung steht dieselbe Sektion als
+       ruhige Galerie da: alle fünf Beispiele nebeneinander, nichts gepinnt.
+       Alle fünf Betriebe sind erfunden (Hinweis unter dem Fenster).
+       ================================================================ -->
+  <section class="vw" id="verwandlung">
+    <div class="vw__stage">
+      <div class="wrap vw__grid">
+
+        <div class="vw__copy">
+          <h1 class="hero__h vw__h">
+            Deine Arbeit ist gut.
+            <span class="claim-b">Deine Website sollte es auch sein.</span>
+          </h1>
+
+          <p class="vw__fuer">
+            <span class="vh">Websites nach Maß für Praxen, Cafés, Handwerk, Industrie und Sachverständige.</span>
+            <span class="vw__roll" aria-hidden="true">
+              <span class="vw__roll-in">
+                <span>Eine Vorlage für alle?</span>
+                <span>Für die Zahnarztpraxis.</span>
+                <span>Für das Café.</span>
+                <span>Für die Tischlerei.</span>
+                <span>Für den Metallbau.</span>
+                <span>Für das Gutachterbüro.</span>
+                <span class="vw__roll-end">Für deinen Betrieb.</span>
+              </span>
+            </span>
+          </p>
+
+          <div class="hero__sign">
+            <a class="btn" href="/kontakt.html">Erstgespräch anfragen <span class="btn__arrow" aria-hidden="true">→</span></a>
+          </div>
+
+          <!-- Springt direkt zu einem Beispiel. Erst mit Skript sichtbar. -->
+          <ol class="vw__list" aria-label="Beispiele">
+            <li><button type="button" data-vw-go="1"><span>Praxis</span></button></li>
+            <li><button type="button" data-vw-go="2"><span>Café</span></button></li>
+            <li><button type="button" data-vw-go="3"><span>Tischlerei</span></button></li>
+            <li><button type="button" data-vw-go="4"><span>Metallbau</span></button></li>
+            <li><button type="button" data-vw-go="5"><span>Gutachter</span></button></li>
+          </ol>
+        </div>
+
+        <figure class="vw__device">
+          <span class="vw__shell" aria-hidden="true"></span>
+          <div class="vw__chrome" aria-hidden="true">
+            <span class="vw__lights"><i></i><i></i><i></i></span>
+            <span class="vw__url">www.ihr-betrieb.de/home.html</span>
+          </div>
+
+          <div class="vw__screen">
+
+            <!-- 0 · Die Vorlage: so sehen viele Betriebsseiten aus. -->
+            <div class="vw__pane vw__pane--vorlage" aria-hidden="true">
+              <div class="vw__site s0">
+                <nav class="s0__nav vz"><u>Startseite</u><u>Über uns</u><u>Leistungen</u><u>Gästebuch</u><u>Anfahrt</u></nav>
+                <p class="s0__h vz">Herzlich Willkommen auf unserer Homepage!</p>
+                <div class="s0__body">
+                  <div class="s0__lines vz"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="s0__img vz">BILD FOLGT</div>
+                </div>
+                <p class="s0__btn vz">Hier klicken!</p>
+                <p class="s0__count vz">Besucher: 000412</p>
+                <div class="s0__cookie vz"><span>Diese Website verwendet Cookies, um Ihr Erlebnis zu verbessern.</span><b>Alle akzeptieren</b></div>
+              </div>
+            </div>
+
+            <!-- 1 · Zahnarztpraxis Dr. Ahrens (erfunden) -->
+            <div class="vw__pane" data-url="www.praxis-ahrens.de" aria-hidden="true">
+              <div class="vw__site s1">
+                <div class="s1__bar vi">
+                  <span class="s1__brand"><i></i>Praxis Dr. Ahrens</span>
+                  <span class="s1__nav"><i>Behandlungen</i><i>Team</i><i>Anfahrt</i></span>
+                  <span class="s1__pill">Termin buchen</span>
+                </div>
+                <div class="s1__main">
+                  <div class="s1__text">
+                    <p class="s1__kicker vi">Zahnmedizin in Selm</p>
+                    <p class="s1__h vi">Entspannt<br>zum <em>Zahnarzt.</em></p>
+                    <p class="s1__copy vi">Prophylaxe, Implantate und viel Zeit für Angstpatienten. Termine auch am Abend.</p>
+                    <p class="s1__ctas vi"><b>Termin online buchen</b><span>02592 000 00</span></p>
+                  </div>
+                  <div class="s1__art vi">
+                    <span class="s1__blob"></span>
+                    <span class="s1__card">
+                      <small>Nächster freier Termin</small>
+                      <strong>Do, 8:30 Uhr</strong>
+                      <span class="s1__days"><i></i><i class="on"></i><i></i><i class="on"></i><i></i></span>
+                    </span>
+                    <span class="s1__badge">Angstpatienten willkommen</span>
+                  </div>
+                </div>
+                <div class="s1__strip vi"><span>Prophylaxe</span><span>Implantate</span><span>Ästhetik</span><span>Kinder</span></div>
+              </div>
+            </div>
+
+            <!-- 2 · Café Kornblume (erfunden) -->
+            <div class="vw__pane" data-url="www.cafe-kornblume.de" aria-hidden="true">
+              <div class="vw__site s2">
+                <div class="s2__bar vi"><span>Karte</span><span>Backstube</span><span class="s2__res">Tisch reservieren</span></div>
+                <p class="s2__name vi">Kornblume</p>
+                <p class="s2__sub vi">Café &amp; Backstube am Marktplatz</p>
+                <div class="s2__menu">
+                  <p class="vi"><b>Frühstück</b><i></i><span>bis 15 Uhr</span></p>
+                  <p class="vi"><b>Kuchen</b><i></i><span>aus dem Ofen</span></p>
+                  <p class="vi"><b>Sauerteigbrot</b><i></i><span>ab 7 Uhr</span></p>
+                </div>
+                <svg class="s2__stamp vi" viewBox="0 0 120 120" aria-hidden="true">
+                  <defs><path id="s2kreis" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+                  <text><textPath href="#s2kreis">frisch gebacken · frisch gebacken · </textPath></text>
+                  <circle cx="60" cy="60" r="17"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 3 · Tischlerei Brinkmann (erfunden) -->
+            <div class="vw__pane" data-url="www.tischlerei-brinkmann.de" aria-hidden="true">
+              <div class="vw__site s3">
+                <div class="s3__bar vi">
+                  <span class="s3__brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h10L9 20H2z"/><path d="M14 4h8v16H11z"/></svg>Brinkmann</span>
+                  <span class="s3__nav"><i>Arbeiten</i><i>Werkstatt</i><i>Kontakt</i></span>
+                </div>
+                <div class="s3__img vi">
+                  <img src="/assets/img/brinkmann-einbauschrank-1200.webp"
+                       srcset="/assets/img/brinkmann-einbauschrank-800.webp 800w,
+                               /assets/img/brinkmann-einbauschrank-1200.webp 1200w"
+                       sizes="(min-width: 820px) 30vw, 80vw"
+                       width="1200" height="806" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="s3__main">
+                  <p class="s3__h vi"><span>Möbel nach Maß.</span><em>Aus einer Werkstatt.</em></p>
+                  <p class="s3__copy vi">Einbauschränke, Küchen und Innenausbau. Gezeichnet, gebaut und montiert von denselben Leuten.</p>
+                  <p class="s3__cta vi">Werkstatt-Termin anfragen <b>→</b></p>
+                </div>
+                <div class="s3__strip vi"><span>Einbauschränke</span><span>Küchen</span><span>Innenausbau</span><span>Türen</span></div>
+              </div>
+            </div>
+
+            <!-- 4 · Kortmann Metallbau (erfunden) -->
+            <div class="vw__pane" data-url="www.kortmann-metallbau.de" aria-hidden="true">
+              <div class="vw__site s4">
+                <div class="s4__bar vi"><span class="s4__brand">KORTMANN</span><span class="s4__nav"><i>Leistungen</i><i>Referenzen</i><i>Karriere</i></span></div>
+                <svg class="s4__beam" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <g fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M0 150 L400 150 M0 162 L400 162"/>
+                    <path d="M20 150 L60 40 L100 150 L140 40 L180 150 L220 40 L260 150 L300 40 L340 150 L380 40"/>
+                    <path d="M40 40 L400 40 M40 28 L400 28"/>
+                    <path d="M0 190 L400 190" stroke-dasharray="4 6"/>
+                  </g>
+                </svg>
+                <p class="s4__h vi">Stahl,<br>der trägt.</p>
+                <p class="s4__copy vi">Treppen, Geländer, Hallen und Sonderkonstruktionen. Gefertigt und montiert im eigenen Betrieb.</p>
+                <p class="s4__cta vi">Projekt anfragen <b>→</b></p>
+                <div class="s4__band"><span>Treppen</span><span>Geländer</span><span>Hallenbau</span><span>Tore</span><span>Sonderbau</span><span>Treppen</span><span>Geländer</span><span>Hallenbau</span><span>Tore</span><span>Sonderbau</span></div>
+              </div>
+            </div>
+
+            <!-- 5 · Hellwig Bausachverständige (erfunden) -->
+            <div class="vw__pane" data-url="www.hellwig-gutachten.de" aria-hidden="true">
+              <div class="vw__site s5">
+                <div class="s5__bar vi"><span class="s5__brand">Hellwig <small>Bausachverständige</small></span><span class="s5__nav"><i>Gutachten</i><i>Ablauf</i><i>Kontakt</i></span></div>
+                <div class="s5__main">
+                  <div class="s5__text">
+                    <p class="s5__no vi">Gutachten Nr. 0418</p>
+                    <p class="s5__h vi">Klarheit vor dem <mark>Hauskauf.</mark></p>
+                    <p class="s5__copy vi">Baugutachten, Feuchte- und Schimmelschäden, Wertermittlung. Unabhängig, mit Bericht in fünf Werktagen.</p>
+                    <p class="s5__cta vi">Besichtigung vereinbaren <b>→</b></p>
+                  </div>
+                  <svg class="s5__plan vi" viewBox="0 0 260 200" aria-hidden="true">
+                    <g fill="none" stroke="currentColor">
+                      <path d="M20 20 H240 V180 H20 Z" stroke-width="4"/>
+                      <path d="M20 100 H120 M120 20 V70 M120 92 V180 M180 100 H240" stroke-width="2.5"/>
+                      <path d="M150 100 H160" stroke-width="2.5"/>
+                      <path d="M20 8 H240 M20 4 V12 M240 4 V12" stroke-width="1"/>
+                      <path d="M252 20 V180 M248 20 H256 M248 180 H256" stroke-width="1"/>
+                    </g>
+                    <text x="130" y="6" class="s5__dim">11,40 m</text>
+                    <circle class="s5__spot" cx="62" cy="150" r="16"/>
+                    <circle class="s5__dot" cx="62" cy="150" r="3"/>
+                    <text x="84" y="154" class="s5__dim s5__dim--rot">Feuchte 18 %</text>
+                  </svg>
+                </div>
+                <ol class="s5__steps vi">
+                  <li><b>01</b>Begehung vor Ort</li>
+                  <li><b>02</b>Messung und Fotos</li>
+                  <li><b>03</b>Schriftlicher Bericht</li>
+                </ol>
+              </div>
+            </div>
+
+          </div>
+        </figure>
       </div>
 
-      <!-- Konditionen statt Kennzahlen: alles hier ist eine Zusage, die wir
-           halten können, keine Messung, die wir belegen müssten. -->
-      <dl class="terms">
+      <p class="wrap vw__note">Alle Betriebe in diesem Fenster sind erfundene Beispiele.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       KONDITIONEN – vorher im Hero, jetzt eigene ruhige Sektion
+       ================================================================ -->
+  <section class="band band--tight" id="konditionen">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 class="display-m">Was wir zusagen.</h2>
+        </div>
+      </div>
+      <dl class="terms terms--still">
         <div class="terms__row">
           <dt>Festpreis</dt>
           <dd>Steht vor Projektstart und ändert sich nicht. Mehrarbeit ist unser Problem, nicht deins.</dd>
         </div>
         <div class="terms__row">
           <dt>Bis zum Launch</dt>
-          <dd>Zwei bis vier Wochen. Der längste Teil sind meist Fotos und Texte &ndash; dabei helfen wir.</dd>
+          <dd>Zwei bis vier Wochen. Der längste Teil sind meist Fotos und Texte, dabei helfen wir.</dd>
         </div>
         <div class="terms__row">
           <dt>Ansprechpartner</dt>
@@ -343,147 +542,13 @@
         </div>
         <div class="terms__row">
           <dt>Danach</dt>
-          <dd>Ein fester Monatsbetrag für Hosting, Wartung und Auffindbarkeit &ndash; monatlich kündbar.</dd>
+          <dd>Ein fester Monatsbetrag für Hosting, Wartung und Auffindbarkeit, monatlich kündbar.</dd>
         </div>
         <div class="terms__row">
           <dt>Erstgespräch</dt>
           <dd>30 Minuten, kostenlos, unverbindlich. Danach weißt du, was dein Auftritt braucht.</dd>
         </div>
       </dl>
-    </div>
-  </section>
-
-  <!-- ================================================================
-       SIGNATURE – "Die Baustelle"
-       Gepinnt und scroll-gescrubbt: eine Baukastenseite wird abgerissen
-       und neu gebaut. Das ist das Versprechen der Agentur als Bild.
-       ================================================================ -->
-  <section class="site-rebuild" id="baustelle">
-    <div class="rb">
-      <div class="rb__stage">
-        <div class="wrap">
-          <div class="rb__head">
-            <div>
-              <!-- Ziel der Übergabe: die grüne Hero-Zeile fährt beim Scrollen
-                   hierher und wird zu dieser Überschrift (initHandOff). -->
-              <h2 class="rb__title">Deine Website sollte es auch sein.</h2>
-              <p class="rb__disclaimer">Wir reißen die Seite einer Tischlerei ab und bauen sie neu. Tischlerei Brinkmann ist ein erfundener Beispielbetrieb.</p>
-            </div>
-            <div class="rb__side">
-              <p class="rb__state" data-phase="alt">
-                <span class="rb__dot" aria-hidden="true"></span><span class="rb__label">Bestand</span>
-              </p>
-              <div class="rb__caption"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="wrap rb__field">
-          <div class="rb__grid" aria-hidden="true"></div>
-
-          <div class="rb__stack">
-          <div class="rb__frame">
-            <div class="rb__chrome" aria-hidden="true">
-              <span class="rb__lights"><i></i><i></i><i></i></span>
-              <span class="rb__url">www.tischlerei-brinkmann.de/start.htm</span>
-            </div>
-
-            <div class="rb__viewport">
-              <!-- Zustand ALT: absichtlich so gebaut, wie es viele Betriebe kennen -->
-              <div class="old" aria-hidden="true">
-                <nav class="old__bar">
-                  <span>Startseite</span><span>Über uns</span><span>Leistungen</span><span>Gästebuch</span><span>Anfahrt</span>
-                </nav>
-                <p class="old__title">Herzlich Willkommen bei der<br>Tischlerei Brinkmann!</p>
-                <div class="old__body">
-                  <div class="old__lines">
-                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                  <div class="old__photo">BILD FOLGT</div>
-                </div>
-                <p class="old__btn">Hier klicken!</p>
-                <p class="old__counter">Besucher: 000412</p>
-                <div class="old__cookie">
-                  <span>Diese Website verwendet Cookies, um Ihr Erlebnis zu verbessern.</span>
-                  <b>Alle akzeptieren</b>
-                </div>
-              </div>
-
-              <!-- Zustand NEU: derselbe Betrieb, einmal gebaut.
-                   Diese Miniatur ist die Arbeitsprobe der Agentur – sie muss
-                   das Niveau zeigen, das ein Kunde bekommt, nicht nur „besser
-                   als vorher" sein. Deshalb eigene Navigation, ein Bildfeld
-                   mit Tiefe, eine echte Leistungszeile und ein Kontaktblock. -->
-              <div class="new" aria-hidden="true">
-                <div class="new__bar">
-                  <span class="new__brand"><svg class="new__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h10L9 20H2z"/><path d="M14 4h8v16H11z"/></svg>Brinkmann</span>
-                  <span class="new__nav"><i>Arbeiten</i><i>Werkstatt</i><i>Kontakt</i></span>
-                </div>
-
-                <!-- Die fertige Seite zeigt die Arbeit selbst: ein Foto statt eines
-                     gezeichneten Platzhalters. Das ist der Unterschied zum
-                     "BILD FOLGT" der alten Seite. Erzeugt mit Kie.ai (Nano
-                     Banana 2) für den erfundenen Beispielbetrieb. -->
-                <div class="new__img">
-                  <img class="new__photo"
-                       src="/assets/img/brinkmann-einbauschrank-1200.webp"
-                       srcset="/assets/img/brinkmann-einbauschrank-800.webp 800w,
-                               /assets/img/brinkmann-einbauschrank-1200.webp 1200w"
-                       sizes="(min-width: 820px) 34vw, 88vw"
-                       width="1200" height="806" alt="" fetchpriority="low" decoding="async">
-                </div>
-
-                <div class="new__main">
-                  <h3 class="new__h"><span>Möbel nach Maß.</span><em>Aus einer Werkstatt.</em></h3>
-                  <p class="new__copy">Einbauschränke, Küchen und Innenausbau. Gezeichnet, gebaut und montiert von denselben Leuten.</p>
-                  <p class="new__cta">Werkstatt-Termin anfragen <b>→</b></p>
-                </div>
-
-                <div class="new__strip">
-                  <span>Einbauschränke</span>
-                  <span>Küchen</span>
-                  <span>Innenausbau</span>
-                  <span>Türen</span>
-                </div>
-              </div>
-
-              <span class="rb__sweep" aria-hidden="true"></span>
-            </div>
-          </div>
-
-          <!-- Die Handy-Ansicht dockt zum Schluss an den Rahmen an. Sie zeigt
-               dieselbe Seite als Handyfassung: Name, Aussage, Bild, Aktion. -->
-          <div class="rb__phone" aria-hidden="true">
-            <div class="ph">
-              <span class="ph__img"></span>
-              <p class="ph__brand"><svg class="new__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h10L9 20H2z"/><path d="M14 4h8v16H11z"/></svg>Brinkmann</p>
-              <p class="ph__h">Möbel nach Maß. <em>Aus einer Werkstatt.</em></p>
-              <p class="ph__cta">Termin anfragen</p>
-            </div>
-          </div>
-          </div>
-        </div>
-
-        <!-- Ruhige Fassung für Nutzer, die Bewegung reduziert haben -->
-        <div class="wrap">
-          <div class="rb__static">
-            <div class="rb__static-head">
-              <h2 class="display-m">Was wir an einer Baukastenseite ändern.</h2>
-              <p class="rb__disclaimer">Am erfundenen Beispiel der Tischlerei Brinkmann.</p>
-            </div>
-            <div class="card">
-              <p class="card__label">Vorher</p>
-              <h3>Baukasten von der Stange</h3>
-              <p>„Herzlich Willkommen auf unserer Homepage!“, Systemschrift, zentrierter Blindtext, ein Gästebuch im Menü und eine Cookie-Wand über dem halben Inhalt. Auf dem Handy wird es nicht besser.</p>
-            </div>
-            <div class="card">
-              <p class="card__label">Nachher</p>
-              <h3>Gebaut für den Betrieb</h3>
-              <p>Was die Tischlerei macht, steht in der ersten Zeile. Darunter die Arbeit selbst und ein Weg zum Termin. Alles, was nicht dorthin führt, ist weg.</p>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -510,7 +575,7 @@
         </li>
         <li class="svc__row rev" data-rev-delay="0.07">
           <h3>Auffindbarkeit</h3>
-          <p>„Dachdecker“ plus deine Stadt – in diesem Moment entscheidet sich, wer den Auftrag bekommt.</p>
+          <p>„Zahnarzt“, „Café“ oder „Metallbau“ plus deine Stadt: In diesem Moment entscheidet sich, wer den Auftrag bekommt.</p>
         </li>
         <li class="svc__row rev" data-rev-delay="0.14">
           <h3>Betreuung</h3>
@@ -711,5 +776,6 @@
 <script src="/assets/js/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/lenis.min.js" defer></script>
 <script src="/assets/js/site.js?v=20261208a" defer></script>
+<script src="/assets/js/verwandlung.js?v=20261218a" defer></script>
 </body>
 </html>

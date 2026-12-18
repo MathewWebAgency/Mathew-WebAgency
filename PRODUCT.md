@@ -8,9 +8,14 @@ web
 
 ## Users
 
-Inhaberinnen und Inhaber kleiner lokaler Betriebe: Handwerk (Dachdeckerei, Elektrotechnik,
-Tischlerei, Sanitär, Metallbau, GaLaBau, Malerbetrieb), Kanzleien (Rechtsanwälte,
-Steuerberatung) und Dienstleister (Physiotherapie, Zahnarztpraxis, Fahrschule).
+Inhaberinnen und Inhaber von Betrieben jeder Branche, nicht mehr nur Handwerk
+(Entscheidung des Inhabers, 2026-12-18): Praxen (Zahnarzt, Physiotherapie),
+Gastronomie (Café, Restaurant), Handwerk (Tischlerei, Dachdeckerei, Elektro, Sanitär),
+Industrie und Metallbau, Sachverständige und Gutachter, Energieberatung, Kanzleien und
+weitere Dienstleister. Die Startseite zeigt diese Breite im Hero mit fünf erfundenen
+Beispielbetrieben (Praxis Dr. Ahrens, Café Kornblume, Tischlerei Brinkmann, Kortmann
+Metallbau, Hellwig Bausachverständige), jeder mit eigener Schrift und Farbwelt und mit
+sichtbarem Hinweis, dass sie erfunden sind.
 
 Die Situation: Der Betrieb liefert gute Arbeit, hat aber eine Baukasten- oder Alt-Website,
 die keine Anfragen bringt. Die Person entscheidet selbst und schnell, hat kein
