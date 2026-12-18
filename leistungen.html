@@ -29,6 +29,8 @@
 <link rel="preload" href="/assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="/assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20261218a">
+<link rel="stylesheet" href="/assets/css/verwandlung.css?v=20261218e">
+<link rel="stylesheet" href="/assets/css/leistungen.css?v=20261218a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -174,6 +176,74 @@
       <div class="lvx">
         <div class="lvx__name">
           <h2>Websites</h2>
+          <!-- Drei weitere erfundene Betriebe. Sie liegen als Stapel und
+               fächern sich auf, sobald man hinscrollt. -->
+          <figure class="lsz lsz--stapel" aria-label="Beispiele: Café, Bausachverständige, Physiotherapie">
+            <div class="vw__pane lsz__karte lsz__karte--1" aria-hidden="true">
+              <div class="vw__site s2">
+                <div class="s2__bar vi"><span>Karte</span><span>Backstube</span><span class="s2__res">Tisch reservieren</span></div>
+                <p class="s2__name vi">Kornblume</p>
+                <p class="s2__sub vi">Café &amp; Backstube am Marktplatz</p>
+                <div class="s2__menu">
+                  <p class="vi"><b>Frühstück</b><i></i><span>bis 15 Uhr</span></p>
+                  <p class="vi"><b>Kuchen</b><i></i><span>aus dem Ofen</span></p>
+                  <p class="vi"><b>Sauerteigbrot</b><i></i><span>ab 7 Uhr</span></p>
+                </div>
+                <svg class="s2__stamp vi" viewBox="0 0 120 120" aria-hidden="true">
+                  <defs><path id="s2kreis" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+                  <text><textPath href="#s2kreis">frisch gebacken · frisch gebacken · </textPath></text>
+                  <circle cx="60" cy="60" r="17"/>
+                </svg>
+              </div>
+            </div>
+            <div class="vw__pane lsz__karte lsz__karte--2" aria-hidden="true">
+              <div class="vw__site s5">
+                <div class="s5__bar vi"><span class="s5__brand">Hellwig <small>Bausachverständige</small></span><span class="s5__nav"><i>Gutachten</i><i>Ablauf</i><i>Kontakt</i></span></div>
+                <div class="s5__main">
+                  <div class="s5__text">
+                    <p class="s5__no vi">Gutachten Nr. 0418</p>
+                    <p class="s5__h vi">Klarheit vor dem <mark>Hauskauf.</mark></p>
+                    <p class="s5__copy vi">Baugutachten, Feuchte- und Schimmelschäden, Wertermittlung. Unabhängig, mit Bericht in fünf Werktagen.</p>
+                    <p class="s5__cta vi">Besichtigung vereinbaren <b>→</b></p>
+                  </div>
+                  <svg class="s5__plan vi" viewBox="0 0 260 200" aria-hidden="true">
+                    <g fill="none" stroke="currentColor">
+                      <path d="M20 20 H240 V180 H20 Z" stroke-width="4"/>
+                      <path d="M20 100 H120 M120 20 V70 M120 92 V180 M180 100 H240" stroke-width="2.5"/>
+                      <path d="M150 100 H160" stroke-width="2.5"/>
+                      <path d="M20 8 H240 M20 4 V12 M240 4 V12" stroke-width="1"/>
+                      <path d="M252 20 V180 M248 20 H256 M248 180 H256" stroke-width="1"/>
+                    </g>
+                    <text x="130" y="6" class="s5__dim">11,40 m</text>
+                    <circle class="s5__spot" cx="62" cy="150" r="16"/>
+                    <circle class="s5__dot" cx="62" cy="150" r="3"/>
+                    <text x="84" y="154" class="s5__dim s5__dim--rot">Feuchte 18 %</text>
+                  </svg>
+                </div>
+                <ol class="s5__steps vi">
+                  <li><b>01</b>Begehung vor Ort</li>
+                  <li><b>02</b>Messung und Fotos</li>
+                  <li><b>03</b>Schriftlicher Bericht</li>
+                </ol>
+              </div>
+            </div>
+            <div class="vw__pane lsz__karte lsz__karte--3" aria-hidden="true">
+              <div class="vw__site s8">
+                <div class="s8__bar"><span class="s8__brand"><i></i>Physio am Park</span><span class="s8__nav">Termin</span></div>
+                <p class="s8__kicker">Physiotherapie in Selm</p>
+                <p class="s8__h">Wieder<br><em>beweglich.</em></p>
+                <p class="s8__chips"><span>Krankengymnastik</span><span>Manuelle Therapie</span><span>Hausbesuche</span></p>
+                <p class="s8__cta">Termin anfragen <b>→</b></p>
+                <svg class="s8__bogen" viewBox="0 0 120 70" aria-hidden="true">
+                  <path class="s8__spur" d="M10 62 A50 50 0 0 1 110 62"/>
+                  <path class="s8__fuell" pathLength="1" d="M10 62 A50 50 0 0 1 110 62"/>
+                  <g class="s8__arm"><path d="M60 62 L60 20"/><circle cx="60" cy="18" r="5"/></g>
+                  <circle class="s8__gelenk" cx="60" cy="62" r="6"/>
+                </svg>
+              </div>
+            </div>
+            <figcaption class="lsz__note">Erfundene Beispiele.</figcaption>
+          </figure>
         </div>
 
         <div class="lvx__body">
@@ -204,10 +274,20 @@
       <div class="lvx">
         <div class="lvx__name">
           <h2>Auffindbarkeit</h2>
+          <!-- Angedeutete Suche: die Seite rutscht auf Platz 1. -->
+          <figure class="lsz lsz--suche" aria-label="Eine Suche nach Café Selm, das Café steht oben">
+            <div class="lsz__feld"><span class="lsz__lupe" aria-hidden="true"></span><span class="lsz__q" data-text="Café Selm">Café Selm</span><span class="lsz__cursor" aria-hidden="true"></span></div>
+            <ol class="lsz__treffer">
+              <li class="lsz__t lsz__t--a" aria-hidden="true"><i></i><span><b></b><b></b></span></li>
+              <li class="lsz__t lsz__t--b" aria-hidden="true"><i></i><span><b></b><b></b></span></li>
+              <li class="lsz__t lsz__t--du"><i></i><span><strong>Café Kornblume, Selm</strong><small>Heute geöffnet · Tisch reservieren</small></span></li>
+            </ol>
+            <figcaption class="lsz__note">Erfundenes Beispiel.</figcaption>
+          </figure>
         </div>
 
         <div class="lvx__body">
-          <p class="lead">&bdquo;Dachdecker&ldquo; plus deine Stadt. In diesem Moment entscheidet sich, wer den Auftrag bekommt.</p>
+          <p class="lead">&bdquo;Café&ldquo;, &bdquo;Physio&ldquo; oder &bdquo;Metallbau&ldquo; plus deine Stadt. In diesem Moment entscheidet sich, wer den Auftrag bekommt.</p>
 
           <h3 class="vh">Das hast du davon</h3>
           <ul class="lvx__list lvx__list--nutzen">
@@ -234,6 +314,16 @@
       <div class="lvx">
         <div class="lvx__name">
           <h2>Betreuung</h2>
+          <!-- Statuskarte: was im Monat im Hintergrund passiert. -->
+          <figure class="lsz lsz--status" aria-label="Statuskarte deiner Website">
+            <p class="lsz__kopf"><span class="lsz__live"><i></i>Online</span><span>www.dein-betrieb.de</span></p>
+            <ul class="lsz__checks">
+              <li><span class="lsz__haken" aria-hidden="true"></span>Updates eingespielt</li>
+              <li><span class="lsz__haken" aria-hidden="true"></span>Backup gesichert</li>
+              <li><span class="lsz__haken" aria-hidden="true"></span>Sicherheit geprüft</li>
+            </ul>
+            <p class="lsz__fuss">Ansprechpartner: Kian, auch per WhatsApp</p>
+          </figure>
         </div>
 
         <div class="lvx__body">
@@ -330,5 +420,6 @@
 <script src="/assets/js/gsap.min.js" defer></script>
 <script src="/assets/js/lenis.min.js" defer></script>
 <script src="/assets/js/site.js?v=20261218a" defer></script>
+<script src="/assets/js/leistungen.js?v=20261218a" defer></script>
 </body>
 </html>

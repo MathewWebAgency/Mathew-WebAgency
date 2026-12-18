@@ -1,11 +1,11 @@
 /* ==========================================================================
    Hero "Die Verwandlung"
    Unsere Seite bleibt Leinen und Moos. Nur das Fenster wechselt seine
-   Identität: Vorlage, Praxis, Café, Tischlerei, Metallbau, Gutachter.
+   Identität: Praxis, Fahrschule, Metallbau, Energiemakler.
 
    Zwei Zustände:
    - ohne .is-live (kein Skript, reduzierte Bewegung): ruhige Galerie, alle
-     fünf Beispiele nebeneinander, nichts klebt.
+     Beispiele nebeneinander, nichts klebt.
    - mit .is-live: die Bühne klebt (position: sticky), das Skript scrubbt
      eine Zeitleiste über die Höhe der Sektion.
 
@@ -18,7 +18,7 @@
   position: relative;
   background: var(--paper);
   color: var(--on-paper);
-  --vw-len: 680svh;
+  --vw-len: 500svh;
 }
 
 .vw__stage {
@@ -242,7 +242,7 @@
 }
 @media (min-width: 1000px) {
   .vw:not(.is-live) .vw__screen {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .vw:not(.is-live) .vw__pane {
     aspect-ratio: 4 / 3;
@@ -316,7 +316,7 @@
 
 @media (max-width: 819px) {
   .vw {
-    --vw-len: 580svh;
+    --vw-len: 430svh;
   }
   .vw__h {
     font-size: clamp(2.1rem, 9.2vw, 3.4rem);
@@ -1607,6 +1607,243 @@
     width: 4.4cqi;
     height: 0.8cqi;
   }
+}
+
+/* ==========================================================================
+   Handlungen: jede Beispielseite tut etwas, solange sie gezeigt wird.
+   Das Skript setzt .is-act auf die sichtbare Seite. Ohne die Klasse (in der
+   Galerie, im Fächer) steht alles im Ruhezustand.
+   ========================================================================== */
+
+/* Ein Mauszeiger, der wie ein Besucher klickt. */
+.vw__zeiger {
+  position: absolute;
+  z-index: 3;
+  width: 3.4cqi;
+  height: 3.4cqi;
+  pointer-events: none;
+  opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5 L4 19 L8.6 14.8 L11.6 21.4 L14.4 20.1 L11.5 13.7 L17.6 13.4 Z' fill='%23161a14' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  filter: drop-shadow(0 0.4cqi 0.6cqi rgba(0, 0, 0, 0.3));
+}
+@keyframes vwzeig {
+  0% { opacity: 0; transform: translate(16cqi, 11cqi); }
+  12% { opacity: 1; }
+  55% { transform: translate(0, 0) scale(1); }
+  62% { transform: translate(0, 0) scale(0.82); }
+  70% { transform: translate(0, 0) scale(1); }
+  88% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-1cqi, 1.5cqi); }
+}
+
+/* --- Praxis: Termin wird gebucht ----------------------------------------- */
+.s1__card strong {
+  display: grid;
+}
+.s1__frei,
+.s1__ok {
+  grid-area: 1 / 1;
+}
+.s1__ok {
+  color: var(--s1-mint);
+  opacity: 0;
+}
+.s1__card .vw__zeiger {
+  left: 62%;
+  top: 46%;
+}
+.is-act .s1__card .vw__zeiger { animation: vwzeig 2.2s 0.5s var(--ease) both; }
+.is-act .s1__frei { animation: vwaus 0.35s 1.75s ease both; }
+.is-act .s1__ok { animation: vwein 0.45s 1.85s var(--ease) both; }
+.is-act .s1__card { animation: s1puls 0.6s 1.7s var(--ease) both; }
+.is-act .s1__tag { animation: s1tag 0.5s 1.75s ease both; }
+@keyframes vwaus { to { opacity: 0; transform: translateY(-0.8cqi); } }
+@keyframes vwein { from { opacity: 0; transform: translateY(0.8cqi); } to { opacity: 1; transform: none; } }
+@keyframes s1puls {
+  40% { transform: scale(1.04); }
+  to { transform: none; box-shadow: 0 0 0 0.35cqi var(--s1-mint), 0 2cqi 4cqi -2cqi rgba(18, 64, 60, 0.35); }
+}
+@keyframes s1tag { to { background: var(--s1-ink); } }
+
+/* --- Fahrschule: Ampel springt um, das Auto fährt los ------------------- */
+.s6__ampel {
+  position: absolute;
+  right: 5cqi;
+  bottom: 12cqi;
+  display: grid;
+  gap: 0.6cqi;
+  padding: 0.8cqi;
+  background: #111;
+  border-radius: 1.4cqi;
+}
+.s6__ampel i {
+  width: 2.2cqi;
+  height: 2.2cqi;
+  border-radius: 50%;
+  background: #3a3a3a;
+}
+.s6__ampel i:first-child { background: #ff3b30; box-shadow: 0 0 1.4cqi #ff3b30; }
+.is-act .s6__ampel i:first-child { animation: s6rot 0.3s 1.1s ease both; }
+.is-act .s6__ampel i:last-child { animation: s6gruen 0.3s 1.2s ease both; }
+@keyframes s6rot { to { background: #3a3a3a; box-shadow: none; } }
+@keyframes s6gruen { to { background: #2bd96b; box-shadow: 0 0 1.4cqi #2bd96b; } }
+.s6__auto {
+  position: absolute;
+  left: -13cqi;
+  top: 54%;
+  width: 10cqi;
+  height: 3.6cqi;
+  border-radius: 1.4cqi 2cqi 2cqi 1.4cqi;
+  background: #ffd21f;
+  box-shadow: 0 0.5cqi 0.8cqi rgba(0, 0, 0, 0.45);
+}
+.s6__auto i {
+  position: absolute;
+  top: 0.5cqi;
+  bottom: 0.5cqi;
+  left: 4.6cqi;
+  width: 3cqi;
+  border-radius: 0.6cqi;
+  background: #111;
+}
+.s6__auto::after {
+  content: '';
+  position: absolute;
+  right: -0.2cqi;
+  top: 0.5cqi;
+  bottom: 0.5cqi;
+  width: 0.5cqi;
+  border-radius: 0.3cqi;
+  background: #fff7c2;
+  box-shadow: 1.5cqi 0 2cqi 0.6cqi rgba(255, 247, 194, 0.5);
+}
+.is-act .s6__auto { animation: s6los 3.4s 1.45s cubic-bezier(0.45, 0, 0.3, 1) infinite; }
+@keyframes s6los {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100cqi + 26cqi)); }
+}
+
+/* --- Metallbau: die Träger zeichnen sich, dann wird geschweißt ----------- */
+.s4__zug {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.is-act .s4__zug { animation: s4zeichne 1.6s var(--ease) both; }
+.is-act .s4__zug:nth-of-type(2) { animation-delay: 0.25s; }
+.is-act .s4__zug:nth-of-type(3) { animation-delay: 0.5s; }
+@keyframes s4zeichne { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.s4__naht {
+  position: absolute;
+  right: 21cqi;
+  top: 19cqi;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.s4__naht::before {
+  content: '';
+  position: absolute;
+  left: -1.6cqi;
+  top: -1.6cqi;
+  width: 3.2cqi;
+  height: 3.2cqi;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 18%, #ffb36b 35%, rgba(255, 90, 31, 0) 70%);
+  animation: s4glut 0.18s steps(2) infinite;
+}
+.s4__naht i {
+  position: absolute;
+  left: -0.15cqi;
+  top: 0;
+  width: 0.3cqi;
+  height: 1.6cqi;
+  border-radius: 0.2cqi;
+  background: linear-gradient(#fff4c4, #ff7a2f);
+  transform-origin: 50% 0;
+  transform: rotate(var(--w)) translateY(0.6cqi);
+  opacity: 0;
+}
+.s4__naht i:nth-child(1) { --w: 110deg; }
+.s4__naht i:nth-child(2) { --w: 145deg; animation-delay: 0.12s !important; }
+.s4__naht i:nth-child(3) { --w: 175deg; animation-delay: 0.3s !important; }
+.s4__naht i:nth-child(4) { --w: 205deg; animation-delay: 0.05s !important; }
+.s4__naht i:nth-child(5) { --w: 235deg; animation-delay: 0.22s !important; }
+.s4__naht i:nth-child(6) { --w: 160deg; animation-delay: 0.4s !important; }
+.s4__naht i:nth-child(7) { --w: 220deg; animation-delay: 0.34s !important; }
+.is-act .s4__naht { animation: vwein 0.2s 1.7s ease both; }
+.is-act .s4__naht i { animation: s4funke 0.55s ease-out infinite; }
+@keyframes s4funke {
+  0% { opacity: 1; transform: rotate(var(--w)) translateY(0.6cqi); }
+  100% { opacity: 0; transform: rotate(var(--w)) translateY(6cqi) scaleY(0.4); }
+}
+@keyframes s4glut { 50% { opacity: 0.55; } }
+
+/* --- Energiemakler: Rechnung hochladen, Bestätigung kommt --------------- */
+.s7__cta {
+  position: relative;
+}
+.s7__cta .vw__zeiger {
+  left: 70%;
+  top: 40%;
+}
+.is-act .s7__cta .vw__zeiger { animation: vwzeig 2.2s 0.5s var(--ease) both; }
+.is-act .s7__cta { animation: s7druck 0.4s 1.7s ease both; }
+@keyframes s7druck { 40% { transform: scale(0.95); } }
+.s7__toast {
+  position: absolute;
+  z-index: 4;
+  left: 53%;
+  bottom: 15cqi;
+  display: inline-flex;
+  align-items: center;
+  gap: 1cqi;
+  margin: 0;
+  padding: 0.9cqi 1.8cqi 0.9cqi 0.9cqi;
+  border-radius: 99px;
+  background: rgba(230, 242, 239, 0.1);
+  border: 1px solid rgba(230, 242, 239, 0.2);
+  font-size: 1.3cqi;
+  opacity: 0;
+}
+.s7__toast b {
+  display: grid;
+  place-items: center;
+  width: 2.4cqi;
+  height: 2.4cqi;
+  border-radius: 50%;
+  background: #2bd96b;
+  color: #0c3a40;
+  font-size: 1.3cqi;
+}
+.is-act .s7__toast { animation: vwein 0.5s 2s var(--ease) both; }
+
+@container pane (max-width: 460px) {
+  .vw__zeiger { width: 6cqi; height: 6cqi; }
+  .s6__ampel { right: 6cqi; bottom: 20cqi; gap: 1cqi; padding: 1.4cqi; border-radius: 2.4cqi; }
+  .s6__ampel i { width: 3.6cqi; height: 3.6cqi; }
+  .s6__auto { width: 17cqi; height: 6cqi; left: -20cqi; }
+  .is-act .s6__auto { animation-delay: 0.6s; }
+  .s6__auto i { left: 8cqi; width: 5cqi; top: 0.9cqi; bottom: 0.9cqi; }
+  .s7__toast { font-size: 2.8cqi; gap: 2cqi; padding: 1.6cqi 3cqi 1.6cqi 1.6cqi; }
+  .s7__toast b { width: 4.6cqi; height: 4.6cqi; font-size: 2.6cqi; }
+  .s4__naht { right: 18cqi; top: 34cqi; }
+  /* Im schmalen Fenster stünde die Ampel im Text. Das Auto fährt trotzdem. */
+  .s6__ampel { display: none; }
+  /* Das Diagramm liegt hier unter dem Rand: die Bestätigung kommt oben
+     als Benachrichtigung herein. */
+  .s7__toast {
+    left: auto;
+    bottom: auto;
+    top: 15cqi;
+    right: 4cqi;
+    background: #10505a;
+    box-shadow: 0 2cqi 4cqi -1cqi rgba(0, 0, 0, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-act *,
+  .is-act .s4__naht::before { animation: none !important; }
 }
 
 /* Bewegung in den Beispielen nur, wenn erlaubt. */

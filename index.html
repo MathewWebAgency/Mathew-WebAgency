@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="/assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20261218a">
-<link rel="stylesheet" href="/assets/css/verwandlung.css?v=20261218a">
+<link rel="stylesheet" href="/assets/css/verwandlung.css?v=20261218e">
 
 <script type="application/ld+json">
 {
@@ -335,15 +335,13 @@
           </h1>
 
           <p class="vw__fuer">
-            <span class="vh">Websites nach Maß für Praxen, Fahrschulen, Cafés, Metallbau, Sachverständige und Energiemakler.</span>
+            <span class="vh">Websites nach Maß für Praxen, Fahrschulen, Metallbau und Energiemakler.</span>
             <span class="vw__roll" aria-hidden="true">
               <span class="vw__roll-in">
                 <span class="vw__roll-hint">Fahr mal drüber.</span>
                 <span>Für die Zahnarztpraxis.</span>
                 <span>Für die Fahrschule.</span>
-                <span>Für das Café.</span>
                 <span>Für den Metallbau.</span>
-                <span>Für das Gutachterbüro.</span>
                 <span>Für den Energiemakler.</span>
                 <span class="vw__roll-end">Für deinen Betrieb.</span>
               </span>
@@ -358,10 +356,8 @@
           <ol class="vw__list" aria-label="Beispiele">
             <li><button type="button" data-vw-go="0"><span>Praxis</span></button></li>
             <li><button type="button" data-vw-go="1"><span>Fahrschule</span></button></li>
-            <li><button type="button" data-vw-go="2"><span>Café</span></button></li>
-            <li><button type="button" data-vw-go="3"><span>Metallbau</span></button></li>
-            <li><button type="button" data-vw-go="4"><span>Gutachter</span></button></li>
-            <li><button type="button" data-vw-go="5"><span>Energiemakler</span></button></li>
+            <li><button type="button" data-vw-go="2"><span>Metallbau</span></button></li>
+            <li><button type="button" data-vw-go="3"><span>Energiemakler</span></button></li>
           </ol>
         </div>
 
@@ -393,8 +389,9 @@
                     <span class="s1__blob"></span>
                     <span class="s1__card">
                       <small>Nächster freier Termin</small>
-                      <strong>Do, 8:30 Uhr</strong>
-                      <span class="s1__days"><i></i><i class="on"></i><i></i><i class="on"></i><i></i></span>
+                      <strong><span class="s1__frei">Do, 8:30 Uhr</span><span class="s1__ok">Gebucht ✓</span></strong>
+                      <span class="s1__days"><i></i><i class="on"></i><i></i><i class="on s1__tag"></i><i></i></span>
+                      <span class="vw__zeiger" aria-hidden="true"></span>
                     </span>
                     <span class="s1__badge">Angstpatienten willkommen</span>
                   </div>
@@ -412,26 +409,8 @@
                 <p class="s6__copy vi">Theorie dienstags und donnerstags um 18:30 Uhr. Fahrstunden auch samstags.</p>
                 <p class="s6__chips vi"><span>Klasse B</span><span>BE</span><span>A2</span><span>Automatik</span></p>
                 <p class="s6__cta vi">Jetzt anmelden <b>→</b></p>
-                <div class="s6__road"><span class="s6__lane"></span></div>
-              </div>
-            </div>
-
-            <!-- Café Kornblume (erfunden) -->
-            <div class="vw__pane" data-url="www.cafe-kornblume.de" data-tint="#c0485e" aria-hidden="true">
-              <div class="vw__site s2">
-                <div class="s2__bar vi"><span>Karte</span><span>Backstube</span><span class="s2__res">Tisch reservieren</span></div>
-                <p class="s2__name vi">Kornblume</p>
-                <p class="s2__sub vi">Café &amp; Backstube am Marktplatz</p>
-                <div class="s2__menu">
-                  <p class="vi"><b>Frühstück</b><i></i><span>bis 15 Uhr</span></p>
-                  <p class="vi"><b>Kuchen</b><i></i><span>aus dem Ofen</span></p>
-                  <p class="vi"><b>Sauerteigbrot</b><i></i><span>ab 7 Uhr</span></p>
-                </div>
-                <svg class="s2__stamp vi" viewBox="0 0 120 120" aria-hidden="true">
-                  <defs><path id="s2kreis" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
-                  <text><textPath href="#s2kreis">frisch gebacken · frisch gebacken · </textPath></text>
-                  <circle cx="60" cy="60" r="17"/>
-                </svg>
+                <span class="s6__ampel" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="s6__road"><span class="s6__lane"></span><span class="s6__auto"><i></i></span></div>
               </div>
             </div>
 
@@ -441,49 +420,17 @@
                 <div class="s4__bar vi"><span class="s4__brand">KORTMANN</span><span class="s4__nav"><i>Leistungen</i><i>Referenzen</i><i>Karriere</i></span></div>
                 <svg class="s4__beam" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                   <g fill="none" stroke="currentColor" stroke-width="1">
-                    <path d="M0 150 L400 150 M0 162 L400 162"/>
-                    <path d="M20 150 L60 40 L100 150 L140 40 L180 150 L220 40 L260 150 L300 40 L340 150 L380 40"/>
-                    <path d="M40 40 L400 40 M40 28 L400 28"/>
+                    <path class="s4__zug" pathLength="1" d="M0 150 L400 150 M0 162 L400 162"/>
+                    <path class="s4__zug" pathLength="1" d="M20 150 L60 40 L100 150 L140 40 L180 150 L220 40 L260 150 L300 40 L340 150 L380 40"/>
+                    <path class="s4__zug" pathLength="1" d="M40 40 L400 40 M40 28 L400 28"/>
                     <path d="M0 190 L400 190" stroke-dasharray="4 6"/>
                   </g>
                 </svg>
+                <span class="s4__naht" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
                 <p class="s4__h vi">Stahl,<br>der trägt.</p>
                 <p class="s4__copy vi">Treppen, Geländer, Hallen und Sonderkonstruktionen. Gefertigt und montiert im eigenen Betrieb.</p>
                 <p class="s4__cta vi">Projekt anfragen <b>→</b></p>
                 <div class="s4__band"><span>Treppen</span><span>Geländer</span><span>Hallenbau</span><span>Tore</span><span>Sonderbau</span><span>Treppen</span><span>Geländer</span><span>Hallenbau</span><span>Tore</span><span>Sonderbau</span></div>
-              </div>
-            </div>
-
-            <!-- Hellwig Bausachverständige (erfunden) -->
-            <div class="vw__pane" data-url="www.hellwig-gutachten.de" data-tint="#2a4f80" aria-hidden="true">
-              <div class="vw__site s5">
-                <div class="s5__bar vi"><span class="s5__brand">Hellwig <small>Bausachverständige</small></span><span class="s5__nav"><i>Gutachten</i><i>Ablauf</i><i>Kontakt</i></span></div>
-                <div class="s5__main">
-                  <div class="s5__text">
-                    <p class="s5__no vi">Gutachten Nr. 0418</p>
-                    <p class="s5__h vi">Klarheit vor dem <mark>Hauskauf.</mark></p>
-                    <p class="s5__copy vi">Baugutachten, Feuchte- und Schimmelschäden, Wertermittlung. Unabhängig, mit Bericht in fünf Werktagen.</p>
-                    <p class="s5__cta vi">Besichtigung vereinbaren <b>→</b></p>
-                  </div>
-                  <svg class="s5__plan vi" viewBox="0 0 260 200" aria-hidden="true">
-                    <g fill="none" stroke="currentColor">
-                      <path d="M20 20 H240 V180 H20 Z" stroke-width="4"/>
-                      <path d="M20 100 H120 M120 20 V70 M120 92 V180 M180 100 H240" stroke-width="2.5"/>
-                      <path d="M150 100 H160" stroke-width="2.5"/>
-                      <path d="M20 8 H240 M20 4 V12 M240 4 V12" stroke-width="1"/>
-                      <path d="M252 20 V180 M248 20 H256 M248 180 H256" stroke-width="1"/>
-                    </g>
-                    <text x="130" y="6" class="s5__dim">11,40 m</text>
-                    <circle class="s5__spot" cx="62" cy="150" r="16"/>
-                    <circle class="s5__dot" cx="62" cy="150" r="3"/>
-                    <text x="84" y="154" class="s5__dim s5__dim--rot">Feuchte 18 %</text>
-                  </svg>
-                </div>
-                <ol class="s5__steps vi">
-                  <li><b>01</b>Begehung vor Ort</li>
-                  <li><b>02</b>Messung und Fotos</li>
-                  <li><b>03</b>Schriftlicher Bericht</li>
-                </ol>
               </div>
             </div>
 
@@ -496,7 +443,7 @@
                     <p class="s7__kicker vi">Energiemakler für Betriebe</p>
                     <p class="s7__h vi">Strom und Gas.<br><em>Neu verhandelt.</em></p>
                     <p class="s7__copy vi">Wir vergleichen Versorger, verhandeln Rahmenverträge und kümmern uns um den Wechsel.</p>
-                    <p class="s7__cta vi">Rechnung hochladen <b>→</b></p>
+                    <p class="s7__cta vi">Rechnung hochladen <b>→</b><span class="vw__zeiger" aria-hidden="true"></span></p>
                   </div>
                   <div class="s7__chart vi">
                     <svg viewBox="0 0 240 150" aria-hidden="true">
@@ -507,6 +454,7 @@
                     <p class="s7__legend"><span class="a">bisheriger Tarif</span><span class="n">neuer Rahmenvertrag</span></p>
                   </div>
                 </div>
+                <p class="s7__toast" aria-hidden="true"><b>✓</b>Rechnung hochgeladen. Angebot folgt.</p>
               </div>
             </div>
 
@@ -781,6 +729,6 @@
 <script src="/assets/js/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/lenis.min.js" defer></script>
 <script src="/assets/js/site.js?v=20261218a" defer></script>
-<script src="/assets/js/verwandlung.js?v=20261218a" defer></script>
+<script src="/assets/js/verwandlung.js?v=20261218b" defer></script>
 </body>
 </html>

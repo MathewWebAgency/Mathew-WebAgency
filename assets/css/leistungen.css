@@ -1,0 +1,408 @@
+/* ==========================================================================
+   Leistungsseite: drei kleine Szenen neben den Namen.
+   Jede spielt einmal, wenn man zu ihr scrollt, und bleibt dann stehen.
+   Ohne Skript und bei reduzierter Bewegung steht gleich das Endbild da:
+   Der Ausgangszustand gilt nur unter .lsz--warten, das setzt das Skript.
+   ========================================================================== */
+
+.lsz {
+  position: relative;
+  margin: clamp(1.5rem, 3vw, 2.2rem) 0 0;
+  width: 100%;
+  max-width: 27rem;
+}
+.lsz__note {
+  margin-top: 0.7rem;
+  font-size: 0.75rem;
+  color: var(--on-paper-dim);
+}
+.band--ink .lsz__note {
+  color: var(--on-ink-dim);
+}
+
+/* --- Websites: Stapel, der sich auffächert ------------------------------ */
+
+.lsz--stapel {
+  aspect-ratio: 5 / 4;
+}
+.lsz--stapel .lsz__note {
+  position: absolute;
+  left: 0;
+  bottom: -0.4rem;
+  margin: 0;
+}
+.lsz__karte {
+  position: absolute;
+  left: 16%;
+  top: 14%;
+  width: 68%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 22px 40px -22px rgba(30, 39, 24, 0.55),
+    0 8px 16px -10px rgba(30, 39, 24, 0.3);
+  transition: transform 1.05s var(--ease);
+}
+.lsz__karte--1 { z-index: 1; transform: translate(-27%, 9%) rotate(-9deg); }
+.lsz__karte--2 { z-index: 2; transform: translate(0, -5%) rotate(-1deg); transition-delay: 0.06s; }
+.lsz__karte--3 { z-index: 3; transform: translate(26%, 13%) rotate(7deg); transition-delay: 0.12s; }
+.lsz--warten:not(.is-an) .lsz__karte--1 { transform: translate(-3%, 4%) rotate(-3deg); }
+.lsz--warten:not(.is-an) .lsz__karte--2 { transform: translate(0, 2%) rotate(1.5deg); }
+.lsz--warten:not(.is-an) .lsz__karte--3 { transform: translate(2%, 6%) rotate(-0.5deg); }
+
+/* Physio am Park (erfunden). Lebt nur in kleinen Karten, deshalb gleich
+   in den Maßen eines schmalen Fensters gesetzt. */
+.s8 {
+  background: #eceaf8;
+  color: #23255e;
+  font-family: var(--bk-font);
+}
+.s8__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4cqi 6cqi;
+}
+.s8__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8cqi;
+  font-weight: 700;
+  font-size: 4.2cqi;
+}
+.s8__brand i {
+  width: 3.4cqi;
+  height: 3.4cqi;
+  border-radius: 50%;
+  background: #ff7a59;
+}
+.s8__nav {
+  font-size: 3.2cqi;
+  font-weight: 600;
+  border: 0.4cqi solid currentColor;
+  border-radius: 99px;
+  padding: 1cqi 3cqi;
+}
+.s8__kicker {
+  margin: 3cqi 6cqi 0;
+  font-size: 3.1cqi;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e0603f;
+}
+.s8__h {
+  margin: 1.6cqi 6cqi 0;
+  font-size: 12.5cqi;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.s8__h em {
+  font-style: normal;
+  color: #ff7a59;
+}
+.s8__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4cqi;
+  max-width: 56cqi;
+  margin: 4cqi 6cqi 0;
+}
+.s8__chips span {
+  background: #fff;
+  border-radius: 99px;
+  padding: 1cqi 2.4cqi;
+  font-size: 2.8cqi;
+  font-weight: 600;
+}
+.s8__cta {
+  display: inline-block;
+  margin: 4cqi 6cqi 0;
+  padding: 2.2cqi 4cqi;
+  border-radius: 99px;
+  background: #23255e;
+  color: #fff;
+  font-size: 3.2cqi;
+  font-weight: 700;
+}
+.s8__bogen {
+  position: absolute;
+  right: 5cqi;
+  bottom: 7cqi;
+  width: 34cqi;
+  overflow: visible;
+}
+.s8__spur,
+.s8__fuell {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.s8__spur { stroke: #d6d2f0; }
+.s8__fuell {
+  stroke: #ff7a59;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0.2;
+  transition: stroke-dashoffset 1.7s var(--ease) 0.15s;
+}
+.s8__arm {
+  transform-box: view-box;
+  transform-origin: 60px 62px;
+  transform: rotate(55deg);
+  transition: transform 1.7s var(--ease) 0.15s;
+}
+.s8__arm path {
+  stroke: #23255e;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.s8__arm circle,
+.s8__gelenk {
+  fill: #23255e;
+}
+.lsz--warten .lsz__karte--3:not(.is-act) .s8__arm { transform: rotate(-70deg); }
+.lsz--warten .lsz__karte--3:not(.is-act) .s8__fuell { stroke-dashoffset: 0.89; }
+
+/* --- Auffindbarkeit: Suche, das Café rutscht nach oben ----------------- */
+
+.lsz--suche > .lsz__feld,
+.lsz--suche > .lsz__treffer {
+  position: relative;
+}
+.lsz__feld {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--r-pill);
+  background: #fbfaf5;
+  color: #1e2718;
+  font-size: 1rem;
+  box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.6);
+}
+.lsz__lupe {
+  position: relative;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+  flex: none;
+}
+.lsz__lupe::after {
+  content: '';
+  position: absolute;
+  right: -0.35rem;
+  bottom: -0.3rem;
+  width: 0.4rem;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.lsz__cursor {
+  width: 1.5px;
+  height: 1.15em;
+  margin-left: -0.55rem;
+  background: currentColor;
+  animation: lszblink 1s steps(2) infinite;
+}
+@keyframes lszblink { 50% { opacity: 0; } }
+
+.lsz__treffer {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  height: calc(3 * 3.6rem + 2 * 0.5rem);
+}
+.lsz__t {
+  --p: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0 0.9rem;
+  border-radius: var(--r-md);
+  background: rgba(240, 238, 227, 0.07);
+  border: 1px solid var(--line-ink);
+  transform: translateY(calc(var(--p) * (3.6rem + 0.5rem)));
+  transition: transform 0.9s var(--ease), opacity 0.5s var(--ease), background 0.6s, border-color 0.6s;
+}
+.lsz__t i {
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: rgba(240, 238, 227, 0.14);
+}
+.lsz__t span {
+  display: grid;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+}
+.lsz__t b {
+  display: block;
+  height: 0.5rem;
+  width: 72%;
+  border-radius: 99px;
+  background: rgba(240, 238, 227, 0.16);
+}
+.lsz__t b + b {
+  width: 46%;
+  opacity: 0.7;
+}
+.lsz__t strong {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--on-ink);
+}
+.lsz__t small {
+  font-size: 0.78rem;
+  color: var(--on-ink-dim);
+}
+.lsz__t--a { --p: 1; }
+.lsz__t--b { --p: 2; }
+.lsz__t--du {
+  --p: 0;
+  background: rgba(201, 213, 110, 0.12);
+  border-color: rgba(201, 213, 110, 0.55);
+}
+.lsz__t--du i {
+  background: #c0485e;
+  box-shadow: 0 0 0 3px rgba(192, 72, 94, 0.25);
+}
+/* Ausgangslage: das Café steht unten, die Treffer sind noch nicht da. */
+.lsz--warten:not(.is-oben) .lsz__t--a { --p: 0; }
+.lsz--warten:not(.is-oben) .lsz__t--b { --p: 1; }
+.lsz--warten:not(.is-oben) .lsz__t--du {
+  --p: 2;
+  background: rgba(240, 238, 227, 0.07);
+  border-color: var(--line-ink);
+}
+.lsz--warten:not(.is-treffer) .lsz__t {
+  opacity: 0;
+  transform: translateY(calc(var(--p) * (3.6rem + 0.5rem) + 0.6rem));
+}
+.lsz--warten .lsz__t:nth-child(2) { transition-delay: 0s, 0.08s, 0s, 0s; }
+.lsz--warten .lsz__t:nth-child(3) { transition-delay: 0s, 0.16s, 0s, 0s; }
+
+/* --- Betreuung: Haken nacheinander ------------------------------------- */
+
+.lsz--status {
+  padding: 1.1rem 1.25rem 1rem;
+  border-radius: 14px;
+  background: #fbfaf5;
+  border: 1px solid var(--line-paper-stark);
+  box-shadow: 0 24px 44px -30px rgba(30, 39, 24, 0.5);
+}
+.lsz__kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 0.4rem;
+  font-family: var(--code);
+  font-size: 0.72rem;
+  color: var(--on-paper-dim);
+}
+.lsz__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--gruen);
+}
+.lsz__live i {
+  position: relative;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #2bb35d;
+}
+.lsz__live i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #2bb35d;
+  animation: lszpuls 2s ease-out infinite;
+}
+@keyframes lszpuls {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(2.8); opacity: 0; }
+}
+.lsz__checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lsz__checks li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line-paper);
+  font-size: 0.98rem;
+  color: var(--on-paper);
+  transition: color 0.4s;
+}
+.lsz__haken {
+  position: relative;
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--gruen);
+  background: var(--gruen);
+  transition: background 0.35s var(--ease), border-color 0.35s, transform 0.45s var(--ease);
+}
+.lsz__haken::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 0.32rem;
+  height: 0.6rem;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition: opacity 0.3s;
+}
+.lsz__checks li:nth-child(2),
+.lsz__checks li:nth-child(2) .lsz__haken,
+.lsz__checks li:nth-child(2) .lsz__haken::after { transition-delay: 0.6s; }
+.lsz__checks li:nth-child(3),
+.lsz__checks li:nth-child(3) .lsz__haken,
+.lsz__checks li:nth-child(3) .lsz__haken::after { transition-delay: 1.2s; }
+.lsz__checks li:nth-child(1),
+.lsz__checks li:nth-child(1) .lsz__haken,
+.lsz__checks li:nth-child(1) .lsz__haken::after { transition-delay: 0s; }
+.lsz--warten:not(.is-an) .lsz__checks li { color: var(--on-paper-dim); }
+.lsz--warten:not(.is-an) .lsz__haken {
+  background: transparent;
+  border-color: var(--line-paper-stark);
+  transform: scale(0.85);
+}
+.lsz--warten:not(.is-an) .lsz__haken::after { opacity: 0; }
+.lsz__fuss {
+  margin: 0.2rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-paper);
+  font-size: 0.82rem;
+  color: var(--on-paper-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lsz *,
+  .lsz *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
