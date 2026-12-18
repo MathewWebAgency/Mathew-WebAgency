@@ -2012,6 +2012,28 @@ a:not([class]):focus-visible {
     display: none;
   }
 }
+
+/* Die Zeitleiste steht auf Papier wie die Bänder unter dem Seitenkopf der
+   anderen Seiten. Statt jede Farbe einzeln umzustellen, werden die
+   Farbwerte der dunklen Fassung hier lokal auf die hellen umgelegt:
+   Linien, Knoten, Ziffern und Texte folgen von selbst. */
+.track.band--ink.track--papier {
+  --ink: var(--paper);
+  --on-ink: var(--on-paper);
+  --on-ink-dim: var(--on-paper-dim);
+  --line-ink: var(--line-paper-stark);
+  --gruen-hell: var(--gruen);
+  --sand: var(--on-paper-dim);
+  --wash: rgba(59, 101, 38, 0.2);
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, rgba(38, 52, 31, 0.13) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+  color: var(--on-paper);
+}
+.track.band--ink.track--papier::after {
+  background-image: radial-gradient(circle, rgba(59, 101, 38, 0.7) 1.7px, transparent 2.3px);
+  background-size: 18px 18px;
+}
 .track__stage {
   display: none;
 }

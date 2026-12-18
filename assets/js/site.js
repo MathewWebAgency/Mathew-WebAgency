@@ -54,7 +54,7 @@
     /* Der Header nimmt die Farbe der Fläche an, über der er gerade steht:
        über dem dunklen Seitenkopf, dunklen Bändern (auch der Zeitleiste im
        Ablauf) und dem Fuß läuft er dunkel, sonst hell. */
-    var dunkel = [].slice.call(document.querySelectorAll('.phead, .band--ink, .ftr'));
+    var dunkel = [].slice.call(document.querySelectorAll('.phead, .band--ink:not(.track--papier), .ftr'));
 
     function onScroll() {
       hdr.classList.toggle('is-stuck', window.scrollY > 24);
