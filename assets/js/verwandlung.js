@@ -301,10 +301,14 @@
       tl.from(
         device,
         {
+          /* Ganz unter den Bildrand: am Anfang ist vom Fenster nichts zu
+             sehen. Gemessen wird vor jeder Verschiebung. */
           y: function () {
-            return mehr() + device.offsetHeight * 0.42;
+            var b = vw.querySelector('.vw__stage') || vw;
+            var oben = device.getBoundingClientRect().top - b.getBoundingClientRect().top;
+            return Math.max(mehr() + device.offsetHeight * 0.42, b.clientHeight - oben + 24);
           },
-          scale: 0.86,
+          scale: 0.9,
           transformOrigin: '50% 0',
           ease: 'power2.inOut',
           duration: V
