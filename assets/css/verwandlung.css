@@ -1853,6 +1853,26 @@
   .is-act .s4__naht::before { animation: none !important; }
 }
 
+/* Handy: die Beispielseiten verkleinert zeigen statt nur Ausschnitte.
+   Alle Maße in den Seiten hängen an der Breite des Rahmens (cqi). Die
+   Seite bekommt deshalb einen um ein Viertel größeren Kasten, ihre
+   Schriften bleiben aber an der Rahmenbreite gemessen: Es passt ein
+   Viertel mehr hinein. `scale` bringt den Kasten zurück auf Rahmengröße.
+   `scale` ist eine eigene Eigenschaft neben dem `transform`, das GSAP für
+   das Wischen schreibt; Rahmen und Seite laufen weiter deckungsgleich. */
+@media (max-width: 699px) {
+  .vw.is-live .vw__site {
+    width: 125%;
+    height: 125%;
+    transform-origin: 0 0;
+    scale: 0.8;
+  }
+  /* Mit dem größeren Kasten passt die Terminkarte wieder samt Text. */
+  .vw.is-live .s1__copy {
+    display: block;
+  }
+}
+
 /* Bewegung in den Beispielen nur, wenn erlaubt. */
 @media (prefers-reduced-motion: reduce) {
   .s2__stamp,

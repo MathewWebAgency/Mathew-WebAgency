@@ -2927,7 +2927,10 @@ a:not([class]):focus-visible {
   /* Auf dem Handy: Titel, dann sofort der Knopf. Die Konditionen stehen
      weiter unten ohnehin (Ablauf, FAQ) und drückten das Erstgespräch aus
      dem ersten Bildschirm. */
-  .terms {
+  /* Das galt dem alten Hero. Unter dem neuen stehen die Zusagen in
+     einem eigenen Abschnitt und müssen sichtbar sein, sonst bleibt unter
+     der Überschrift nur leerer Raum. */
+  .terms:not(.terms--still) {
     display: none;
   }
   .hero__sign {
