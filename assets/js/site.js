@@ -1031,29 +1031,38 @@
      Zeiger auf. Nur Mausgeräte, nur mit erlaubter Bewegung. Ein Schreiben
      pro Bild. */
   function initPheadMoos() {
-    var kopf = document.querySelector('.phead');
-    if (!kopf || reduced || !window.matchMedia('(hover: hover)').matches) return;
-    var x = 0, y = 0, offen = false;
-    kopf.addEventListener(
+    /* Gilt für den Seitenkopf und jedes Band: die Fläche unter dem Zeiger
+       bekommt --mx/--my, die anderen verlieren sie. */
+    if (reduced || !window.matchMedia('(hover: hover)').matches) return;
+    var flaeche = null, x = 0, y = 0, offen = false;
+    function setze() {
+      offen = false;
+      if (!flaeche) return;
+      flaeche.style.setProperty('--mx', x + 'px');
+      flaeche.style.setProperty('--my', y + 'px');
+    }
+    document.addEventListener(
       'pointermove',
       function (e) {
-        var r = kopf.getBoundingClientRect();
+        var el = e.target.closest ? e.target.closest('.phead, .band') : null;
+        if (el !== flaeche) {
+          if (flaeche) {
+            flaeche.style.removeProperty('--mx');
+            flaeche.style.removeProperty('--my');
+          }
+          flaeche = el;
+        }
+        if (!flaeche) return;
+        var r = flaeche.getBoundingClientRect();
         x = e.clientX - r.left;
         y = e.clientY - r.top;
-        if (offen) return;
-        offen = true;
-        requestAnimationFrame(function () {
-          offen = false;
-          kopf.style.setProperty('--mx', x + 'px');
-          kopf.style.setProperty('--my', y + 'px');
-        });
+        if (!offen) {
+          offen = true;
+          requestAnimationFrame(setze);
+        }
       },
       { passive: true }
     );
-    kopf.addEventListener('pointerleave', function () {
-      kopf.style.removeProperty('--mx');
-      kopf.style.removeProperty('--my');
-    });
   }
 
   /* Copyright-Jahr: stellt sich zum Jahreswechsel von selbst um. Im HTML

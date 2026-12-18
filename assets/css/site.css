@@ -336,6 +336,45 @@ a:not([class]):focus-visible {
   padding-top: clamp(2.25rem, 5vh, 3.5rem);
 }
 
+/* Punkteraster wie im Hero der Startseite: ganz leise auf jedem Band,
+   rund um den Zeiger kräftiger. Oben und unten läuft es aus, damit die
+   Wechsel zwischen den Bändern sauber bleiben. Reine Hintergrundbilder;
+   das Skript setzt nur --mx/--my. */
+.band:not(.phead) {
+  isolation: isolate;
+}
+.band:not(.phead)::before,
+.band:not(.phead)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 18px 18px;
+  background-position: center top;
+}
+.band:not(.phead)::before {
+  background-image: radial-gradient(circle, rgba(38, 52, 31, 0.13) 1px, transparent 1.5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+.band:not(.phead)::after {
+  background-image: radial-gradient(circle, rgba(59, 101, 38, 0.7) 1.7px, transparent 2.3px);
+  -webkit-mask-image: radial-gradient(200px circle at var(--mx, -600px) var(--my, -600px), #000 0, rgba(0, 0, 0, 0.35) 45%, transparent 100%);
+  mask-image: radial-gradient(200px circle at var(--mx, -600px) var(--my, -600px), #000 0, rgba(0, 0, 0, 0.35) 45%, transparent 100%);
+}
+.band--ink:not(.phead)::before {
+  background-image: radial-gradient(circle, rgba(240, 238, 227, 0.07) 1px, transparent 1.5px);
+}
+.band--ink:not(.phead)::after {
+  background-image: radial-gradient(circle, rgba(201, 213, 110, 0.6) 1.7px, transparent 2.3px);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .band:not(.phead)::after {
+    display: none;
+  }
+}
+
 /* Umgekehrte Bänder: der Seitenrhythmus lebt vom harten Wechsel. */
 .band--ink {
   background: var(--ink);
