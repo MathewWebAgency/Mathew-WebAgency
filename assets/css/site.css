@@ -1992,7 +1992,25 @@ a:not([class]):focus-visible {
      der Seitenkopf darüber, sonst bricht es direkt darunter ab. */
   background-image: radial-gradient(circle, rgba(240, 238, 227, 0.08) 1px, transparent 1.5px);
   background-size: 16px 16px;
+  isolation: isolate;
   color: var(--on-ink);
+}
+/* Wie auf den Bändern: rund um den Zeiger leuchten die Punkte auf. */
+.track.band--ink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(201, 213, 110, 0.6) 1.7px, transparent 2.3px);
+  background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(200px circle at var(--mx, -600px) var(--my, -600px), #000 0, rgba(0, 0, 0, 0.3) 50%, transparent 100%);
+  mask-image: radial-gradient(200px circle at var(--mx, -600px) var(--my, -600px), #000 0, rgba(0, 0, 0, 0.3) 50%, transparent 100%);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .track.band--ink::after {
+    display: none;
+  }
 }
 .track__stage {
   display: none;
