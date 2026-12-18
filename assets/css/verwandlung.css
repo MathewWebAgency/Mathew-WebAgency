@@ -18,7 +18,8 @@
   position: relative;
   background: var(--paper);
   color: var(--on-paper);
-  --vw-len: 500svh;
+  /* 0,7 Einheiten Vorlauf (Text groß, dann das Fenster), siehe Skript. */
+  --vw-len: 570svh;
 }
 
 .vw__stage {
@@ -316,7 +317,6 @@
 
 @media (max-width: 819px) {
   .vw {
-    /* 0,7 Einheiten Vorlauf mehr als am Rechner (siehe Skript). */
     --vw-len: 490svh;
   }
   .vw__h {

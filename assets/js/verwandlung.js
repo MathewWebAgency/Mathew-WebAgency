@@ -46,7 +46,7 @@
   /* Auf dem Telefon steht zuerst nur die Überschrift groß im Bild. Die
      ersten Scrollmeter verkleinern sie und holen das Fenster groß herein;
      alles danach rückt um diesen Vorlauf V nach hinten. */
-  var V = schmal ? 0.7 : 0;
+  var V = 0.7;
   var F = N + 0.25 + V;
   var ENDE = F + 1.25;
   var START_URL = 'www.dein-betrieb.de';
@@ -282,8 +282,55 @@
     gsap.set(p.firstElementChild, { xPercent: -118, skewX: 9 });
   });
 
+  /* --- Vorlauf am Rechner: Text groß in der Mitte, Fenster von rechts --- */
+  var copy = vw.querySelector('.vw__copy');
+  var buehne0 = vw.querySelector('.vw__stage') || vw;
+  if (!schmal && copy) {
+    var GROSS_PC = 1.3;
+    var device0 = vw.querySelector('.vw__device');
+    var kopfH = vw.querySelector('.vw__h');
+    tl.from(
+      copy,
+      {
+        /* Die sichtbare Breite ist die der Überschrift, nicht die der Spalte. */
+        x: function () {
+          var b = buehne0.getBoundingClientRect();
+          var c = copy.getBoundingClientRect();
+          var breit = (kopfH ? kopfH.getBoundingClientRect().width : c.width) * GROSS_PC;
+          return b.left + b.width / 2 - breit / 2 - c.left;
+        },
+        scale: GROSS_PC,
+        transformOrigin: '0 50%',
+        ease: 'power2.inOut',
+        duration: V
+      },
+      0
+    );
+    var liste = vw.querySelector('.vw__list');
+    if (liste) tl.from(liste, { autoAlpha: 0, duration: V * 0.4 }, V * 0.6);
+    if (device0) {
+      tl.from(
+        device0,
+        {
+          x: function () {
+            var b = buehne0.getBoundingClientRect();
+            var d = device0.getBoundingClientRect();
+            return b.right - d.left + 40;
+          },
+          rotation: 4,
+          transformOrigin: '0 100%',
+          ease: 'power2.inOut',
+          duration: V
+        },
+        0
+      );
+    }
+    var note0 = vw.querySelector('.vw__note');
+    if (note0) tl.from(note0, { autoAlpha: 0, duration: V * 0.4 }, V * 0.6);
+  }
+
   /* --- Vorlauf auf dem Telefon: Überschrift groß, dann das Fenster ------ */
-  if (V) {
+  if (schmal) {
     var h1 = vw.querySelector('.vw__h');
     var device = vw.querySelector('.vw__device');
     var danach = [vw.querySelector('.vw__fuer'), vw.querySelector('.vw .hero__sign')].filter(Boolean);
