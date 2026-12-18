@@ -51,16 +51,18 @@
   function initHeader() {
     var hdr = document.querySelector('.hdr');
     if (!hdr) return;
-    /* Nur die Unterseiten öffnen dunkel. Die Startseite beginnt auf Papier,
-       dort läuft der Header von Anfang an in normaler Optik. */
-    var dark = document.querySelector('.phead');
+    /* Der Header nimmt die Farbe der Fläche an, über der er gerade steht:
+       über dem dunklen Seitenkopf, dunklen Bändern (auch der Zeitleiste im
+       Ablauf) und dem Fuß läuft er dunkel, sonst hell. */
+    var dunkel = [].slice.call(document.querySelectorAll('.phead, .band--ink, .ftr'));
 
     function onScroll() {
       hdr.classList.toggle('is-stuck', window.scrollY > 24);
-      if (dark) {
-        var end = dark.getBoundingClientRect().bottom;
-        hdr.classList.toggle('on-dark', end > 56);
-      }
+      var an = dunkel.some(function (el) {
+        var r = el.getBoundingClientRect();
+        return r.top <= 56 && r.bottom > 56;
+      });
+      hdr.classList.toggle('on-dark', an);
     }
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
