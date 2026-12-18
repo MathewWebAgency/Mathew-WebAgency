@@ -8,9 +8,12 @@
      0.00–0.30  Vorlage steht
      0.25–0.75  Abriss: die Vorlage zerfällt
      0.50–1.00  Praxis wischt herein
-     k+0.35     Szene k+1 wischt herein (k = 1..4)
-     5.35–6.20  Fächer: alle fünf treten zurück und fächern sich auf
-     bis 6.60   Halten
+     k+0.35     Szene k+1 wischt herein (k = 1..N-1)
+     N+0.35     Fächer: alle Beispiele treten zurück und fächern sich auf
+     bis N+1.6  Halten
+
+   N ist die Zahl der Beispiele im HTML. Ein weiteres Beispiel braucht nur
+   ein weiteres .vw__pane, eine Zeile in .vw__roll-in und einen Knopf.
 
    Der Wisch: das Fenster der neuen Seite fährt von rechts herein, ihr
    Inhalt fährt genau gegenläufig. Der Inhalt steht dadurch still, nur die
@@ -34,12 +37,14 @@
   var url = vw.querySelector('.vw__url');
   var roll = vw.querySelector('.vw__roll-in');
   var knoepfe = [].slice.call(vw.querySelectorAll('[data-vw-go]'));
-  if (!screen || panes.length !== 6 || !roll) return;
+  var N = panes.length - 1; /* ohne Vorlage */
+  if (!screen || N < 2 || roll.children.length !== N + 2) return;
 
   vw.classList.add('is-live');
 
-  var ZEILEN = roll.children.length; /* 7 */
-  var ENDE = 6.6;
+  var ZEILEN = roll.children.length;
+  var F = N + 0.35;
+  var ENDE = N + 1.6;
   var urls = panes.map(function (p) {
     return p.getAttribute('data-url') || 'www.ihr-betrieb.de/home.html';
   });
@@ -109,10 +114,9 @@
   }
 
   wisch(1, 0.5);
-  for (var k = 2; k <= 5; k++) wisch(k, k - 1 + 0.35);
+  for (var k = 2; k <= N; k++) wisch(k, k - 1 + 0.35);
 
   /* --- Fächer ------------------------------------------------------------ */
-  var F = 5.35;
   /* Auf dem Telefon ist das Fenster schmal: enger fächern, sonst ragen die
      äußeren Karten aus dem Bild. */
   var schmal = window.matchMedia('(max-width: 819px)').matches;
@@ -122,8 +126,11 @@
   tl.to(panes[0], { autoAlpha: 0, duration: 0.2 }, F);
   if (shell) tl.to(shell, { autoAlpha: 0, scale: 0.96, duration: 0.45, ease: 'power2.out' }, F);
   if (chrome) tl.to(chrome, { autoAlpha: 0, y: -10, duration: 0.35, ease: 'power2.out' }, F);
-  for (var i = 1; i <= 5; i++) {
-    var d = i - 3;
+  var mitte = (N + 1) / 2;
+  /* Weniger Karten dürfen weiter auseinander stehen. */
+  SPREIZ *= Math.min(1.15, 4 / (N - 1));
+  for (var i = 1; i <= N; i++) {
+    var d = i - mitte;
     tl.to(
       panes[i],
       {
@@ -139,7 +146,7 @@
       F + Math.abs(d) * 0.04
     );
   }
-  tl.to(roll, { yPercent: (-100 / ZEILEN) * 6, ease: 'power3.inOut', duration: 0.5 }, F + 0.15);
+  tl.to(roll, { yPercent: (-100 / ZEILEN) * (N + 1), ease: 'power3.inOut', duration: 0.5 }, F + 0.15);
   tl.to({}, { duration: ENDE - tl.duration() });
 
   /* --- Zustände außerhalb der Zeitleiste: Adresse, Knöpfe ---------------- */
@@ -147,14 +154,14 @@
   function setzeSzene(t) {
     var s = 0;
     if (t >= 0.8) s = 1;
-    for (var n = 2; n <= 5; n++) if (t >= n - 1 + 0.66) s = n;
-    if (t >= F + 0.3) s = 6;
+    for (var n = 2; n <= N; n++) if (t >= n - 1 + 0.66) s = n;
+    if (t >= F + 0.3) s = N + 1;
     if (s === szene) return;
     szene = s;
-    if (url) url.textContent = urls[Math.min(s, 5)];
+    if (url) url.textContent = urls[Math.min(s, N)];
     knoepfe.forEach(function (b) {
       var n = +b.getAttribute('data-vw-go');
-      b.classList.toggle('is-on', s === 6 || n === s);
+      b.classList.toggle('is-on', s === N + 1 || n === s);
       b.setAttribute('aria-current', n === s ? 'true' : 'false');
     });
   }
