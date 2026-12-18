@@ -40,6 +40,7 @@
   if (!screen || N < 2 || !roll || roll.children.length !== N + 2) return;
 
   vw.classList.add('is-live');
+  vw.setAttribute('data-bereit', '1');
 
   var ZEILEN = roll.children.length;
   var schmal = window.matchMedia('(max-width: 819px)').matches;
@@ -282,95 +283,24 @@
     gsap.set(p.firstElementChild, { xPercent: -118, skewX: 9 });
   });
 
-  /* --- Vorlauf am Rechner: Text groß, dann wächst das Fenster von unten -
-     Der Text bleibt links an seiner Kante und oben an seiner Linie stehen
-     und wird nur kleiner; kein Schwenk. Wie groß er anfangs sein darf,
-     hängt am freien Platz bis zum unteren und rechten Rand. */
-  var copy = vw.querySelector('.vw__copy');
-  var buehne0 = vw.querySelector('.vw__stage') || vw;
-  if (!schmal && copy) {
-    var device0 = vw.querySelector('.vw__device');
-    var kopfH = vw.querySelector('.vw__h');
-    var liste = vw.querySelector('.vw__list');
-    var hdr0 = document.querySelector('.hdr');
-    /* Oben fängt der Text knapp unter dem Seitenkopf an; die Liste der
-       Beispiele ist anfangs ausgeblendet und zählt nicht mit. */
-    var hoch0 = function () {
-      var c = copy.getBoundingClientRect();
-      return liste ? liste.getBoundingClientRect().top - c.top : c.height;
-    };
-    var oben0 = function () {
-      var c = copy.getBoundingClientRect();
-      var ziel = (hdr0 ? hdr0.getBoundingClientRect().bottom : 80) + 36;
-      return Math.min(0, ziel - c.top);
-    };
-    var gross = function () {
-      var b = buehne0.getBoundingClientRect();
-      var c = copy.getBoundingClientRect();
-      var w = kopfH ? kopfH.getBoundingClientRect().width : c.width;
-      var hoch = (b.bottom - 56 - (c.top + oben0())) / hoch0();
-      var breit = (b.right - 64 - c.left) / w;
-      return Math.max(1, Math.min(1.8, hoch, breit));
-    };
-    tl.from(copy, { y: oben0, scale: gross, transformOrigin: '0 0', ease: 'power2.inOut', duration: V }, 0);
-    if (liste) tl.from(liste, { autoAlpha: 0, duration: V * 0.4 }, V * 0.6);
-    if (device0) {
-      tl.from(
-        device0,
-        {
-          y: function () {
-            var b = buehne0.getBoundingClientRect();
-            var d = device0.getBoundingClientRect();
-            return b.bottom - d.top + 24;
-          },
-          ease: 'power2.inOut',
-          duration: V
-        },
-        0
-      );
+  /* --- Vorlauf: Startbild groß, dann das Fenster -----------------------
+     Am Rechner bleibt der Text links an seiner Kante, wird nur kleiner und
+     rückt unter den Seitenkopf; das Fenster kommt von unten. Auf dem
+     Telefon wird die Überschrift kleiner, das Fenster wächst von unten
+     herein. Die Startwerte hat das kleine Skript direkt nach dem Hero
+     schon gemessen und gesetzt (window.__vwStart), damit beim Laden nichts
+     springt. Hier laufen sie nur noch auf null zurück. */
+  (window.__vwStart || []).forEach(function (e) {
+    var el = e[0], v = e[1];
+    el.style.cssText = '';
+    if (v.autoAlpha === 0) {
+      tl.from(el, { autoAlpha: 0, duration: V * 0.4 }, V * 0.6);
+      return;
     }
-    var note0 = vw.querySelector('.vw__note');
-    if (note0) tl.from(note0, { autoAlpha: 0, duration: V * 0.4 }, V * 0.6);
-  }
-
-  /* --- Vorlauf auf dem Telefon: Überschrift groß, dann das Fenster ------ */
-  if (schmal) {
-    var h1 = vw.querySelector('.vw__h');
-    var device = vw.querySelector('.vw__device');
-    var danach = [vw.querySelector('.vw__fuer'), vw.querySelector('.vw .hero__sign')].filter(Boolean);
-    var GROSS = 1.5;
-    var mehr = function () {
-      return h1 ? h1.offsetHeight * (GROSS - 1) : 0;
-    };
-    if (h1) {
-      tl.from(h1, { scale: GROSS, transformOrigin: '0 0', ease: 'power2.inOut', duration: V }, 0);
-    }
-    if (danach.length) {
-      tl.from(danach, { y: mehr, ease: 'power2.inOut', duration: V }, 0);
-    }
-    if (device) {
-      tl.from(
-        device,
-        {
-          /* Ganz unter den Bildrand: am Anfang ist vom Fenster nichts zu
-             sehen. Gemessen wird vor jeder Verschiebung. */
-          y: function () {
-            var b = vw.querySelector('.vw__stage') || vw;
-            var oben = device.getBoundingClientRect().top - b.getBoundingClientRect().top;
-            return Math.max(mehr() + device.offsetHeight * 0.42, b.clientHeight - oben + 24);
-          },
-          scale: 0.9,
-          transformOrigin: '50% 0',
-          ease: 'power2.inOut',
-          duration: V
-        },
-        0
-      );
-    }
-    /* Der Hinweis unten läge im Startbild über dem Fenster. */
-    var note = vw.querySelector('.vw__note');
-    if (note) tl.from(note, { autoAlpha: 0, duration: V * 0.4 }, V * 0.6);
-  }
+    var von = { y: v.y || 0, scale: v.scale || 1, ease: 'power2.inOut', duration: V };
+    if (v.transformOrigin) von.transformOrigin = v.transformOrigin;
+    tl.from(el, von, 0);
+  });
 
   /* --- Das Polster löst sich auf ---------------------------------------- */
   var polster = { p: 0 };
