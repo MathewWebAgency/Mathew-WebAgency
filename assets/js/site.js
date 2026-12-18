@@ -1027,6 +1027,35 @@
     });
   }
 
+  /* Moos im Seitenkopf der Unterseiten: die Punkte leuchten rund um den
+     Zeiger auf. Nur Mausgeräte, nur mit erlaubter Bewegung. Ein Schreiben
+     pro Bild. */
+  function initPheadMoos() {
+    var kopf = document.querySelector('.phead');
+    if (!kopf || reduced || !window.matchMedia('(hover: hover)').matches) return;
+    var x = 0, y = 0, offen = false;
+    kopf.addEventListener(
+      'pointermove',
+      function (e) {
+        var r = kopf.getBoundingClientRect();
+        x = e.clientX - r.left;
+        y = e.clientY - r.top;
+        if (offen) return;
+        offen = true;
+        requestAnimationFrame(function () {
+          offen = false;
+          kopf.style.setProperty('--mx', x + 'px');
+          kopf.style.setProperty('--my', y + 'px');
+        });
+      },
+      { passive: true }
+    );
+    kopf.addEventListener('pointerleave', function () {
+      kopf.style.removeProperty('--mx');
+      kopf.style.removeProperty('--my');
+    });
+  }
+
   /* Copyright-Jahr: stellt sich zum Jahreswechsel von selbst um. Im HTML
      steht das Jahr als Rückfall, falls das Skript nicht läuft. */
   function initJahr() {
@@ -1041,6 +1070,7 @@
   function boot() {
     /* Zuerst, damit ein Fehler weiter unten das Jahr nicht aufhält. */
     initJahr();
+    initPheadMoos();
     initLenis();
     initHeader();
     initMenu();
