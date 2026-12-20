@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20261220a">
-<link rel="stylesheet" href="/assets/css/verwandlung.css?v=20261218k">
+<link rel="stylesheet" href="/assets/css/verwandlung.css?v=20261220a">
 
 <script type="application/ld+json">
 {
@@ -304,17 +304,18 @@
 
   <!-- ================================================================
        HERO – "Die Verwandlung"
-       Ein Browserfenster, sechs Betriebe. Zuerst liegt ein Moospolster aus
+       Ein Browserfenster, vier Websites. Zuerst liegt ein Moospolster aus
        Punkten über dem Fenster; Maus oder Finger decken darunter die erste
        Website auf, beim Scrollen löst es sich ganz auf. Danach wischen
-       Praxis, Fahrschule, Café, Metallbau, Gutachter und Energiemakler
+       das Restaurant Irodion, die Fahrschule, ZISCH und Casa Pestello
        herein, jede mit eigener Schrift, Farbe und eigenem Aufbau. Am Ende
        fächern sich alle auf. Unsere Seite bleibt dabei Leinen und Moos; nur das
        Fenster wechselt die Identität.
 
        Ohne Skript und bei reduzierter Bewegung steht dieselbe Sektion als
        ruhige Galerie da: alle Beispiele nebeneinander, nichts gepinnt.
-       Alle Betriebe sind erfunden (Hinweis unter dem Fenster).
+       Irodion ist ein echter Kunde (Freigabe liegt vor), die anderen drei
+       sind Beispielprojekte (Hinweis unter dem Fenster).
        ================================================================ -->
   <section class="vw" id="verwandlung">
     <div class="vw__stage">
@@ -327,14 +328,14 @@
           </h1>
 
           <p class="vw__fuer">
-            <span class="vh">Websites nach Maß für Praxen, Fahrschulen, Metallbau und Energiemakler.</span>
+            <span class="vh">Websites nach Maß, zum Beispiel für ein Restaurant, eine Fahrschule, eine Limonade und eine Pesto-Manufaktur.</span>
             <span class="vw__roll" aria-hidden="true">
               <span class="vw__roll-in">
                 <span class="vw__roll-hint">Fahr mal drüber.</span>
-                <span>Für die Zahnarztpraxis.</span>
+                <span>Für das Restaurant.</span>
                 <span>Für die Fahrschule.</span>
-                <span>Für den Metallbau.</span>
-                <span>Für den Energiemakler.</span>
+                <span>Für die Limonade.</span>
+                <span>Für die Manufaktur.</span>
                 <span class="vw__roll-end">Für deinen Betrieb.</span>
               </span>
             </span>
@@ -346,10 +347,10 @@
 
           <!-- Springt direkt zu einem Beispiel. Erst mit Skript sichtbar. -->
           <ol class="vw__list" aria-label="Beispiele">
-            <li><button type="button" data-vw-go="0"><span>Praxis</span></button></li>
+            <li><button type="button" data-vw-go="0"><span>Irodion</span></button></li>
             <li><button type="button" data-vw-go="1"><span>Fahrschule</span></button></li>
-            <li><button type="button" data-vw-go="2"><span>Metallbau</span></button></li>
-            <li><button type="button" data-vw-go="3"><span>Energiemakler</span></button></li>
+            <li><button type="button" data-vw-go="2"><span>ZISCH</span></button></li>
+            <li><button type="button" data-vw-go="3"><span>Casa Pestello</span></button></li>
           </ol>
         </div>
 
@@ -362,33 +363,28 @@
 
           <div class="vw__screen">
 
-            <!-- Zahnarztpraxis Dr. Ahrens (erfunden) -->
-            <div class="vw__pane" data-url="www.praxis-ahrens.de" data-tint="#2f8f78" aria-hidden="true">
-              <div class="vw__site s1">
-                <div class="s1__bar vi">
-                  <span class="s1__brand"><i></i>Praxis Dr. Ahrens</span>
-                  <span class="s1__nav"><i>Behandlungen</i><i>Team</i><i>Anfahrt</i></span>
-                  <span class="s1__pill">Termin buchen</span>
+            <!-- Irodion, Lünen: echter Kunde, Freigabe als Referenz liegt vor.
+                 Seine Seite beginnt vor der Tür des Fachwerkhauses und geht
+                 beim Scrollen hinein; hier klickt der Besucher auf die Tür. -->
+            <div class="vw__pane" data-url="irodion-luenen.de" data-tint="#305071" aria-hidden="true">
+              <div class="vw__site s8">
+                <div class="s8__bar vi">
+                  <img class="s8__logo" src="/assets/img/beispiele/irodion-logo.svg" alt="" width="1029" height="237">
+                  <span class="s8__nav"><i>Das Haus</i><i>Karte</i><i>Feiern</i><i>Zeiten</i></span>
+                  <span class="s8__pill">Reservieren</span>
                 </div>
-                <div class="s1__main">
-                  <div class="s1__text">
-                    <p class="s1__kicker vi">Zahnmedizin in Selm</p>
-                    <p class="s1__h vi">Entspannt<br>zum <em>Zahnarzt.</em></p>
-                    <p class="s1__copy vi">Prophylaxe, Implantate und viel Zeit für Angstpatienten. Termine auch am Abend.</p>
-                    <p class="s1__ctas vi"><b>Termin online buchen</b><span>02592 000 00</span></p>
-                  </div>
-                  <div class="s1__art vi">
-                    <span class="s1__blob"></span>
-                    <span class="s1__card">
-                      <small>Nächster freier Termin</small>
-                      <strong><span class="s1__frei">Do, 8:30 Uhr</span><span class="s1__ok">Gebucht ✓</span></strong>
-                      <span class="s1__days"><i></i><i class="on"></i><i></i><i class="on s1__tag"></i><i></i></span>
-                      <span class="vw__zeiger" aria-hidden="true"></span>
-                    </span>
-                    <span class="s1__badge">Angstpatienten willkommen</span>
-                  </div>
+                <div class="s8__bild">
+                  <img class="s8__tuer" src="/assets/img/beispiele/irodion-tuer.webp" alt="" width="900" height="507" loading="lazy" decoding="async">
+                  <img class="s8__raum" src="/assets/img/beispiele/irodion-raum.webp" alt="" width="900" height="506" loading="lazy" decoding="async">
+                  <span class="vw__zeiger" aria-hidden="true"></span>
                 </div>
-                <div class="s1__strip vi"><span>Prophylaxe</span><span>Implantate</span><span>Ästhetik</span><span>Kinder</span></div>
+                <div class="s8__glas vi">
+                  <img class="s8__marke" src="/assets/img/beispiele/irodion-logo.svg" alt="" width="1029" height="237">
+                  <p class="s8__h"><span class="s8__h1">Griechische Küche am Roggenmarkt.</span><span class="s8__h2">Kalós ílthate. <small>Schön, dass Sie da sind.</small></span></p>
+                  <p class="s8__copy">Seit 1983 dieselbe Familie, dasselbe Fachwerkhaus in der Lünener Altstadt.</p>
+                  <p class="s8__auf"><i></i>Warme Küche mittags bis 14 Uhr, abends bis 22 Uhr.</p>
+                  <p class="s8__tel"><small>Tisch reservieren</small>02306 12864</p>
+                </div>
               </div>
             </div>
 
@@ -406,47 +402,73 @@
               </div>
             </div>
 
-            <!-- Kortmann Metallbau (erfunden) -->
-            <div class="vw__pane" data-url="www.kortmann-metallbau.de" data-tint="#ff5a1f" aria-hidden="true">
-              <div class="vw__site s4">
-                <div class="s4__bar vi"><span class="s4__brand">KORTMANN</span><span class="s4__nav"><i>Leistungen</i><i>Referenzen</i><i>Karriere</i></span></div>
-                <svg class="s4__beam" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <g fill="none" stroke="currentColor" stroke-width="1">
-                    <path class="s4__zug" pathLength="1" d="M0 150 L400 150 M0 162 L400 162"/>
-                    <path class="s4__zug" pathLength="1" d="M20 150 L60 40 L100 150 L140 40 L180 150 L220 40 L260 150 L300 40 L340 150 L380 40"/>
-                    <path class="s4__zug" pathLength="1" d="M40 40 L400 40 M40 28 L400 28"/>
-                    <path d="M0 190 L400 190" stroke-dasharray="4 6"/>
-                  </g>
-                </svg>
-                <span class="s4__naht" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                <p class="s4__h vi">Stahl,<br>der trägt.</p>
-                <p class="s4__copy vi">Treppen, Geländer, Hallen und Sonderkonstruktionen. Gefertigt und montiert im eigenen Betrieb.</p>
-                <p class="s4__cta vi">Projekt anfragen <b>→</b></p>
-                <div class="s4__band"><span>Treppen</span><span>Geländer</span><span>Hallenbau</span><span>Tore</span><span>Sonderbau</span><span>Treppen</span><span>Geländer</span><span>Hallenbau</span><span>Tore</span><span>Sonderbau</span></div>
+            <!-- ZISCH, Limonade aus Hamburg (Beispielprojekt). Auf der Seite
+                 öffnet sich beim Scrollen die Dose; hier zieht der Besucher
+                 die Lasche, es sprudelt, und die erste Sorte färbt die Seite. -->
+            <div class="vw__pane" data-url="zisch.example" data-tint="#ee6a8a" aria-hidden="true">
+              <div class="vw__site s9">
+                <div class="s9__bar vi">
+                  <img class="s9__marke" src="/assets/img/beispiele/zisch-wortmarke.svg" alt="" width="701" height="100">
+                  <span class="s9__nav"><i>Sorten</i><i>Für Gastro</i><i>Wo es ZISCH gibt</i></span>
+                  <span class="s9__pill">Probierkiste anfragen</span>
+                </div>
+                <div class="s9__text">
+                  <p class="s9__h vi">Halb so süße Limonade aus Hamburg</p>
+                  <p class="s9__copy vi">Fünf Sorten aus norddeutschen Früchten, höchstens 4,5&nbsp;g Zucker auf 100&nbsp;ml, kein Süßstoff.</p>
+                </div>
+                <div class="s9__dose">
+                  <svg class="s9__deckel" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+                    <circle cx="300" cy="300" r="292" fill="#BFC2BB"/><circle cx="300" cy="300" r="276" fill="#E6E7E1"/><circle cx="300" cy="300" r="262" fill="#A3A79F"/><circle cx="300" cy="300" r="254" fill="#D7D9D2"/><circle cx="300" cy="300" r="212" fill="#E6E7E1"/><circle cx="300" cy="300" r="206" fill="#D7D9D2"/>
+                    <path d="M238 182C238 122 362 122 362 182L350 238C344 260 256 260 250 238Z" fill="#BFC2BB"/>
+                    <path class="s9__loch" d="M246 184C246 132 354 132 354 184L343 234C338 252 262 252 257 234Z" fill="#161D1A"/>
+                    <g class="s9__lasche"><path fill-rule="evenodd" d="M242 260C242 222 358 222 358 260L364 420C364 476 236 476 236 420ZM266 370C266 346 334 346 334 370L334 418C334 446 266 446 266 418Z"/></g>
+                    <circle cx="300" cy="300" r="20" fill="#BFC2BB"/><circle cx="300" cy="300" r="11" fill="#A3A79F"/>
+                  </svg>
+                  <span class="s9__blasen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="vw__zeiger" aria-hidden="true"></span>
+                </div>
+                <div class="s9__sorte" aria-hidden="true">
+                  <img class="s9__zutat s9__zutat--r" src="/assets/img/beispiele/zisch-rhabarber.svg" alt="" width="600" height="600" loading="lazy">
+                  <img class="s9__zutat s9__zutat--p" src="/assets/img/beispiele/zisch-pfeffer.svg" alt="" width="600" height="600" loading="lazy">
+                  <p class="s9__name">Rhabarber<br>Rosa Pfeffer</p>
+                  <span class="s9__can"><img src="/assets/img/beispiele/zisch-wortmarke.svg" alt="" width="701" height="100"></span>
+                  <p class="s9__satz">Sauer wie der erste Stiel im April, und der rosa Pfeffer kitzelt hinten am Gaumen.</p>
+                </div>
+                <span class="s9__wort vi" aria-hidden="true"><img src="/assets/img/beispiele/zisch-wortmarke.svg" alt="" width="701" height="100"></span>
               </div>
             </div>
 
-            <!-- Brandt Energie, Energiemakler (erfunden) -->
-            <div class="vw__pane" data-url="www.brandt-energie.de" data-tint="#0c6a70" aria-hidden="true">
-              <div class="vw__site s7">
-                <div class="s7__bar vi"><span class="s7__brand"><i></i>Brandt Energie</span><span class="s7__nav"><i>Strom</i><i>Gas</i><i>Ablauf</i></span></div>
-                <div class="s7__main">
-                  <div class="s7__text">
-                    <p class="s7__kicker vi">Energiemakler für Betriebe</p>
-                    <p class="s7__h vi">Strom und Gas.<br><em>Neu verhandelt.</em></p>
-                    <p class="s7__copy vi">Wir vergleichen Versorger, verhandeln Rahmenverträge und kümmern uns um den Wechsel.</p>
-                    <p class="s7__cta vi">Rechnung hochladen <b>→</b><span class="vw__zeiger" aria-hidden="true"></span></p>
-                  </div>
-                  <div class="s7__chart vi">
-                    <svg viewBox="0 0 240 150" aria-hidden="true">
-                      <g class="s7__grid"><path d="M0 30 H240 M0 70 H240 M0 110 H240"/></g>
-                      <path class="s7__alt" d="M0 60 C30 50 50 30 80 34 S130 18 160 22 S210 10 240 14"/>
-                      <path class="s7__neu" d="M0 96 C30 94 60 92 90 93 S150 90 180 91 S220 89 240 90"/>
-                    </svg>
-                    <p class="s7__legend"><span class="a">bisheriger Tarif</span><span class="n">neuer Rahmenvertrag</span></p>
+            <!-- Casa Pestello, Pesto-Manufaktur (Beispielprojekt). Auf der
+                 Seite stehen die Gläser im Bogen über dem Mörser; ein Klick
+                 auf den Pfeil dreht das nächste Glas nach vorn. -->
+            <div class="vw__pane" data-url="casa-pestello.example" data-tint="#367318" aria-hidden="true">
+              <div class="vw__site s10">
+                <div class="s10__bar vi">
+                  <span class="s10__tel">040 66969 214<br>Hofladen Do bis Sa</span>
+                  <span class="s10__marke">CASA <em>Pestello</em></span>
+                  <span class="s10__pill">Gläser bestellen</span>
+                </div>
+                <div class="s10__buehne">
+                  <span class="s10__moerser" aria-hidden="true"><i></i></span>
+                  <span class="s10__kreis" aria-hidden="true">
+                    <svg viewBox="0 0 200 200"><defs><path id="s10-bogen" d="M100 100 m-82 0 a82 82 0 1 1 164 0 a82 82 0 1 1 -164 0"/></defs><text><textPath href="#s10-bogen">Montag gestoßen · Montag bis Mittwoch verschickt · Donnerstag bis Samstag Hofladen · Samstag 11 Uhr Mörserprobe ·</textPath></text></svg>
+                  </span>
+                  <div class="s10__rad">
+                    <span class="s10__glas" style="--i:-3;--f:#b79b74"><b>Salsa di noci</b></span>
+                    <span class="s10__glas" style="--i:-2;--f:#6f9a2c"><b>Bärlauch</b></span>
+                    <span class="s10__glas" style="--i:-1;--f:#3c6038"><b>Grünkohl</b></span>
+                    <span class="s10__glas" style="--i:0;--f:#5e7a22"><b>Genovese</b></span>
+                    <span class="s10__glas" style="--i:1;--f:#c45a2e"><b>Trapanese</b></span>
+                    <span class="s10__glas" style="--i:2;--f:#8e3a22"><b>Rosso</b></span>
+                    <span class="s10__glas" style="--i:3;--f:#8e9a3e"><b>Pistacchio</b></span>
                   </div>
                 </div>
-                <p class="s7__toast" aria-hidden="true"><b>✓</b>Rechnung hochgeladen. Angebot folgt.</p>
+                <p class="s10__h vi">Pesto, im Mörser gestoßen</p>
+                <p class="s10__wahl vi">
+                  <span class="s10__pfeil">‹</span>
+                  <span class="s10__sorte"><b class="s10__a">Genovese</b><b class="s10__b">Trapanese</b><small><span class="s10__a">130 g 8,90 €</span><span class="s10__b">130 g 7,90 €</span></small></span>
+                  <span class="s10__pfeil s10__vor">›<span class="vw__zeiger" aria-hidden="true"></span></span>
+                </p>
               </div>
             </div>
 
@@ -458,7 +480,7 @@
         </figure>
       </div>
 
-      <p class="wrap vw__note">Alle Betriebe in diesem Fenster sind erfundene Beispiele.</p>
+      <p class="wrap vw__note">Irodion ist ein Kunde von uns. Fahrschule Kemper, ZISCH und Casa Pestello sind Beispielprojekte.</p>
     </div>
   </section>
   <script>
@@ -740,6 +762,6 @@
 <script src="/assets/js/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/lenis.min.js" defer></script>
 <script src="/assets/js/site.js?v=20261218f" defer></script>
-<script src="/assets/js/verwandlung.js?v=20261218l" defer></script>
+<script src="/assets/js/verwandlung.js?v=20261220a" defer></script>
 </body>
 </html>

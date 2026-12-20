@@ -435,8 +435,8 @@
     var tint = s >= 0 && s < N ? panes[s].getAttribute('data-tint') : '';
     if (tint) vw.style.setProperty('--vw-tint', tint);
     else vw.style.removeProperty('--vw-tint');
-    /* Die gezeigte Beispielseite spielt ihre kleine Handlung ab: Termin
-       buchen, losfahren, schweißen, Rechnung hochladen. Klasse weg und
+    /* Die gezeigte Beispielseite spielt ihre kleine Handlung ab: durch
+       die Tür gehen, losfahren, die Dose öffnen, das nächste Glas holen. Klasse weg und
        wieder dran startet sie neu. */
     panes.forEach(function (p, i) {
       p.classList.toggle('is-act', i === s);

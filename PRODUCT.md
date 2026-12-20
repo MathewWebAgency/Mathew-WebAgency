@@ -12,12 +12,13 @@ Inhaberinnen und Inhaber von Betrieben jeder Branche, nicht mehr nur Handwerk
 (Entscheidung des Inhabers, 2026-12-18): Praxen (Zahnarzt, Physiotherapie),
 Gastronomie (Café, Restaurant), Handwerk (Tischlerei, Dachdeckerei, Elektro, Sanitär),
 Industrie und Metallbau, Sachverständige und Gutachter, Energieberatung, Kanzleien und
-weitere Dienstleister. Die Startseite zeigt diese Breite im Hero mit vier erfundenen
-Beispielbetrieben (Praxis Dr. Ahrens, Fahrschule Kemper, Kortmann Metallbau, Brandt
-Energie), die Leistungsseite mit drei weiteren (Café Kornblume, Hellwig
-Bausachverständige, Physio am Park). Jeder hat eigene Schrift und Farbwelt und eine
-kleine Handlung (Termin buchen, losfahren, schweißen, Rechnung hochladen), und überall
-steht sichtbar, dass sie erfunden sind.
+weitere Dienstleister. Die Startseite zeigt im Hero
+vier Seiten (Stand 2026-12-20): das Restaurant Irodion in Lünen (echter Kunde, Freigabe
+liegt vor), Fahrschule Kemper (erfunden) sowie ZISCH und Casa Pestello (Beispielprojekte
+der Agentur). Die Leistungsseite zeigt drei erfundene Betriebe (Café Kornblume, Hellwig
+Bausachverständige, Physio am Park). Jede Seite hat eigene Schrift und Farbwelt und eine
+kleine Handlung (durch die Tür gehen, losfahren, die Dose öffnen, das nächste Glas holen),
+und unter dem Hero steht sichtbar, was Kunde und was Beispiel ist.
 
 Die Situation: Der Betrieb liefert gute Arbeit, hat aber eine Baukasten- oder Alt-Website,
 die keine Anfragen bringt. Die Person entscheidet selbst und schnell, hat kein
