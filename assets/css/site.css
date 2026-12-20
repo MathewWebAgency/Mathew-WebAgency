@@ -21,15 +21,16 @@
   font-display: swap;
   src: url('../fonts/big-shoulders-display-latin.woff2') format('woff2');
 }
-/* Karla, variabel (Gewicht 200-800). Eine Grotesk mit leicht eigenwilligen
-   Formen (das g, das y, die kurzen Oberlaengen), freundlich statt glatt.
-   Traegt Fliesstext, Knoepfe und alle Beschriftungen. */
+/* Schibsted Grotesk, variabel (Gewicht 400-900). Eine kraeftige Zeitungs-
+   Grotesk: sachlich, offen, mit festem Strich. Steht neben der schmalen
+   Schildschrift wie der Text unter einer Schlagzeile. Traegt Fliesstext,
+   Knoepfe und alle Beschriftungen. */
 @font-face {
-  font-family: 'Karla';
+  font-family: 'Schibsted Grotesk';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 400 900;
   font-display: swap;
-  src: url('../fonts/karla-latin.woff2') format('woff2');
+  src: url('../fonts/schibsted-grotesk-latin.woff2') format('woff2');
 }
 /* Anybody gehoert nicht uns, sondern der Tischlerei Brinkmann. Das Beispiel
    hat eine eigene Farbwelt und braucht auch eine eigene Schrift, sonst
@@ -85,7 +86,7 @@
 
   /* Schrift */
   --on-paper: #1e2718; /* Olivschwarz, 12.9:1 */
-  --on-paper-dim: #5a6150; /* 5.4:1 */
+  --on-paper-dim: #454c3c; /* 7.5:1 auf Leinen, 6.7:1 auf der eingesenkten Fläche */
   --on-ink: #f0eee3;
   --on-ink-dim: #c2c6ae;
 
@@ -113,7 +114,7 @@
 
   /* Typo */
   --display: 'Big Shoulders Display', 'Arial Narrow', 'Helvetica Neue', sans-serif;
-  --body: 'Karla', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   /* Beschriftungen laufen in der Fließtextschrift. Es gibt keine dritte
      Schrift mehr in unserer eigenen Oberfläche: die Spalte trägt die
      Information über ihre Position, nicht über einen Effekt. */
@@ -354,20 +355,28 @@ a:not([class]):focus-visible {
   background-position: center top;
 }
 .band:not(.phead)::before {
-  background-image: radial-gradient(circle, rgba(38, 52, 31, 0.13) 1px, transparent 1.5px);
+  background-image: radial-gradient(circle, rgba(38, 52, 31, 0.09) 1px, transparent 1.5px);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
 }
 .band:not(.phead)::after {
-  background-image: radial-gradient(circle, rgba(59, 101, 38, 0.7) 1.7px, transparent 2.3px);
-  -webkit-mask-image: radial-gradient(200px circle at var(--mx, -600px) var(--my, -600px), #000 0, rgba(0, 0, 0, 0.35) 45%, transparent 100%);
-  mask-image: radial-gradient(200px circle at var(--mx, -600px) var(--my, -600px), #000 0, rgba(0, 0, 0, 0.35) 45%, transparent 100%);
+  /* Auf Leinen nur ein Hauch: der Schein lag sonst als grüner Fleck
+     unter dem grauen Text und hat ihn verschluckt. */
+  background-image: radial-gradient(circle, rgba(59, 101, 38, 0.32) 1.5px, transparent 2.1px);
+  -webkit-mask-image: radial-gradient(160px circle at var(--mx, -600px) var(--my, -600px), #000 0, rgba(0, 0, 0, 0.3) 45%, transparent 100%);
+  mask-image: radial-gradient(160px circle at var(--mx, -600px) var(--my, -600px), #000 0, rgba(0, 0, 0, 0.3) 45%, transparent 100%);
 }
 .band--ink:not(.phead)::before {
   background-image: radial-gradient(circle, rgba(240, 238, 227, 0.07) 1px, transparent 1.5px);
 }
 .band--ink:not(.phead)::after {
   background-image: radial-gradient(circle, rgba(201, 213, 110, 0.6) 1.7px, transparent 2.3px);
+}
+/* Hinter Schrift weichen Punkte und Schein: ein schmaler Hof in der
+   Farbe des Bandes um jeden Buchstaben. Unsichtbar als Form, aber kein
+   Punkt berührt mehr eine Linie der Schrift. */
+.band:not(.phead) :is(p, li, dd, dt, summary, h2, h3, figcaption, .tlink) {
+  text-shadow: 0 0 2px var(--hof), 0 0 5px var(--hof), 0 0 9px var(--hof);
 }
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .band:not(.phead)::after {
@@ -376,7 +385,15 @@ a:not([class]):focus-visible {
 }
 
 /* Umgekehrte Bänder: der Seitenrhythmus lebt vom harten Wechsel. */
+.band {
+  --hof: var(--paper);
+}
+.card,
+.form__status {
+  --hof: var(--paper-2);
+}
 .band--ink {
+  --hof: var(--ink);
   background: var(--ink);
   color: var(--on-ink);
   --wash: rgba(201, 213, 110, 0.24);
@@ -660,7 +677,7 @@ a:not([class]):focus-visible {
   border-radius: var(--r-pill);
   font-size: var(--t-small);
   font-weight: 500;
-  opacity: 0.78;
+  opacity: 0.88;
   transition: opacity 0.3s, background 0.3s;
 }
 .nav a:hover,
@@ -2026,12 +2043,12 @@ a:not([class]):focus-visible {
   --sand: var(--on-paper-dim);
   --wash: rgba(59, 101, 38, 0.2);
   background-color: var(--paper);
-  background-image: radial-gradient(circle, rgba(38, 52, 31, 0.13) 1px, transparent 1.5px);
+  background-image: radial-gradient(circle, rgba(38, 52, 31, 0.09) 1px, transparent 1.5px);
   background-size: 18px 18px;
   color: var(--on-paper);
 }
 .track.band--ink.track--papier::after {
-  background-image: radial-gradient(circle, rgba(59, 101, 38, 0.7) 1.7px, transparent 2.3px);
+  background-image: radial-gradient(circle, rgba(59, 101, 38, 0.32) 1.5px, transparent 2.1px);
   background-size: 18px 18px;
 }
 .track__stage {
