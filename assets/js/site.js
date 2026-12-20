@@ -80,6 +80,11 @@
       /* aria-hidden allein sperrt nichts: die Links blieben per Tab
          erreichbar, obwohl man sie nicht sieht. */
       menu.inert = !open;
+      /* Solange das Menü offen ist, ist der Rest der Seite gesperrt: Tab
+         läuft sonst hinter der Fläche in den Inhalt weiter. */
+      document.querySelectorAll('main, body > footer').forEach(function (el) {
+        el.inert = open;
+      });
       document.body.style.overflow = open ? 'hidden' : '';
     }
     burger.addEventListener('click', function () {
@@ -91,7 +96,10 @@
       });
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') set(false);
+      if (e.key !== 'Escape' || burger.getAttribute('aria-expanded') !== 'true') return;
+      set(false);
+      /* Der Fokus lag im jetzt gesperrten Menü: zurück auf den Knopf. */
+      burger.focus();
     });
   }
 

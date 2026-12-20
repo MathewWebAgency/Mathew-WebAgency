@@ -1307,6 +1307,10 @@
   .s9__h { font-size: 13cqi; }
   .s9__copy { max-width: 50cqi; margin-top: 4cqi; font-size: 3.6cqi; }
   .s9__dose { right: -26cqi; top: auto; bottom: 6cqi; width: 92cqi; }
+  /* Ruhefassung (ohne Skript, reduzierte Bewegung): Die Karte ist im
+     Verhältnis 4:5 kürzer als das Live-Fenster, der Deckel stünde sonst über
+     Überschrift und Text. Er rutscht unter die Kante. */
+  .vw:not(.is-live) .s9__dose { bottom: -40cqi; }
   .s9__wort { display: none; }
   .s9__sorte { top: 14cqi; }
   .s9__name { left: 5cqi; top: 8cqi; bottom: auto; font-size: 13cqi; }

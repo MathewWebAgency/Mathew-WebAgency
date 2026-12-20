@@ -745,11 +745,17 @@ a:not([class]):focus-visible {
   flex-direction: column;
   justify-content: space-between;
   clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.6s var(--ease);
+  /* Geschlossen auch unsichtbar, nicht nur weggeschnitten: sonst liegt die
+     dunkle Fläche für Prüfwerkzeuge hinter dem durchsichtigen Kopf. Die
+     Sichtbarkeit springt erst, wenn das Zuklappen fertig ist. */
+  visibility: hidden;
+  transition: clip-path 0.6s var(--ease), visibility 0s linear 0.6s;
   pointer-events: none;
 }
 .mnav.is-open {
   clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 0.6s var(--ease), visibility 0s linear 0s;
   pointer-events: auto;
 }
 .mnav__list a {
