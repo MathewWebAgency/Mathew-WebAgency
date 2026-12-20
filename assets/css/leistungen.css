@@ -43,7 +43,7 @@
     0 8px 16px -10px rgba(30, 39, 24, 0.3);
   transition: transform 1.05s var(--ease);
 }
-.lsz__karte--1 { z-index: 1; transform: translate(-27%, 9%) rotate(-9deg); }
+.lsz__karte--1 { z-index: 1; transform: translate(-25%, 9%) rotate(-9deg); }
 .lsz__karte--2 { z-index: 2; transform: translate(0, -5%) rotate(-1deg); transition-delay: 0.06s; }
 .lsz__karte--3 { z-index: 3; transform: translate(26%, 13%) rotate(7deg); transition-delay: 0.12s; }
 .lsz--warten:not(.is-an) .lsz__karte--1 { transform: translate(-3%, 4%) rotate(-3deg); }

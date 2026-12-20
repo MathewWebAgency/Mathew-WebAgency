@@ -75,7 +75,12 @@
 
     function set(open) {
       burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
       menu.classList.toggle('is-open', open);
+      /* Der Kopf liegt über der dunklen Menüfläche: Wortmarke und Knopf
+         wechseln solange auf helle Schrift. */
+      var hdr = document.querySelector('.hdr');
+      if (hdr) hdr.classList.toggle('menu-auf', open);
       menu.setAttribute('aria-hidden', String(!open));
       /* aria-hidden allein sperrt nichts: die Links blieben per Tab
          erreichbar, obwohl man sie nicht sieht. */
