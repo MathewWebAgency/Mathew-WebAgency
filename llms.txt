@@ -12,8 +12,9 @@
 - Leistungen: Webdesign und Umsetzung ohne Baukasten und ohne Vorlage, lokale Auffindbarkeit bei Google (inklusive Google-Unternehmensprofil), Betreuung mit Hosting, Domain, Wartung und Änderungen
 - Dauer: zwei bis vier Wochen vom Start bis zum Launch
 - Preis: Festpreis für den Aufbau, vor Projektstart vereinbart, dazu ein fester Monatsbetrag für die Betreuung; beide Beträge werden im Erstgespräch genannt
-- Betreuung: monatlich kündbar, die Website gehört dem Kunden
-- Erstgespräch: kostenlos, 30 Minuten per Telefon oder Videocall
+- Bezahlung: Bis zum Launch zahlt der Kunde nichts, die Rechnung für den Aufbau kommt nach der Freigabe
+- Betreuung: mindestens drei Monate, danach monatlich zum Monatsende kündbar; die Website gehört dem Kunden
+- Erstgespräch: kostenlos, 15 Minuten per Telefon oder Videocall, um das eigentliche Problem zu erkennen und ehrlich zu beraten, ob sich eine neue Website lohnt
 - Stand: Dezember 2026
 
 ## Seiten

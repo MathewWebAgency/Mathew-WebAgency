@@ -34,7 +34,7 @@ Videoproduktion und digitales Marketing gehören ausdrücklich **nicht** dazu (s
 Capabilities and Constraints); die frühere Aufzählung hier war ein Widerspruch dazu.
 
 Diese Website selbst ist das Verkaufsinstrument der Agentur: Sie muss Vertrauen herstellen
-und zu genau einer Handlung führen — dem kostenlosen 30-Minuten-Erstgespräch. Erfolg ist
+und zu genau einer Handlung führen — dem kostenlosen 15-Minuten-Erstgespräch. Erfolg ist
 nicht Traffic, sondern die Zahl qualifizierter Erstgespräch-Anfragen.
 
 ## Positioning
@@ -64,7 +64,8 @@ formuliert, nie als Abgrenzung gegen andere:
 - Festpreis **vor** Projektstart; Mehrarbeit trägt die Agentur.
 - Zwei bis vier Wochen bis Launch (Regelfall drei).
 - Direkte Handynummer, auch per WhatsApp; ein Ansprechpartner.
-- Klare Sprache; Betreuung monatlich kündbar.
+- Klare Sprache; Betreuung mindestens 3 Monate, danach monatlich kündbar.
+- Bis zum Launch zahlt der Kunde keinen Cent (Stand 2026-12-20). Teilzahlung aus dem Vertrag wird auf der Website nicht genannt.
 
 Neu bestätigt (2026-08-18): **Auch Konzept und Entwurf sind kostenlos und
 unverbindlich.** Die feste Entscheidung fällt erst, nachdem der Kunde seinen echten
@@ -72,12 +73,12 @@ Entwurf gesehen hat.
 
 ## Operating Context
 
-Fünf feste Phasen, in dieser Reihenfolge: Erstgespräch (30 Min., kostenlos, unverbindlich)
+Fünf feste Phasen, in dieser Reihenfolge: Erstgespräch (15 Min., kostenlos, unverbindlich; Zweck: Problem erkennen, ehrlich beraten)
 → Konzept & Design (ca. 1 Woche, echter Entwurf, Änderungswünsche erwünscht) → Umsetzung
-(1–2 Wochen) → Launch (1 Tag, nach Freigabe) → Betreuung (laufend, monatlich kündbar).
+(1–2 Wochen) → Launch (1 Tag, nach Freigabe) → Betreuung (mindestens 3 Monate, danach monatlich zum Monatsende kündbar).
 
 Der Erstkontakt läuft über Formular, Telefon, WhatsApp oder E-Mail; zugesagt ist Antwort
-innerhalb von 24 Stunden, Inhaltsänderungen in der Betreuung innerhalb von 48 Stunden.
+innerhalb von 24 Stunden, kleine Änderungen in der Betreuung meist innerhalb von zwei Werktagen.
 Kunden liefern selten fertige Texte oder Fotos — das Beschaffen dieses Materials ist
 regelmäßig der längste Teil des Projekts, nicht die Technik.
 
