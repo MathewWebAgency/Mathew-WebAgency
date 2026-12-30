@@ -1017,7 +1017,51 @@
     var DIREKT =
       'Schreib uns bitte direkt: info@mathew-webagency.de oder +49 179 2382 180.';
 
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        document.documentElement.classList.toggle('form-im-bild', e[0].isIntersecting);
+      }).observe(form);
+    }
+
+    /* Fehler stehen am Feld, nicht nur in der Blase des Browsers. */
+    form.noValidate = true;
+    var felder = form.querySelectorAll('input[required], textarea[required]');
+    var TEXTE = {
+      name: 'Bitte trag deinen Namen ein.',
+      email: 'Bitte trag eine gültige E-Mail-Adresse ein.',
+      nachricht: 'Bitte schreib kurz, worum es geht.',
+      datenschutz: 'Bitte stimm der Datenschutzerklärung zu.'
+    };
+    function pruefe(f) {
+      var id = 'fehler-' + f.name, p = document.getElementById(id), gut = f.checkValidity();
+      if (gut) {
+        f.removeAttribute('aria-invalid');
+        f.removeAttribute('aria-describedby');
+        if (p) p.remove();
+      } else if (!p) {
+        f.setAttribute('aria-invalid', 'true');
+        f.setAttribute('aria-describedby', id);
+        p = document.createElement('p');
+        p.className = 'field__fehler';
+        p.id = id;
+        p.textContent = TEXTE[f.name] || 'Bitte ausfüllen.';
+        f.closest('label').insertAdjacentElement('afterend', p);
+      }
+      return gut;
+    }
+    felder.forEach(function (f) {
+      f.addEventListener('input', function () {
+        if (f.hasAttribute('aria-invalid')) pruefe(f);
+      });
+    });
+
     form.addEventListener('submit', function (e) {
+      var falsch = Array.prototype.filter.call(felder, function (f) { return !pruefe(f); });
+      if (falsch.length) {
+        e.preventDefault();
+        falsch[0].focus();
+        return;
+      }
       /* Honeypot: Bots füllen Felder, die Menschen nicht sehen. */
       var hp = form.querySelector('.hp input');
       if (hp && hp.value) {

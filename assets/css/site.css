@@ -2515,6 +2515,15 @@ a:not([class]):focus-visible {
   border-color: var(--gruen);
   background: #fff;
 }
+.field__fehler {
+  margin: -0.5rem 0 0;
+  color: #9a2a1a;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.field [aria-invalid] {
+  border-color: #9a2a1a;
+}
 .check {
   display: grid;
   grid-template-columns: auto 1fr;

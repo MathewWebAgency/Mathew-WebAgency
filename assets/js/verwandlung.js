@@ -331,6 +331,7 @@
     /* Gleiche Zeit rendert GSAP nicht neu; über null erzwingen. */
     tl.time(0, true);
     tl.time(t);
+    if (moos) moos.scroll(polster.p);
   }
   window.__vwNeu = neuVorlauf;
 
@@ -473,7 +474,10 @@
     animation: tl,
     invalidateOnRefresh: true,
     onRefresh: function (self) {
-      if (moos) moos.aufbauen();
+      if (moos) {
+        moos.aufbauen();
+        moos.scroll(polster.p);
+      }
       kopf(self);
     },
     onUpdate: kopf
@@ -531,6 +535,8 @@
     var tw = st.getTween && st.getTween();
     if (tw) tw.progress(1);
     if (window.scrollY > 4) tl.progress(st.progress);
+    /* Sonst bleibt das Raster über der Beispielseite liegen. */
+    if (moos) moos.scroll(polster.p);
   }
   if (document.readyState === 'complete') ankommen();
   else window.addEventListener('load', ankommen);

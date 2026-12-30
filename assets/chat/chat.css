@@ -45,7 +45,15 @@ body:has(.hdr.menu-auf) .helfer { visibility: hidden; }
   }
   .helfer__k { width: 3rem; height: 3rem; }
   .dock .dock__note { display: none; }
-  .kopf-im-bild .helfer { visibility: hidden; opacity: 0; }
+}
+/* Am Handy und quer gehalten: nichts über dem ersten Bild und dem Formular. */
+@media (max-width: 819px), (max-height: 500px) {
+  .kopf-im-bild .helfer,
+  .form-im-bild .helfer { visibility: hidden; opacity: 0; }
+}
+/* Die letzte Zeile der Fußzeile bleibt neben den Knöpfen lesbar. */
+@media (min-width: 480px) and (max-width: 1599px) {
+  .ftr__bottom { padding-right: 9rem; }
 }
 @media (max-width: 419px) {
   .dock .btn__lang { display: none; }

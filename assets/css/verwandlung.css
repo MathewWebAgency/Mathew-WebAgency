@@ -98,7 +98,8 @@
 }
 .vw__roll {
   display: block;
-  height: 1.15em;
+  height: 1.4em;
+  margin-block: -0.125em;
   overflow: hidden;
 }
 .vw__roll-in {
@@ -107,10 +108,9 @@
 }
 .vw__roll-in > span {
   display: block;
-  /* Umlautpunkte der nächsten Zeile ragen sonst unten ins Fenster. */
-  clip-path: inset(0.06em 0 0 0);
-  height: 1.15em;
-  line-height: 1.15;
+  /* Hoch genug für die Punkte auf Ä, Ö und Ü. */
+  height: 1.4em;
+  line-height: 1.4;
   white-space: nowrap;
 }
 .vw__roll-end {
