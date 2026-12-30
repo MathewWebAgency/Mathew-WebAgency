@@ -15,8 +15,9 @@ Industrie und Metallbau, Sachverständige und Gutachter, Energieberatung, Kanzle
 weitere Dienstleister. Die Startseite zeigt im Hero
 vier Seiten (Stand 2026-12-20): das Restaurant Irodion in Lünen (echter Kunde, Freigabe
 liegt vor), Fahrschule Kemper (erfunden) sowie ZISCH und Casa Pestello (Beispielprojekte
-der Agentur). Die Leistungsseite zeigt drei erfundene Betriebe (Café Kornblume, Hellwig
-Bausachverständige, Physio am Park). Jede Seite hat eigene Schrift und Farbwelt und eine
+der Agentur). Die Leistungsseite zeigt (Stand 2026-12-30) Aufnahmen
+dreier Beispielprojekte der Agentur (Zuschlag Studio, LÜNETTE, Trattoria da Salvo) und in
+der Betreuung die echte Seite irodion-luenen.de. Jede Seite hat eigene Schrift und Farbwelt und eine
 kleine Handlung (durch die Tür gehen, losfahren, die Dose öffnen, das nächste Glas holen),
 und unter dem Hero steht sichtbar, was Kunde und was Beispiel ist.
 
@@ -120,9 +121,10 @@ durchgehend. Der Betrieb heißt „Betrieb", nicht „Unternehmen" oder „Busin
   Münster". `areaServed` steht jetzt auf Deutschland, eine Adresse führt das Markup
   nicht mehr, bis das Impressum eine echte hat. Auch der Stufengiebel ist entfallen
   und das Designsystem heißt nicht mehr „Promenadengrün".
-- *Formular.* `kontakt.html` hat noch keinen Endpoint (Platzhalter
-  `DEIN-FORMSPREE-ENDPOINT`). Bis dahin zeigt es bewusst einen Hinweis mit Telefonnummer
-  und E-Mail, statt ins Leere zu senden.
+- *Formular.* `kontakt.html` sendet über Formspree.
+- *Assistent (2026-12-30).* Antworten stehen in `.claude/chat/baue_wissen.py`, Einrichtung der
+  KI in `.claude/chat/EINRICHTEN.md`. Ohne Schlüssel läuft er nur im Browser. Er nennt keine
+  Preise und verweist bei Lücken auf WhatsApp. Ändert sich ein Fakt, dort mitziehen.
 - *Referenzen.* Der gesamte Projekt-/Referenzbereich ist auf Wunsch des Inhabers entfernt
   (Seite `referenzen.html`, Startseiten-Sektion, Navigationseinträge, Platzhalter-SVGs).
   Kommt zurück, sobald echte Projekte mit Freigabe vorliegen.
