@@ -20,6 +20,32 @@
 
   /* ---------------------------------------------------------------- 1 ---- */
 
+  /* Neu laden und zurück: an dieselbe Stelle. Der Browser merkt sich dafür
+     ein Element, und in den klebenden Szenen zeigt es auf die falsche Höhe,
+     die Seite sprang nach ganz oben. Deshalb die Höhe selbst merken. */
+  function initStelle() {
+    if (!('scrollRestoration' in history) || !window.sessionStorage) return;
+    history.scrollRestoration = 'manual';
+    /* ScrollTrigger setzt sonst beim nächsten Messen wieder auto. */
+    if (hasST && ScrollTrigger.clearScrollMemory) ScrollTrigger.clearScrollMemory('manual');
+    var ort = 'stelle:' + location.pathname;
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var wieder = nav && (nav.type === 'reload' || nav.type === 'back_forward');
+    var y = 0;
+    try { y = +sessionStorage.getItem(ort) || 0; } catch (e) {}
+    if (wieder && y && (!location.hash || nav.type === 'back_forward')) {
+      var hin = function () { window.scrollTo({ top: y, behavior: 'instant' }); };
+      hin();
+      /* ScrollTrigger misst beim Laden neu und springt dabei nach oben. */
+      window.addEventListener('load', function () {
+        if (Math.abs(window.scrollY - y) > 4) hin();
+      });
+    }
+    window.addEventListener('pagehide', function () {
+      try { sessionStorage.setItem(ort, Math.round(window.scrollY)); } catch (e) {}
+    });
+  }
+
   /* Smooth-Scroll nur, wenn Bewegung erlaubt ist. Lenis treibt ScrollTrigger. */
   function initLenis() {
     if (reduced || typeof window.Lenis === 'undefined') return;
@@ -146,6 +172,10 @@
   function initHeadOpen() {
     var h = document.querySelector('.hero__h, .phead h1');
     if (!h || reduced || !hasGsap) return;
+    /* Neu geladen oder zurückgekommen, schon ein Stück gescrollt: Die
+       Überschrift steht dann einfach da, statt mitten in der Szene noch
+       einmal aufzugehen. */
+    if (window.scrollY > 40) return;
 
     var text = h.textContent.replace(/\s+/g, ' ').trim();
 
@@ -1094,6 +1124,7 @@
   function boot() {
     /* Zuerst, damit ein Fehler weiter unten das Jahr nicht aufhält. */
     initJahr();
+    initStelle();
     initPheadMoos();
     initLenis();
     initHeader();

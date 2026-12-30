@@ -24,7 +24,7 @@
   var vw = document.querySelector('.vw');
   if (!vw) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
+  if (reduced || vw.getAttribute('data-ruhig') || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -316,6 +316,24 @@
      mehr (zu große Schrift, Knopf unten abgeschnitten). Dann neu messen.
      Auf dem Telefon zählt nur die Breite: die Adressleiste ändert beim
      Scrollen ständig die Höhe. */
+  function neuVorlauf() {
+    if (!window.__vwMiss) return;
+    var t = tl.time();
+    vorlauf.forEach(function (tw) {
+      tw.kill();
+    });
+    vorlauf = [];
+    (window.__vwStart || []).forEach(function (e) {
+      gsap.set(e[0], { clearProps: 'transform,opacity,visibility' });
+    });
+    window.__vwStart = window.__vwMiss();
+    baueVorlauf(window.__vwStart);
+    /* Gleiche Zeit rendert GSAP nicht neu; über null erzwingen. */
+    tl.time(0, true);
+    tl.time(t);
+  }
+  window.__vwNeu = neuVorlauf;
+
   var masse = [window.innerWidth, window.innerHeight];
   var neuMessen = null;
   window.addEventListener('resize', function () {
@@ -325,19 +343,7 @@
       var anders = bw !== masse[0] || (!schmal && Math.abs(bh - masse[1]) > 40);
       if (!anders || !window.__vwMiss) return;
       masse = [bw, bh];
-      var t = tl.time();
-      vorlauf.forEach(function (tw) {
-        tw.kill();
-      });
-      vorlauf = [];
-      (window.__vwStart || []).forEach(function (e) {
-        gsap.set(e[0], { clearProps: 'transform,opacity,visibility' });
-      });
-      window.__vwStart = window.__vwMiss();
-      baueVorlauf(window.__vwStart);
-      /* Gleiche Zeit rendert GSAP nicht neu; über null erzwingen. */
-      tl.time(0, true);
-      tl.time(t);
+      neuVorlauf();
     }, 200);
   });
 
@@ -517,6 +523,17 @@
       buehne.style.removeProperty('--my');
     });
   }
+
+  /* Neu geladen oder zurückgekommen, mitten in der Szene: sofort dort
+     stehen, nicht erst sichtbar hinspulen. */
+  function ankommen() {
+    st.refresh();
+    var tw = st.getTween && st.getTween();
+    if (tw) tw.progress(1);
+    if (window.scrollY > 4) tl.progress(st.progress);
+  }
+  if (document.readyState === 'complete') ankommen();
+  else window.addEventListener('load', ankommen);
 
   window.__vw = { tl: tl, st: st };
 

@@ -28,8 +28,8 @@
 
 <link rel="preload" href="/assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261220d">
-<link rel="stylesheet" href="/assets/css/verwandlung.css?v=20261220e">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261230a">
+<link rel="stylesheet" href="/assets/css/verwandlung.css?v=20261230a">
 
 <script type="application/ld+json">
 {
@@ -427,12 +427,24 @@
                   <span class="s9__blasen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
                   <span class="vw__zeiger" aria-hidden="true"></span>
                 </div>
+                <!-- Die Sorten-Ansicht der echten Seite: dieselbe Dose, dasselbe
+                     Etikett, dieselben Zutaten und Werte. -->
                 <div class="s9__sorte" aria-hidden="true">
-                  <img class="s9__zutat s9__zutat--r" src="/assets/img/beispiele/zisch-rhabarber.svg" alt="" width="600" height="600" loading="lazy">
-                  <img class="s9__zutat s9__zutat--p" src="/assets/img/beispiele/zisch-pfeffer.svg" alt="" width="600" height="600" loading="lazy">
                   <p class="s9__name">Rhabarber<br>Rosa Pfeffer</p>
-                  <span class="s9__can"><img src="/assets/img/beispiele/zisch-wortmarke.svg" alt="" width="701" height="100"></span>
-                  <p class="s9__satz">Sauer wie der erste Stiel im April, und der rosa Pfeffer kitzelt hinten am Gaumen.</p>
+                  <img class="s9__zutat s9__zutat--p" src="/assets/img/beispiele/zisch-pfeffer.svg" alt="" width="600" height="600" loading="lazy">
+                  <div class="s9__can">
+                    <img class="s9__huelle" src="/assets/img/beispiele/zisch-huelle.svg" alt="" width="580" height="1150" loading="lazy">
+                    <span class="s9__koerper"><img src="/assets/img/beispiele/zisch-etikett.webp" alt="" width="928" height="800" loading="lazy"></span>
+                    <img class="s9__glanz" src="/assets/img/beispiele/zisch-glanz.svg" alt="" width="580" height="1000" loading="lazy">
+                  </div>
+                  <img class="s9__zutat s9__zutat--r" src="/assets/img/beispiele/zisch-rhabarber.svg" alt="" width="600" height="600" loading="lazy">
+                  <div class="s9__info">
+                    <p class="s9__satz">Sauer wie der erste Stiel im April, und der rosa Pfeffer kitzelt hinten am Gaumen.</p>
+                    <p class="s9__werte"><span><b>4,2&nbsp;g</b>Zucker</span><span><b>18</b>kcal</span><span><b>14&nbsp;%</b>Frucht</span></p>
+                    <p class="s9__fuss">je 100 ml</p>
+                    <p class="s9__herkunft">Rhabarber aus den Vierlanden, Hamburgs Gemüsegarten, 20&nbsp;km südöstlich der Innenstadt.</p>
+                  </div>
+                  <p class="s9__zutaten"><b>Zutaten:</b> Wasser, Rhabarbersaft (14&nbsp;%), Rohrohrzucker, Auszug aus rosa Pfeffer, Kohlensäure, Zitronensaft.</p>
                 </div>
                 <span class="s9__wort vi" aria-hidden="true"><img src="/assets/img/beispiele/zisch-wortmarke.svg" alt="" width="701" height="100"></span>
               </div>
@@ -487,9 +499,11 @@
   /* Startbild des Hero vor dem ersten Bild setzen, nicht erst, wenn das
      Skript der Verwandlung läuft: sonst springt die Überschrift beim Laden
      von klein auf groß. Misst wie verwandlung.js und legt die Werte in
-     window.__vwStart ab; das Skript übernimmt sie unverändert. Kommt das
-     Skript nicht (Fehler, kein GSAP), fällt nach vier Sekunden alles auf
-     die ruhige Fassung zurück. */
+     window.__vwStart ab; das Skript übernimmt sie unverändert.
+     Fällt eines der Skripte aus, steht die ruhige Fassung da. Entschieden
+     wird das erst, wenn alle Skripte fertig geladen oder gescheitert sind
+     (load), nicht nach einer festen Zeit: Ein Zeitschalter hat bei
+     langsamer Verbindung die Seite unter dem Besucher umgebaut. */
   (function () {
     var vw = document.querySelector('.vw');
     if (!vw || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -525,19 +539,36 @@
     if (note) w.push([note, { autoAlpha: 0 }]);
     return w;
     };
-    var w = window.__vwMiss();
-    w.forEach(function (e) {
-      var el = e[0], v = e[1], st = el.style;
-      if (v.autoAlpha === 0) { st.opacity = '0'; st.visibility = 'hidden'; return; }
-      st.transformOrigin = v.transformOrigin || '';
-      st.transform = 'translate(0px,' + (v.y || 0) + 'px) scale(' + (v.scale || 1) + ')';
-    });
-    window.__vwStart = w;
-    setTimeout(function () {
+    var w = [];
+    var leeren = function () { w.forEach(function (e) { e[0].style.cssText = ''; }); };
+    var setzen = function () {
+      leeren();
+      w = window.__vwMiss();
+      w.forEach(function (e) {
+        var v = e[1], st = e[0].style;
+        if (v.autoAlpha === 0) { st.opacity = '0'; st.visibility = 'hidden'; return; }
+        st.transformOrigin = v.transformOrigin || '';
+        st.transform = 'translate(0px,' + (v.y || 0) + 'px) scale(' + (v.scale || 1) + ')';
+      });
+      window.__vwStart = w;
+    };
+    setzen();
+    /* Kommt die Überschriftenschrift erst nach dem ersten Bild, hat das Maß
+       mit der Ersatzschrift gerechnet. Dann noch einmal, im selben Moment,
+       in dem die Schrift ohnehin wechselt. */
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load("800 1em 'Big Shoulders Display'").then(function () {
+        if (vw.getAttribute('data-ruhig')) return;
+        if (vw.getAttribute('data-bereit')) { if (window.__vwNeu) window.__vwNeu(); }
+        else setzen();
+      });
+    }
+    window.addEventListener('load', function () {
       if (vw.getAttribute('data-bereit')) return;
+      vw.setAttribute('data-ruhig', '1');
       vw.classList.remove('is-live');
-      w.forEach(function (e) { e[0].style.cssText = ''; });
-    }, 4000);
+      leeren();
+    });
   })();
   </script>
 
@@ -761,7 +792,7 @@
 <script src="/assets/js/gsap.min.js" defer></script>
 <script src="/assets/js/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/lenis.min.js" defer></script>
-<script src="/assets/js/site.js?v=20261220c" defer></script>
-<script src="/assets/js/verwandlung.js?v=20261220a" defer></script>
+<script src="/assets/js/site.js?v=20261230a" defer></script>
+<script src="/assets/js/verwandlung.js?v=20261230a" defer></script>
 </body>
 </html>
