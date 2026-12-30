@@ -373,3 +373,8 @@
     animation: none !important;
   }
 }
+
+/* Sehr schmale Handys: die drei Haken dürfen die Spalte nicht aufweiten. */
+@media (max-width: 359px) {
+  .lsz__checks { flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: flex-start; }
+}

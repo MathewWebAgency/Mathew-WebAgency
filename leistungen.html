@@ -22,14 +22,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mathew-webagency.de/assets/img/og-image.png?v=20260925">
 
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="/assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261230a">
-<link rel="stylesheet" href="/assets/css/leistungen.css?v=20261230a">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261230b">
+<link rel="stylesheet" href="/assets/chat/chat.css?v=20261230b">
+<link rel="stylesheet" href="/assets/css/leistungen.css?v=20261230b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,15 +43,34 @@
       "item": {
         "@type": "Service",
         "name": "Webdesign und Umsetzung",
-        "description": "Website nach Maß, geplant und umgesetzt aus einer Hand. Ohne Baukasten, ohne Vorlage.",
-        "provider": { "@id": "https://mathew-webagency.de/#organisation" },
+        "description": "Individuell gestaltete Website für Betriebe, ohne Baukasten und ohne Vorlage, samt Texten, Domain, Hosting, Impressum und Datenschutzerklärung. Dauer: zwei bis vier Wochen vom Start bis zum Launch.",
+        "provider": {
+          "@id": "https://mathew-webagency.de/#organisation"
+        },
         "areaServed": [
-          { "@type": "City", "name": "Selm" },
-          { "@type": "City", "name": "Lünen" },
-          { "@type": "City", "name": "Werne" },
-          { "@type": "City", "name": "Dortmund" },
-          { "@type": "Country", "name": "Deutschland" }
-        ]
+          {
+            "@type": "City",
+            "name": "Selm"
+          },
+          {
+            "@type": "City",
+            "name": "Lünen"
+          },
+          {
+            "@type": "City",
+            "name": "Werne"
+          },
+          {
+            "@type": "City",
+            "name": "Dortmund"
+          },
+          {
+            "@type": "Country",
+            "name": "Deutschland"
+          }
+        ],
+        "@id": "https://mathew-webagency.de/leistungen.html#websites",
+        "url": "https://mathew-webagency.de/leistungen.html#websites"
       }
     },
     {
@@ -58,8 +79,34 @@
       "item": {
         "@type": "Service",
         "name": "Lokale Auffindbarkeit",
-        "description": "Auffindbar bei Google: Unternehmensprofil, strukturierte Daten und Ortsbezug.",
-        "provider": { "@id": "https://mathew-webagency.de/#organisation" }
+        "description": "Auffindbarkeit bei Google und in KI-Suchen: Suchbegriffe für Branche und Umkreis, Ladezeit, strukturierte Daten und ein gepflegtes Google-Unternehmensprofil.",
+        "provider": {
+          "@id": "https://mathew-webagency.de/#organisation"
+        },
+        "@id": "https://mathew-webagency.de/leistungen.html#auffindbarkeit",
+        "url": "https://mathew-webagency.de/leistungen.html#auffindbarkeit",
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Selm"
+          },
+          {
+            "@type": "City",
+            "name": "Lünen"
+          },
+          {
+            "@type": "City",
+            "name": "Werne"
+          },
+          {
+            "@type": "City",
+            "name": "Dortmund"
+          },
+          {
+            "@type": "Country",
+            "name": "Deutschland"
+          }
+        ]
       }
     },
     {
@@ -68,8 +115,34 @@
       "item": {
         "@type": "Service",
         "name": "Betreuung und Wartung",
-        "description": "Hosting, Domain, Wartung und Änderungen zum festen Monatsbetrag.",
-        "provider": { "@id": "https://mathew-webagency.de/#organisation" }
+        "description": "Hosting, Domain, SSL-Zertifikat, Updates, Backups, Überwachung und kleine Änderungen zum festen Monatsbetrag. Mindestens drei Monate, danach zum Monatsende kündbar.",
+        "provider": {
+          "@id": "https://mathew-webagency.de/#organisation"
+        },
+        "@id": "https://mathew-webagency.de/leistungen.html#betreuung",
+        "url": "https://mathew-webagency.de/leistungen.html#betreuung",
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Selm"
+          },
+          {
+            "@type": "City",
+            "name": "Lünen"
+          },
+          {
+            "@type": "City",
+            "name": "Werne"
+          },
+          {
+            "@type": "City",
+            "name": "Dortmund"
+          },
+          {
+            "@type": "Country",
+            "name": "Deutschland"
+          }
+        ]
       }
     }
   ]
@@ -95,7 +168,7 @@
       "breadcrumb": {
         "@id": "https://mathew-webagency.de/leistungen.html#brotkrumen"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -363,13 +436,20 @@
 <!-- Knopf im Daumenbereich (nur Handy): erscheint, sobald der Knopf im
      Seitenkopf aus dem Bild ist, und tritt beim Schlussaufruf zurück. -->
 <div class="dock" data-dock inert>
-  <a class="btn" href="/kontakt.html">Erstgespräch anfragen <span class="btn__arrow" aria-hidden="true">→</span></a>
+  <a class="btn" href="/kontakt.html">Erstgespräch<span class="btn__lang">&nbsp;anfragen</span> <span class="btn__arrow" aria-hidden="true">→</span></a>
   <span class="dock__note">15 Min. &middot; kostenlos</span>
+</div>
+
+<!-- Helfer: WhatsApp und Assistent, auf jeder Seite unten rechts. -->
+<div class="helfer">
+  <button class="helfer__k helfer__k--chat" type="button" data-chat hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Fragen? Assistent öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4Z"/><path d="M8.500 9h7M8.500 12h4.500"/></svg></button>
+  <a class="helfer__k helfer__k--wa" href="https://wa.me/491792382180" target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.500-3-.2-.3 0-.4.1-.6l.4-.5.2-.4v-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.500c-.2 0-.5.1-.7.300-.8.8-1 1.600-.9 2.400.2 1.100.7 2.100 1.500 3.100 1.500 2 3.200 3.100 5.400 3.700 1 .3 1.900.2 2.600-.1.700-.4 1.300-1 1.400-1.700.1-.4.1-.7 0-.8l-.5-.1Z"/></svg></a>
 </div>
 
 <script src="/assets/js/gsap.min.js" defer></script>
 <script src="/assets/js/lenis.min.js" defer></script>
-<script src="/assets/js/site.js?v=20261230a" defer></script>
-<script src="/assets/js/leistungen.js?v=20261230a" defer></script>
+<script src="/assets/js/site.js?v=20261230b" defer></script>
+<script src="/assets/js/leistungen.js?v=20261230b" defer></script>
+<script src="/assets/chat/chat.js?v=20261230b" defer></script>
 </body>
 </html>

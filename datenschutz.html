@@ -22,13 +22,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://mathew-webagency.de/assets/img/og-image.png?v=20260925">
 
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
 <link rel="preload" href="/assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=20261230a">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261230b">
+<link rel="stylesheet" href="/assets/chat/chat.css?v=20261230b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,7 +51,7 @@
       "breadcrumb": {
         "@id": "https://mathew-webagency.de/datenschutz.html#brotkrumen"
       },
-      "dateModified": "2026-12-08"
+      "dateModified": "2026-12-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -170,6 +172,9 @@
         <p>Wir nutzen deine Angaben ausschließlich, um dich zu deiner Anfrage zu kontaktieren und dir gegebenenfalls ein Angebot zu unterbreiten. Kommt keine Zusammenarbeit zustande, löschen wir deine Daten spätestens drei Monate nach dem Erstkontakt. Kommt eine Zusammenarbeit zustande, gelten die oben unter dieser Ziffer genannten sowie gegebenenfalls steuerlich vorgeschriebenen Aufbewahrungsfristen.</p>
         <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen auf deine Anfrage).</p>
 
+        <h3>Assistent auf dieser Website</h3>
+        <p>Unten rechts kannst du einem automatischen Assistenten Fragen stellen. Er sucht die passende Antwort aus einer Liste, die dein Browser beim Öffnen von unserem Server lädt. Deine Fragen werden dabei nicht an uns oder an Dritte übertragen. Der Verlauf liegt nur im Sitzungsspeicher deines Browsers, damit er beim Seitenwechsel erhalten bleibt, und verschwindet, wenn du den Tab schließt. Erst wenn du eine Frage über den angebotenen Knopf per WhatsApp sendest, gilt der Abschnitt zu WhatsApp.</p>
+
         <h2>5. Cookies</h2>
         <p>Diese Website setzt keine Cookies und verwendet weder Analyse- noch Marketing-Werkzeuge. Deshalb gibt es hier auch kein Cookie-Banner.</p>
 
@@ -241,7 +246,14 @@
   </div>
 </footer>
 
+<!-- Helfer: WhatsApp und Assistent, auf jeder Seite unten rechts. -->
+<div class="helfer">
+  <button class="helfer__k helfer__k--chat" type="button" data-chat hidden aria-haspopup="dialog" aria-expanded="false" aria-label="Fragen? Assistent öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4Z"/><path d="M8.500 9h7M8.500 12h4.500"/></svg></button>
+  <a class="helfer__k helfer__k--wa" href="https://wa.me/491792382180" target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.500-3-.2-.3 0-.4.1-.6l.4-.5.2-.4v-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.500c-.2 0-.5.1-.7.300-.8.8-1 1.600-.9 2.400.2 1.100.7 2.100 1.500 3.100 1.500 2 3.200 3.100 5.400 3.700 1 .3 1.900.2 2.600-.1.700-.4 1.300-1 1.400-1.700.1-.4.1-.7 0-.8l-.5-.1Z"/></svg></a>
+</div>
+
 <script src="/assets/js/lenis.min.js" defer></script>
-<script src="/assets/js/site.js?v=20261230a" defer></script>
+<script src="/assets/js/site.js?v=20261230b" defer></script>
+<script src="/assets/chat/chat.js?v=20261230b" defer></script>
 </body>
 </html>

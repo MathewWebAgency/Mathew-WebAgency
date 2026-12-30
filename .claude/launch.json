@@ -8,13 +8,13 @@
     "",
     "    python3 .claude/devserver.py &",
     "",
-    "Danach haengt sich die Vorschau ueber diese Konfiguration an Port 4173 an."
+    "Danach haengt sich die Vorschau ueber diese Konfiguration an Port 4174 an."
   ],
   "configurations": [
     {
       "name": "mathew-webagency",
-      "url": "http://localhost:4173",
-      "port": 4173,
+      "url": "http://localhost:4174",
+      "port": 4174,
       "autoPort": false
     }
   ]

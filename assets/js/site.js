@@ -273,6 +273,8 @@
       var an = vorbei && amEnde === 0;
       dock.classList.toggle('is-on', an);
       dock.inert = !an;
+      /* WhatsApp und Assistent warten am Handy, bis der Kopf vorbei ist. */
+      document.documentElement.classList.toggle('kopf-im-bild', !!start && !vorbei);
     }
     if (start) {
       new IntersectionObserver(function (e) {
