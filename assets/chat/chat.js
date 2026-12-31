@@ -4,7 +4,7 @@
    Wissen und Suche werden erst beim Öffnen geladen. */
 (function () {
   'use strict';
-  var V = '20261230d';
+  var V = '20261231c';
   var knopf = document.querySelector('[data-chat]');
   if (!knopf || !window.fetch || !window.Promise) return;
   knopf.hidden = false;
@@ -174,7 +174,7 @@
       frage(t);
     });
     chat.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); zu(); } });
-    zeige({ text: 'Hallo! Ich beantworte Fragen zu deiner neuen Website, sofort und rund um die Uhr. Was möchtest du wissen?' });
+    zeige({ text: 'Hallo! Ich bin der digitale Assistent von Kian und Aaron. Was für einen Betrieb hast du, und was soll deine Website für dich tun?' });
     verlauf.forEach(zeige);
     lade().then(function () {
       var letzte = verlauf[verlauf.length - 1];

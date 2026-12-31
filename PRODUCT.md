@@ -17,8 +17,8 @@ vier Seiten (Stand 2026-12-20): das Restaurant Irodion in Lünen (echter Kunde, 
 liegt vor), Fahrschule Kemper (erfunden) sowie ZISCH und Casa Pestello (Beispielprojekte
 der Agentur). Die Leistungsseite zeigt (Stand 2026-12-30) Aufnahmen
 dreier Beispielprojekte der Agentur (Zuschlag Studio, LÜNETTE, Trattoria da Salvo) und in
-der Betreuung die echte Seite irodion-luenen.de. Jede Seite hat eigene Schrift und Farbwelt und eine
-kleine Handlung (durch die Tür gehen, losfahren, die Dose öffnen, das nächste Glas holen),
+der Betreuung die echte Seite irodion-luenen.de. Irodion, ZISCH und Casa Pestello sind Filme der echten Seiten
+(`assets/video/hero/`, aufgenommen mit `.claude/film/film.mjs`), die der Scroll des Besuchers vor und zurück treibt,
 und unter dem Hero steht sichtbar, was Kunde und was Beispiel ist.
 
 Die Situation: Der Betrieb liefert gute Arbeit, hat aber eine Baukasten- oder Alt-Website,
@@ -31,9 +31,13 @@ ohne sich dafür in einen sechsmonatigen Prozess zu begeben.
 
 ## Product Purpose
 
-Websites, lokale Auffindbarkeit und laufende Betreuung — drei Leistungen, mehr nicht.
-Videoproduktion und digitales Marketing gehören ausdrücklich **nicht** dazu (siehe
-Capabilities and Constraints); die frühere Aufzählung hier war ein Widerspruch dazu.
+**Neuer Schwerpunkt, bestätigt vom Inhaber (2026-12-31):** Der Mehrwert ist nicht die
+fertige Website, sondern dass Kunden den Betrieb finden und sich melden. SEO (Google) und
+GEO (KI-Suchen wie ChatGPT) stehen überall vorn, dann die Website, dann die Betreuung.
+Keine Garantien, keine erfundenen Zahlen, das Versprechen bleibt bei dem, was wir tun.
+
+Auf Wunsch außerdem: E-Mail-Postfächer mit eigener Domain, Logos, Onlineshops,
+Buchungssysteme. **Nicht:** Apps, Werbeanzeigen, Social Media, Videoproduktion.
 
 Diese Website selbst ist das Verkaufsinstrument der Agentur: Sie muss Vertrauen herstellen
 und zu genau einer Handlung führen — dem kostenlosen 15-Minuten-Erstgespräch. Erfolg ist
@@ -75,6 +79,14 @@ Entwurf gesehen hat.
 
 ## Operating Context
 
+Fakten vom Inhaber (2026-12-31): Team Kian und Aaron, junge Firma, keine Firmengeschichte.
+Fotos folgen (Platz in `ueber-uns.html`, Kommentar FOTOS). Telefonisch rund um die Uhr. Eilig: auch innerhalb einer
+Woche. Kunden bearbeiten ihre Seite nicht selbst. Festpreis bleibt auch bei Mehraufwand.
+Ratenzahlung, Rabatte und Vereine: nicht auf der Website, klärt das Gespräch. Nur Irodion
+als Kunden nennen, kein Angebot, Kunden anzurufen. Google-Unternehmensprofil nur auf Wunsch,
+nicht als Hauptleistung. KI-Bilder dürfen genannt werden.
+
+
 Fünf feste Phasen, in dieser Reihenfolge: Erstgespräch (15 Min., kostenlos, unverbindlich; Zweck: Problem erkennen, ehrlich beraten)
 → Konzept & Design (ca. 1 Woche, echter Entwurf, Änderungswünsche erwünscht) → Umsetzung
 (1–2 Wochen) → Launch (1 Tag, nach Freigabe) → Betreuung (mindestens 3 Monate, danach monatlich zum Monatsende kündbar).
@@ -102,7 +114,7 @@ Server kontaktiert (Schriften selbst gehostet, kein Google-Fonts-CDN) — das is
 DSGVO-Entscheidung und keine Geschmacksfrage. Deployment per FTP nach `public_html/` auf
 Hostinger; was im Repo liegt, geht live.
 
-**Terminologie:** „Auffindbarkeit" statt „SEO", wenn es um Kundennutzen geht. Duzen
+**Terminologie:** „Auffindbarkeit" oder „gefunden werden" für den Nutzen, SEO und GEO immer mit kurzer Erklärung. Duzen
 durchgehend. Der Betrieb heißt „Betrieb", nicht „Unternehmen" oder „Business".
 
 **Offene Entscheidungen — nicht erfinden, sondern klären:**
@@ -164,11 +176,10 @@ zu kühl, und fette Serife plus Rost auf hellem Grund ist der bekannteste
 KI-Look. **Grün darf jetzt mehr als nur Knopf sein**, der Inhaber mag Grüntöne.
 Kein Rost, kein Terrakotta, kein Creme ohne Grünstich.
 
-**Schriften:** Display **Big Shoulders Display** (variabel, Überschriften in
-Versalien, Gewicht 800). Hergeleitet aus der Welt der Kunden: so steht ein
-Betrieb auf dem Firmenwagen. Text, Knöpfe und Beschriftungen in **Karla**
-(variabel). Beschriftungen bleiben in normaler Schreibweise, ohne Sperrung.
-Space Mono nur im Browserrahmen des Beispiels, Archivo nur für die Tischlerei
+**Schriften (Stand 2026-12-31):** Überschriften und Wortmarke in **Cabinet Grotesk** 700
+(ITF Free Font License), normale Groß- und Kleinschreibung, passend zum „Mathew" im Logo.
+Text, Knöpfe und Beschriftungen in **Schibsted Grotesk**. Abgelehnt: Big Shoulders Display in
+Versalien („wirkt komisch"). Space Mono nur im Browserrahmen des Beispiels, Archivo nur für die Tischlerei
 Brinkmann. **Abgelehnt und nicht zurückholen:** Instrument Sans, Bricolage
 Grotesque, Source Serif 4, Fraunces (von `impeccable detect` als überstrapazierte
 KI-Schrift gemeldet) und Newsreader (ging mit Fraunces). Alle Schriften selbst
@@ -218,7 +229,7 @@ mit Plausiblem auf.
 und von keiner Seite mehr eingebunden — beide sind entfernt.
 
 **Teilbild und App-Symbole (neu gebaut 2026-09-25, Werkstatt-Look):**
-`og-image.png` (1200x630) zeigt Wortmarke und Hero-Satzpaar in Big Shoulders auf
+`og-image.png` (1200x630) zeigt Wortmarke und Hero-Satzpaar in Cabinet Grotesk auf
 Leinen, `icon-512/192`, `apple-touch-icon` und `logo-google` das M in Leinen auf
 Moos, wie das Favicon. Gebaut mit `.claude/render/` (Canvas mit den echten
 Schriften, Anleitung in `LIESMICH.md`). Der alte Weg über qlmanage entfällt.

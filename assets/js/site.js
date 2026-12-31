@@ -250,7 +250,7 @@
         gestartet = true;
         lauf();
       };
-      document.fonts.load("800 1em 'Big Shoulders Display'").then(los, los);
+      document.fonts.load("700 1em 'Cabinet Grotesk'").then(los, los);
       setTimeout(los, 600);
     } else {
       lauf();
@@ -351,6 +351,14 @@
     var schritte = [].slice.call(liste.querySelectorAll('.step'));
     if (!schritte.length) return;
 
+    /* Auf dem Handy steht die entstehende Seite über der Liste und
+       wächst mit jedem Schritt mit. */
+    var vorbild = document.querySelector('.track__stage .bau'), bau = null;
+    if (vorbild) {
+      bau = vorbild.cloneNode(true);
+      liste.parentNode.insertBefore(bau, liste);
+    }
+
     var grund = document.createElement('span');
     grund.className = 'steps__base';
     grund.setAttribute('aria-hidden', 'true');
@@ -364,6 +372,7 @@
       schritte.forEach(function (el) {
         el.classList.add('is-on');
       });
+      if (bau) bau.setAttribute('data-phase', 5);
       return;
     }
 
@@ -380,10 +389,13 @@
       p = p < 0 ? 0 : p > 1 ? 1 : p;
       linie.style.transform = 'scaleY(' + p + ')';
 
+      var an = 0;
       schritte.forEach(function (el) {
         var er = el.getBoundingClientRect();
         el.classList.toggle('is-on', er.top < marke);
+        if (er.top < marke) an++;
       });
+      if (bau) bau.setAttribute('data-phase', Math.max(1, an));
     }
 
     function beiScroll() {
@@ -395,6 +407,19 @@
     window.addEventListener('scroll', beiScroll, { passive: true });
     window.addEventListener('resize', beiScroll, { passive: true });
     zeichne();
+  }
+
+  /* Die Frage an die KI-Suche: Frage, kurze Pause, Antwort. Einmal, wenn
+     sie ins Bild kommt. Ohne Skript steht alles gleich da. */
+  function initKi() {
+    var ki = document.querySelector('[data-ki]');
+    if (!ki || reduced || !('IntersectionObserver' in window)) return;
+    ki.classList.add('ist-wartend');
+    new IntersectionObserver(function (e, io) {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      ki.classList.add('ist-an');
+    }, { threshold: 0.45 }).observe(ki);
   }
 
   function initStageFit() {
@@ -924,21 +949,7 @@
        Liste ablösen. */
     track.classList.add('is-live');
 
-    /* Jedes Icon zeichnet sich beim Aktivwerden selbst. Die Pfadlänge steht
-       erst nach dem Layout fest, deshalb hier und nicht im CSS. */
-    var icons = [];
-    panels.forEach(function (p) {
-      var path = p.querySelector('.tp__icon path');
-      if (!path) {
-        icons.push(null);
-        return;
-      }
-      var len = path.getTotalLength();
-      path.style.strokeDasharray = len;
-      path.style.strokeDashoffset = len;
-      path.style.transition = 'stroke-dashoffset 0.75s var(--ease)';
-      icons.push({ el: path, len: len });
-    });
+    var bau = track.querySelector('.bau');
 
     var current = -1;
     function activate(i) {
@@ -951,10 +962,7 @@
       panels.forEach(function (p, k) {
         p.classList.toggle('is-on', k === i);
       });
-      icons.forEach(function (ic, k) {
-        if (!ic) return;
-        ic.el.style.strokeDashoffset = k === i ? 0 : ic.len;
-      });
+      if (bau) bau.setAttribute('data-phase', i + 1);
     }
 
     ScrollTrigger.create({
@@ -1183,6 +1191,7 @@
     initForm();
     initStageFit();
     initStepTrail();
+    initKi();
     initRebuild();
     initHandOff();
     initTrack();

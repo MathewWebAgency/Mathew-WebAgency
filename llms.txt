@@ -1,21 +1,22 @@
 # Mathew WebAgency
 
-> Mathew WebAgency ist eine Webdesign-Agentur aus Selm (Kreis Unna, NRW). Sie baut Websites nach Maß für Handwerk, Praxen, Gastronomie, Kanzleien, Industrie und Dienstleister, kümmert sich um die lokale Auffindbarkeit bei Google und betreut die Seiten danach weiter.
+> Mathew WebAgency ist eine junge Agentur aus Selm (Kreis Unna, NRW). Sie sorgt für die Auffindbarkeit von Betrieben bei Google (SEO) und in KI-Suchen wie ChatGPT (GEO), baut dafür Websites nach Maß und betreut sie danach weiter. Für Handwerk, Praxen, Gastronomie, Kanzleien, Industrie und Dienstleister.
 
 ## Fakten
 
-- Inhaber: Kian Mathew
+- Inhaber: Kian Mathew; Team: Kian und Aaron
 - Adresse: Am Wasserturm 2, 59379 Selm, Deutschland
 - Telefon: +49 179 2382 180
 - WhatsApp: https://wa.me/491792382180
 - E-Mail: info@mathew-webagency.de
 - Einzugsgebiet: Selm, Lünen, Werne, Dortmund, Olfen, Nordkirchen und der Kreis Unna; aus der Ferne für Betriebe in ganz Deutschland
-- Leistungen: Webdesign und Umsetzung ohne Baukasten und ohne Vorlage, lokale Auffindbarkeit bei Google (inklusive Google-Unternehmensprofil), Betreuung mit Hosting, Domain, Wartung und Änderungen
-- Dauer: zwei bis vier Wochen vom Start bis zum Launch
+- Leistungen: Auffindbarkeit bei Google und in KI-Suchen (SEO und GEO), Websites nach Maß ohne Baukasten und ohne Vorlage, Betreuung mit Hosting, Domain, Wartung und Änderungen
+- Auf Wunsch außerdem: E-Mail-Postfächer mit eigener Domain, Logo, Onlineshop, Buchungssystem, Einrichtung des Google-Unternehmensprofils
+- Dauer: zwei bis vier Wochen vom Start bis zum Launch, wenn es eilt auch innerhalb einer Woche
 - Preis: Festpreis für den Aufbau, vor Projektstart vereinbart, dazu ein fester Monatsbetrag für die Betreuung; beide Beträge werden im Erstgespräch genannt
 - Entwurf: kostenlos und unverbindlich, etwa eine Woche; der Kunde entscheidet erst danach
 - Enthalten: drei Korrekturschleifen im Aufbau, bis zu fünf Stunden kleine Änderungen je Monat in der Betreuung
-- Nicht im Angebot: Werbeanzeigen, Social Media und Videoproduktion
+- Nicht im Angebot: Apps, Werbeanzeigen, Social Media und Videoproduktion
 - Bezahlung: Bis zum Launch zahlt der Kunde nichts, die Rechnung für den Aufbau kommt nach der Freigabe
 - Betreuung: mindestens drei Monate, danach monatlich zum Monatsende kündbar; die Website gehört dem Kunden
 - Erstgespräch: kostenlos, 15 Minuten per Telefon oder Videocall, um das eigentliche Problem zu erkennen und ehrlich zu beraten, ob sich eine neue Website lohnt

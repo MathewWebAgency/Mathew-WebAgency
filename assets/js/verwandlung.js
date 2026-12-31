@@ -4,11 +4,10 @@
    per CSS (position: sticky), das Skript schreibt nur transform und
    opacity, das Moospolster zeichnet auf ein Canvas.
 
-   Zeitleiste in Einheiten (N = Zahl der Beispiele im HTML):
-     0.05–0.85  das Moospolster löst sich auf, darunter liegt Beispiel 0
-     k+0.35     Beispiel k wischt herein (k = 1..N-1)
-     N+0.25     Fächer: alle Beispiele treten zurück und fächern sich auf
-     bis N+1.5  Halten
+   Zeitleiste in Einheiten (N = Zahl der Beispiele im HTML), nach dem
+   Vorlauf V: das Moospolster löst sich auf, dann verweilt jede Seite D
+   Einheiten. In dieser Zeit treibt der Scroll ihren Film. Bei start(k)
+   wischt Seite k herein, bei F fächern sich alle auf.
 
    Ein weiteres Beispiel braucht nur ein weiteres .vw__pane, eine Zeile in
    .vw__roll-in und einen Knopf. Das Skript zählt selbst.
@@ -48,17 +47,18 @@
      ersten Scrollmeter verkleinern sie und holen das Fenster groß herein;
      alles danach rückt um diesen Vorlauf V nach hinten. */
   var V = 0.7;
-  var F = N + 0.25 + V;
+  /* Verweilen je Seite: so lange treibt der Scroll ihren Film. */
+  var D = 1.25, WISCH = 0.62;
+  function start(k) {
+    return V + 0.85 + D + (k - 1) * (WISCH + D);
+  }
+  var F = start(N);
   var ENDE = F + 1.25;
   var START_URL = 'www.dein-betrieb.de';
   var urls = panes.map(function (p) {
     return p.getAttribute('data-url') || START_URL;
   });
   var touch = window.matchMedia('(hover: none)').matches;
-
-  /* Auf Touch heißt die Einladung anders. */
-  var hint = roll.querySelector('.vw__roll-hint');
-  if (hint && touch) hint.textContent = 'Wisch mal drüber.';
 
   function breite() {
     return screen.offsetWidth || 600;
@@ -393,7 +393,85 @@
     /* Die Zeile links rollt zur nächsten Branche. */
     tl.to(roll, { yPercent: (-100 / ZEILEN) * (k + 1), ease: 'power3.inOut', duration: 0.5 }, t + 0.06);
   }
-  for (var k = 1; k < N; k++) wisch(k, k + 0.35 + V);
+  for (var k = 1; k < N; k++) wisch(k, start(k));
+
+  /* --- Filme --------------------------------------------------------------
+     Jede Seite läuft so weit, wie der Besucher scrollt, vor und zurück, wie
+     auf der echten Seite. Der Film kommt als Ganzes (Blob), damit Sprünge
+     ohne Teilabrufe des Servers gehen. Gesprungen wird erst, wenn der
+     letzte Sprung angekommen ist. */
+  function machFilm(box) {
+    var video = box.querySelector('video'), stand = { t: 0 };
+    var besetzt = false, offen = null, hund = null;
+    function fertig() {
+      clearTimeout(hund);
+      besetzt = false;
+      if (offen !== null) { var z = offen; offen = null; suche(z); }
+    }
+    function suche(z) {
+      if (Math.abs(video.currentTime - z) < 0.02) return;
+      besetzt = true;
+      hund = setTimeout(fertig, 300);
+      try { video.currentTime = z; } catch (e) { fertig(); }
+    }
+    video.addEventListener('seeked', fertig);
+    return {
+      stand: stand,
+      zeige: function () {
+        if (!video.duration || !isFinite(video.duration)) return;
+        var z = Math.max(0, Math.min(video.duration - 0.02, stand.t * video.duration));
+        if (besetzt) offen = z; else suche(z);
+      },
+      hole: function () {
+        var selbst = this, name = box.getAttribute('data-film');
+        var klein = window.matchMedia('(max-width: 699px)').matches ? '-m' : '';
+        return fetch('/assets/video/hero/' + name + klein + '.mp4?v=20261231').then(function (r) {
+          if (!r.ok) throw 0;
+          return r.blob();
+        }).then(function (b) {
+          return new Promise(function (ja) {
+            video.addEventListener('loadeddata', function () {
+              function los() { box.classList.add('ist-da'); selbst.zeige(); ja(); }
+              /* iPhone zeigt Sprünge erst, wenn der Film einmal lief. */
+              var p;
+              try { p = video.play(); } catch (e) {}
+              if (p && p.then) p.then(function () { video.pause(); los(); }, los);
+              else { video.pause(); los(); }
+            }, { once: true });
+            video.addEventListener('error', function () { box.classList.remove('ist-da'); ja(); });
+            video.src = URL.createObjectURL(b);
+            video.load();
+          });
+        }).catch(function () {});
+      }
+    };
+  }
+  var filme = [];
+  panes.forEach(function (p, k) {
+    var ab = k ? start(k) + 0.3 : V + 0.6;
+    var bis = (k ? start(k) + WISCH : V + 0.85) + D - 0.08;
+    var box = p.querySelector('.film');
+    if (box) {
+      var f = machFilm(box);
+      filme.push(f);
+      tl.to(f.stand, { t: 1, ease: 'none', duration: bis - ab, onUpdate: f.zeige }, ab);
+      return;
+    }
+    var auto = p.querySelector('.s6__auto');
+    if (auto) {
+      tl.to(auto, { x: function () { return p.clientWidth * 1.4; }, ease: 'power1.in', duration: bis - ab - 0.25 }, ab + 0.25);
+      tl.to(p.querySelector('.s6'), { className: 'vw__site s6 faehrt', duration: 0.01 }, ab + 0.22);
+    }
+  });
+  /* Nacheinander und erst nach dem Laden der Seite. Im Datensparmodus
+     bleiben die Standbilder. */
+  function holeFilme() {
+    if ((navigator.connection && navigator.connection.saveData) || !window.fetch || !window.URL) return;
+    filme.reduce(function (kette, f) { return kette.then(function () { return f.hole(); }); }, Promise.resolve());
+  }
+  if (document.readyState === 'complete') holeFilme();
+  else window.addEventListener('load', holeFilme);
+
 
   /* --- Fächer ------------------------------------------------------------ */
   /* Auf dem Telefon ist das Fenster schmal: enger fächern, sonst ragen die
@@ -434,7 +512,7 @@
   var szene = null;
   function setzeSzene(t) {
     var s = t < V + 0.55 ? -1 : 0;
-    for (var n = 1; n < N; n++) if (t >= n + 0.66 + V) s = n;
+    for (var n = 1; n < N; n++) if (t >= start(n) + 0.31) s = n;
     if (t >= F + 0.3) s = N;
     if (s === szene) return;
     szene = s;
@@ -442,12 +520,6 @@
     var tint = s >= 0 && s < N ? panes[s].getAttribute('data-tint') : '';
     if (tint) vw.style.setProperty('--vw-tint', tint);
     else vw.style.removeProperty('--vw-tint');
-    /* Die gezeigte Beispielseite spielt ihre kleine Handlung ab: durch
-       die Tür gehen, losfahren, die Dose öffnen, das nächste Glas holen. Klasse weg und
-       wieder dran startet sie neu. */
-    panes.forEach(function (p, i) {
-      p.classList.toggle('is-act', i === s);
-    });
     knoepfe.forEach(function (b) {
       var n = +b.getAttribute('data-vw-go');
       b.classList.toggle('is-on', s === N || n === s);
@@ -495,7 +567,7 @@
   knoepfe.forEach(function (b) {
     b.addEventListener('click', function () {
       var n = +b.getAttribute('data-vw-go');
-      var t = n + 1.0 + V;
+      var t = n ? start(n) + WISCH + 0.55 : V + 1.5;
       var y = st.start + (st.end - st.start) * (t / tl.duration());
       if (window.lenis) window.lenis.scrollTo(y, { duration: 1.2 });
       else window.scrollTo({ top: y, behavior: 'smooth' });
@@ -537,11 +609,12 @@
     if (window.scrollY > 4) tl.progress(st.progress);
     /* Sonst bleibt das Raster über der Beispielseite liegen. */
     if (moos) moos.scroll(polster.p);
+    filme.forEach(function (f) { f.zeige(); });
   }
   if (document.readyState === 'complete') ankommen();
   else window.addEventListener('load', ankommen);
 
-  window.__vw = { tl: tl, st: st };
+  window.__vw = { tl: tl, st: st, start: start, D: D, F: F };
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {

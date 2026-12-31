@@ -7,8 +7,11 @@ Danach `?v=` von `chat.js` in allen HTML-Dateien und `V` in `chat.js` erhöhen.
 
 ## KI dazuschalten
 
-1. In der Claude Console (platform.claude.com) ein Konto mit Guthaben und **Ausgabenlimit** anlegen, dort einen API-Schlüssel erzeugen.
-2. Bei Hostinger im Dateimanager **eine Ebene über `public_html`** die Datei `mwa-chat-config.php` anlegen:
+1. **Konto:** platform.claude.com öffnen und registrieren. Das ist ein eigenes Konto, getrennt von claude.ai.
+2. **Guthaben:** unter Billing (platform.claude.com/spending/billing) Guthaben kaufen, mindestens 5 Dollar.
+3. **Ausgabenlimit:** unter platform.claude.com/spending/spend-limits bei "Monthly spend limit" zum Beispiel 20 Dollar setzen. Danach stoppt die KI, und der Assistent antwortet wieder aus der festen Liste.
+4. **Schlüssel:** unter platform.claude.com/keys/api-keys "Create key". Er wird nur einmal angezeigt. Nicht in Chats, Mails oder das Repository kopieren.
+5. **Hostinger:** im Dateimanager **eine Ebene über `public_html`** die Datei `mwa-chat-config.php` anlegen:
 
 ```php
 <?php
@@ -21,10 +24,12 @@ return [
 ];
 ```
 
-3. Vorher Auftragsverarbeitung mit Anthropic klären und diesen Absatz in `datenschutz.html` unter „Assistent“ ergänzen (rechtlich prüfen lassen):
+Kosten je Antwort, grob gerechnet (Preise vom 2026-12-31): Opus etwa 1 bis 6 Cent, Haiku deutlich unter 1 Cent.
+
+6. Vorher Auftragsverarbeitung mit Anthropic klären und diesen Absatz in `datenschutz.html` unter „Assistent“ ergänzen (rechtlich prüfen lassen):
 
 > Wenn du dem Assistenten eine Frage stellst, übertragen wir sie zusammen mit den letzten Nachrichten des Gesprächs über unseren Server an die Claude API von Anthropic. Dort wird die Antwort erzeugt. Dabei können Daten in die USA übermittelt und beim Anbieter bis zu 30 Tage gespeichert werden. Deine IP-Adresse geben wir nicht weiter. Bitte schreib nichts Vertrauliches in den Chat.
 
-4. `https://mathew-webagency.de/chat.php` aufrufen: Es muss `{"ki":true}` erscheinen.
+7. `https://mathew-webagency.de/chat.php` aufrufen: Es muss `{"ki":true}` erscheinen.
 
 `chat.php` wurde lokal nicht ausgeführt, weil auf dem Mac kein PHP installiert ist. Nach dem ersten Hochladen testen.

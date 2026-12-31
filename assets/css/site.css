@@ -10,16 +10,14 @@
 /* --- Fonts ---------------------------------------------------------------- */
 /* Selbst gehostet: kein Google-Fonts-CDN (DSGVO) und keine externe Abhängigkeit. */
 
-/* Big Shoulders Display, variabel (Gewicht 100-900). Eine schmale Grotesk
-   aus der Tradition von Schildern und Fahrzeugbeschriftung, also aus genau
-   der Welt, in der unsere Kunden arbeiten: so steht der Name eines Betriebs
-   auf dem Transporter. Ueberschriften laufen in Versalien, Gewicht 800. */
+/* Cabinet Grotesk (ITF Free Font License), variabel. Rund und offen wie
+   das "Mathew" im Logo. Traegt Ueberschriften und Wortmarke. */
 @font-face {
-  font-family: 'Big Shoulders Display';
+  font-family: 'Cabinet Grotesk';
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url('../fonts/big-shoulders-display-latin.woff2') format('woff2');
+  src: url('../fonts/cabinet-grotesk.woff2') format('woff2');
 }
 /* Schibsted Grotesk, variabel (Gewicht 400-900). Eine kraeftige Zeitungs-
    Grotesk: sachlich, offen, mit festem Strich. Steht neben der schmalen
@@ -113,7 +111,7 @@
   --r-pill: 999px;
 
   /* Typo */
-  --display: 'Big Shoulders Display', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --display: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --body: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   /* Beschriftungen laufen in der Fließtextschrift. Es gibt keine dritte
      Schrift mehr in unserer eigenen Oberfläche: die Spalte trägt die
@@ -124,12 +122,10 @@
   /* Die Tischlerei Brinkmann setzt ihre eigene Schrift. */
   --bk-font: 'Anybody', 'Arial Black', 'Helvetica Neue', sans-serif;
 
-  /* Eine schmale Versalie braucht rund ein Viertel mehr Grad als eine
-     normal laufende Schrift, um dieselbe Fläche zu tragen. */
-  --t-display-xl: clamp(3.2rem, 10vw, 8.5rem);
-  --t-display-l: clamp(2.7rem, 6.4vw, 5.2rem);
-  --t-display-m: clamp(2.1rem, 4.2vw, 3.3rem);
-  --t-h3: clamp(1.5rem, 2.4vw, 2rem);
+  --t-display-xl: clamp(2.4rem, 7vw, 6rem);
+  --t-display-l: clamp(2.1rem, 4.8vw, 3.9rem);
+  --t-display-m: clamp(1.8rem, 3.3vw, 2.7rem);
+  --t-h3: clamp(1.3rem, 1.8vw, 1.6rem);
   --t-lead: clamp(1.1rem, 1.55vw, 1.4rem);
   --t-body: 1.125rem;
   --t-small: 1rem;
@@ -190,14 +186,9 @@ h2,
 h3,
 h4 {
   font-family: var(--display);
-  /* Versalien in Gewicht 800, so wie ein Betrieb auf dem Firmenwagen steht.
-     Eine schmale Grotesk braucht keinen Engstand; eine Spur Luft hält die
-     Versalien bei großen Graden auseinander. Der Zeilenfall ist eng, weil
-     Versalien keine Unterlängen haben, die kollidieren könnten. */
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.005em;
-  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
   margin: 0;
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -659,10 +650,9 @@ a:not([class]):focus-visible {
   align-items: center;
   gap: 0.6rem;
   font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.3rem;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
 }
 /* M-Monogramm. In em bemessen, damit es der Wortmarke folgt: im Header
    steht sie auf 1.0625rem, im Footer auf 1.25rem. Die Marke ist breiter
@@ -692,17 +682,33 @@ a:not([class]):focus-visible {
   opacity: 0.88;
   transition: opacity 0.3s, background 0.3s;
 }
+.nav a {
+  position: relative;
+}
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gruen);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.25s var(--ease);
+}
 .nav a:hover,
 .nav a[aria-current='page'] {
   opacity: 1;
-  /* background-color statt der Kurzform: background hätte den Marker
-     aus der Link-Grundregel mitgelöscht und durch eine graue Fläche
-     aus currentColor ersetzt. */
-  background-color: color-mix(in srgb, var(--gruen) 14%, transparent);
+  background: none;
 }
-.hdr.on-dark .nav a:hover,
-.hdr.on-dark .nav a[aria-current='page'] {
-  background-color: color-mix(in srgb, var(--gruen-hell) 20%, transparent);
+.nav a:hover::after,
+.nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+.hdr.on-dark .nav a::after {
+  background: var(--gruen-hell);
 }
 
 .hdr__cta {
@@ -773,15 +779,26 @@ a:not([class]):focus-visible {
 .mnav__list a {
   display: block;
   font-family: var(--display);
-  font-size: clamp(2rem, 8vw, 2.6rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1;
-  padding: 0.35rem 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  padding: 0.7rem 0;
   /* Die Marker-Regel für Textlinks zieht Links um 0.14em nach links; hier
      gibt es keinen Innenabstand, der das ausgleicht. */
   margin-inline: 0;
-  border-bottom: 1px solid var(--line-ink);
+}
+.mnav__list small {
+  display: block;
+  margin-top: 0.1rem;
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--on-ink-dim);
+}
+.mnav__list a[aria-current='page'] {
+  color: var(--gruen-hell);
 }
 .mnav__foot {
   display: grid;
@@ -821,8 +838,8 @@ a:not([class]):focus-visible {
 .hero__h {
   /* Die schmale Versalie braucht Grad, um zu tragen: bei gleicher Breite
      passt fast doppelt so viel Größe hinein wie bei der alten Antiqua. */
-  font-size: clamp(3.4rem, 9.5vw, 7.6rem);
-  line-height: 0.9;
+  font-size: clamp(2.4rem, 6.6vw, 5.4rem);
+  line-height: 1;
   max-width: 17ch;
 }
 
@@ -965,9 +982,8 @@ a:not([class]):focus-visible {
   transform-origin: 0 0;
   will-change: transform, opacity;
   font-family: var(--display);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.005em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   visibility: hidden;
 }
@@ -1983,8 +1999,8 @@ a:not([class]):focus-visible {
 }
 .step__no b {
   font-family: var(--display);
-  font-size: clamp(2.4rem, 6vw, 4rem);
-  font-weight: 800;
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  font-weight: 700;
   line-height: 0.8;
   color: var(--gruen-hell);
 }
@@ -2187,16 +2203,6 @@ a:not([class]):focus-visible {
   justify-items: start;
   max-width: 44ch;
 }
-.tp__icon {
-  width: 2.6rem;
-  height: 2.6rem;
-  fill: none;
-  stroke: var(--gruen-hell);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  overflow: visible;
-}
 .tp h2 {
   font-size: clamp(2.2rem, 5.2vw, 4rem);
   line-height: 0.95;
@@ -2208,7 +2214,8 @@ a:not([class]):focus-visible {
 }
 .tp__body .tp__part {
   font-family: var(--label);
-  font-size: var(--t-label);
+  font-size: 1.0625rem;
+  font-weight: 600;
   color: var(--gruen-hell);
 }
 .tp__dur {
@@ -3054,8 +3061,12 @@ a:not([class]):focus-visible {
   .tenet {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   }
-  .tp {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .track__grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    row-gap: clamp(1.75rem, 5vh, 3.5rem);
+  }
+  .rail {
+    grid-column: 1 / -1;
   }
   .ftr__top {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
@@ -3325,4 +3336,372 @@ a:not([class]):focus-visible {
   .track.is-live .track__static {
     display: block;
   }
+}
+
+/* --- Frage an die KI-Suche (Startseite) --------------------------------- */
+.frag {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.frag__text {
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+}
+.frag__text .lead {
+  color: var(--on-ink);
+  max-width: 40ch;
+}
+.ki {
+  margin: 0;
+}
+.ki__fenster {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.1rem, 2.6vw, 2rem);
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--on-paper);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+}
+.ki__frage {
+  justify-self: end;
+  max-width: 88%;
+  padding: 0.75rem 1.1rem;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--gruen);
+  color: #fff;
+}
+.ki__antwort {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 94%;
+}
+.ki__quelle {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.7rem;
+  border-radius: 14px;
+  background: #fff;
+}
+.ki__quelle img {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.ki__quelle b,
+.ki__quelle small {
+  display: block;
+  line-height: 1.35;
+}
+.ki__quelle small {
+  font-size: 0.9rem;
+  color: var(--on-paper-dim);
+}
+.ki__ruf {
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.ki figcaption {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  color: var(--on-ink-dim);
+  max-width: 56ch;
+}
+.ki.ist-wartend :is(.ki__frage, .ki__antwort > p, .ki__quelle) {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.ki.ist-an :is(.ki__frage, .ki__antwort > p, .ki__quelle) {
+  opacity: 1;
+  transform: none;
+}
+.ki.ist-an .ki__antwort > p { transition-delay: 0.75s; }
+.ki.ist-an .ki__quelle { transition-delay: 1.15s; }
+@media (max-width: 479px) {
+  .ki__quelle { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  .ki__quelle img { width: 3.4rem; height: 3.4rem; }
+  .ki__ruf { grid-column: 1 / -1; text-align: center; }
+}
+
+/* --- Auffindbarkeit im Detail, Zusatzleistungen (Leistungen) ------------ */
+.wege {
+  display: grid;
+  gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+.weg h3 {
+  color: var(--gruen-hell);
+  margin-bottom: 0.7rem;
+}
+.weg p {
+  color: var(--on-ink);
+  line-height: 1.6;
+}
+.wege__ehrlich {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  color: var(--on-ink-dim);
+}
+.dazu {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+.dazu__liste {
+  display: grid;
+  gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+  margin: 0;
+}
+.dazu dt {
+  font-family: var(--display);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+.dazu dd {
+  margin: 0;
+  color: var(--on-ink-dim);
+  max-width: 40ch;
+}
+
+/* --- Über uns ----------------------------------------------------------- */
+.wir {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.wir__text {
+  display: grid;
+  gap: 1.2rem;
+}
+.wir__bild {
+  margin: 0;
+}
+.wir__bild a {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+.wir__bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--ease);
+}
+@media (hover: hover) {
+  .wir__bild a:hover img { transform: scale(1.025); }
+}
+.wir__bild figcaption {
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+  color: var(--on-paper-dim);
+}
+
+/* --- Ablauf: Eine Seite entsteht ---------------------------------------- */
+.bau {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 44rem;
+  justify-self: end;
+  padding-right: 7%;
+}
+.bau__fenster {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fbfaf5;
+  box-shadow: 0 30px 60px -36px rgba(30, 39, 24, 0.5);
+}
+.bau__leiste {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  color: #55604c;
+}
+.bau__leiste i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #d5d3c5;
+}
+.bau__url {
+  display: grid;
+  margin-left: 0.6rem;
+}
+.bau__url span {
+  white-space: nowrap;
+  grid-area: 1 / 1;
+  transition: opacity 0.4s var(--ease);
+}
+.bau__url span + span { opacity: 0; }
+.bau__leiste b {
+  margin-left: auto;
+  padding: 0.1rem 0.65rem;
+  border-radius: var(--r-pill);
+  background: #3b6526;
+  color: #fff;
+  font-weight: 600;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.bau__flaeche {
+  position: relative;
+  aspect-ratio: 16 / 10.4;
+  overflow: hidden;
+  background: #f1efe4;
+}
+.bau__flaeche > * {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s var(--ease), clip-path 0.9s var(--ease);
+}
+.bau__notiz {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0 9%;
+  list-style: none;
+}
+.bau__notiz li {
+  padding: 0.7rem 1.1rem;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  color: #1e2718;
+  font-size: clamp(0.9rem, 1.25vw, 1.15rem);
+}
+.bau__notiz li:nth-child(2) { margin-left: 9%; }
+.bau__notiz li:nth-child(3) { margin-left: 3%; background: #c9d56e; }
+.bau__skizze {
+  opacity: 0;
+}
+.bau__skizze i {
+  position: absolute;
+  border: 2px dashed #a9ad98;
+  border-radius: 8px;
+}
+.bau__skizze i:nth-child(1) { left: 5%; right: 5%; top: 6%; height: 9%; }
+.bau__skizze i:nth-child(2) { left: 5%; width: 42%; top: 22%; height: 40%; }
+.bau__skizze i:nth-child(3) { right: 5%; width: 44%; top: 22%; height: 40%; }
+.bau__skizze i:nth-child(4) { left: 5%; width: 42%; bottom: 6%; height: 25%; }
+.bau__skizze i:nth-child(5) { right: 5%; width: 44%; bottom: 6%; height: 25%; }
+.bau__seite {
+  clip-path: inset(0 100% 0 0);
+}
+.bau__seite img,
+.bau__handy img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1.4s var(--ease);
+}
+.bau__handy {
+  position: absolute;
+  right: 0;
+  bottom: 1.2rem;
+  width: 21%;
+  aspect-ratio: 9 / 18;
+  overflow: hidden;
+  border: 5px solid #1e2718;
+  border-radius: 20px;
+  background: #1e2718;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s 0.25s var(--ease), transform 0.6s 0.25s var(--ease);
+}
+.bau__chat {
+  position: absolute;
+  left: -3%;
+  bottom: 12%;
+  display: grid;
+  gap: 0.45rem;
+  font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+}
+.bau__chat p {
+  justify-self: start;
+  padding: 0.6rem 1rem;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  color: #1e2718;
+  box-shadow: 0 14px 30px -16px rgba(30, 39, 24, 0.5);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.bau__chat p + p {
+  justify-self: end;
+  margin-left: 3rem;
+  border-radius: 14px 14px 4px 14px;
+  background: #3b6526;
+  color: #fff;
+}
+.bau figcaption {
+  margin-top: 0.8rem;
+  font-size: 0.875rem;
+  color: var(--on-paper-dim);
+}
+.bau:not([data-phase='1']) .bau__notiz { opacity: 0; }
+.bau[data-phase='2'] .bau__skizze { opacity: 1; }
+.bau[data-phase='2'] .bau__seite { clip-path: inset(0 50% 0 0); }
+.bau:is([data-phase='3'], [data-phase='4'], [data-phase='5']) .bau__seite { clip-path: inset(0 0 0 0); }
+.bau:is([data-phase='3'], [data-phase='4'], [data-phase='5']) .bau__handy { opacity: 1; transform: none; }
+.bau:is([data-phase='4'], [data-phase='5']) .bau__url span { opacity: 0; }
+.bau:is([data-phase='4'], [data-phase='5']) .bau__url span + span { opacity: 1; }
+.bau:is([data-phase='4'], [data-phase='5']) .bau__leiste b { opacity: 1; transform: none; }
+.bau[data-phase='5'] .bau__seite img { transform: translateY(-22%); }
+.bau[data-phase='5'] .bau__chat p { opacity: 1; transform: none; transition-delay: 0.35s; }
+.bau[data-phase='5'] .bau__chat p + p { transition-delay: 1s; }
+
+/* Handy: klebt unter dem Kopf, die Liste läuft darunter durch. */
+.track__static .bau {
+  position: sticky;
+  top: calc(var(--hdr-h) - 1rem);
+  z-index: 3;
+  max-width: none;
+  justify-self: stretch;
+  width: auto;
+  margin: 0 -0.75rem 1rem;
+  padding: 1.4rem 1.5rem 0.7rem 0.75rem;
+  background: var(--paper);
+}
+.track__static .bau__flaeche { aspect-ratio: 16 / 8.6; max-height: 25svh; width: 100%; }
+.track__static .bau__chat { left: 4%; bottom: 22%; }
+.track__static .bau__leiste { padding: 0.4rem 0.8rem; font-size: 0.8125rem; line-height: 1.5; }
+.track__static .bau__notiz { gap: 0.45rem; padding: 0 5%; }
+.track__static .bau__notiz li { padding: 0.4rem 0.8rem; font-size: 0.875rem; line-height: 1.35; }
+.track__static .bau__notiz li:nth-child(2) { margin-left: 5%; }
+.track__static .bau__handy { border-width: 3px; border-radius: 12px; bottom: 2.6rem; }
+.track.is-live .track__static .bau { display: none; }
+@media (max-height: 560px) {
+  .track__static .bau { position: relative; top: 0; }
+}
+
+@media (min-width: 720px) {
+  .wege { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dazu__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .frag { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .wir { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .dazu { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+}
+
+/* Helle Kästen auf dunklem Band: ohne den Leseschatten des Bandes. */
+.ki__fenster *,
+.bau * {
+  text-shadow: none !important;
 }
