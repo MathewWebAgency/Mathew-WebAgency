@@ -1,6 +1,6 @@
 # Mathew WebAgency
 
-> Mathew WebAgency ist eine junge Agentur aus Selm (Kreis Unna, NRW). Sie sorgt für die Auffindbarkeit von Betrieben bei Google (SEO) und in KI-Suchen wie ChatGPT (GEO), baut dafür Websites nach Maß und betreut sie danach weiter. Für Handwerk, Praxen, Gastronomie, Kanzleien, Industrie und Dienstleister.
+> Mathew WebAgency ist eine junge Agentur aus Selm (Kreis Unna, NRW). Sie sorgt für die Auffindbarkeit von Betrieben bei Google (SEO) und in KI-Suchen wie ChatGPT, Claude und Gemini (GEO), baut dafür Websites nach Maß und betreut sie danach weiter. Für Handwerk, Praxen, Gastronomie, Kanzleien, Industrie und Dienstleister.
 
 ## Fakten
 

@@ -250,7 +250,7 @@
         gestartet = true;
         lauf();
       };
-      document.fonts.load("700 1em 'Cabinet Grotesk'").then(los, los);
+      document.fonts.load("700 1em 'Mona Sans'").then(los, los);
       setTimeout(los, 600);
     } else {
       lauf();
@@ -351,12 +351,15 @@
     var schritte = [].slice.call(liste.querySelectorAll('.step'));
     if (!schritte.length) return;
 
-    /* Auf dem Handy steht die entstehende Seite über der Liste und
-       wächst mit jedem Schritt mit. */
-    var vorbild = document.querySelector('.track__stage .bau'), bau = null;
+    /* Auf schmalen Schirmen bekommt jeder Schritt sein eigenes Bild. */
+    var vorbild = document.querySelector('.track__stage .bau');
     if (vorbild) {
-      bau = vorbild.cloneNode(true);
-      liste.parentNode.insertBefore(bau, liste);
+      schritte.forEach(function (el, i) {
+        var bild = vorbild.cloneNode(true), text = bild.querySelector('figcaption');
+        bild.setAttribute('data-phase', i + 1);
+        if (i !== 1 && text) text.remove();
+        el.querySelector('.step__body').appendChild(bild);
+      });
     }
 
     var grund = document.createElement('span');
@@ -372,7 +375,6 @@
       schritte.forEach(function (el) {
         el.classList.add('is-on');
       });
-      if (bau) bau.setAttribute('data-phase', 5);
       return;
     }
 
@@ -395,7 +397,6 @@
         el.classList.toggle('is-on', er.top < marke);
         if (er.top < marke) an++;
       });
-      if (bau) bau.setAttribute('data-phase', Math.max(1, an));
     }
 
     function beiScroll() {
@@ -667,7 +668,7 @@
           '<strong>' + b.title + '</strong><p>' + b.text + '</p>' +
           (b.cta
             ? '<a class="btn rb__cta" href="/kontakt.html">' + b.cta +
-              ' <span class="btn__arrow" aria-hidden="true">→</span></a>'
+              ' <span class="btn__arrow" aria-hidden="true"><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10M7 17 17 7"/></svg></span></a>'
             : '');
       }
     }

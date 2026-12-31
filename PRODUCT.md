@@ -79,6 +79,12 @@ Entwurf gesehen hat.
 
 ## Operating Context
 
+Vorgaben vom Inhaber (2026-12-31, nachmittags): Der Monatsbetrag wird weder auf der Website noch
+im Chat genannt, das klärt das Gespräch. Footer-Spruch bleibt „Wir machen aus deiner Website
+deinen stärksten Mitarbeiter." Menüpunkte mit Hülle statt Unterstreichung, Pfeile schräg nach
+oben. FAQ kurz halten, Spezielles beantwortet der Assistent. Bei KI-Suchen immer auch Claude
+nennen. Irodion nicht auf „Über uns". Texte müssen klingen, wie man am Telefon spricht.
+
 Fakten vom Inhaber (2026-12-31): Team Kian und Aaron, junge Firma, keine Firmengeschichte.
 Fotos folgen (Platz in `ueber-uns.html`, Kommentar FOTOS). Telefonisch rund um die Uhr. Eilig: auch innerhalb einer
 Woche. Kunden bearbeiten ihre Seite nicht selbst. Festpreis bleibt auch bei Mehraufwand.
@@ -175,10 +181,10 @@ zu kühl, und fette Serife plus Rost auf hellem Grund ist der bekannteste
 KI-Look. **Grün darf jetzt mehr als nur Knopf sein**, der Inhaber mag Grüntöne.
 Kein Rost, kein Terrakotta, kein Creme ohne Grünstich.
 
-**Schriften (Stand 2026-12-31):** Überschriften und Wortmarke in **Cabinet Grotesk** 700
-(ITF Free Font License), normale Groß- und Kleinschreibung, passend zum „Mathew" im Logo.
-Text, Knöpfe und Beschriftungen in **Schibsted Grotesk**. Abgelehnt: Big Shoulders Display in
-Versalien („wirkt komisch"). Space Mono nur im Browserrahmen des Beispiels, Archivo nur für die Tischlerei
+**Schriften (Stand 2026-12-31):** Überschriften und Wortmarke in **Mona Sans**, breit
+(Breite 112, Gewicht höchstens 660, SIL OFL, Datei unverändert). Text in **Schibsted Grotesk**.
+Abgelöst: Cabinet Grotesk (steckt schon in drei Kundenseiten). Abgelehnt: Big Shoulders in
+Versalien. Space Mono nur im Browserrahmen des Beispiels, Archivo nur für die Tischlerei
 Brinkmann. **Abgelehnt und nicht zurückholen:** Instrument Sans, Bricolage
 Grotesque, Source Serif 4, Fraunces (von `impeccable detect` als überstrapazierte
 KI-Schrift gemeldet) und Newsreader (ging mit Fraunces). Alle Schriften selbst
@@ -228,7 +234,7 @@ mit Plausiblem auf.
 und von keiner Seite mehr eingebunden — beide sind entfernt.
 
 **Teilbild und App-Symbole (neu gebaut 2026-09-25, Werkstatt-Look):**
-`og-image.png` (1200x630) zeigt Wortmarke und Hero-Satzpaar in Cabinet Grotesk auf
+`og-image.png` (1200x630) zeigt Wortmarke und Hero-Satzpaar in Mona Sans auf
 Leinen, `icon-512/192`, `apple-touch-icon` und `logo-google` das M in Leinen auf
 Moos, wie das Favicon. Gebaut mit `.claude/render/` (Canvas mit den echten
 Schriften, Anleitung in `LIESMICH.md`). Der alte Weg über qlmanage entfällt.

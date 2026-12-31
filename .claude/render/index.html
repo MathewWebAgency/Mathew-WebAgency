@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Render: Teilbild und Symbole</title>
 <style>
-@font-face{font-family:'Cabinet Grotesk';font-weight:100 900;src:url('/assets/fonts/cabinet-grotesk.woff2') format('woff2')}
+@font-face{font-family:'Mona Sans';font-weight:400 660;font-stretch:112%;src:url('/assets/fonts/mona-sans.woff2') format('woff2')}
 @font-face{font-family:'Schibsted Grotesk';font-weight:400 900;src:url('/assets/fonts/schibsted-grotesk-latin.woff2') format('woff2')}
 body{margin:0;padding:20px;background:#999;display:grid;gap:20px;justify-items:start;font:14px sans-serif}
 canvas{box-shadow:0 2px 12px rgba(0,0,0,.3)}
@@ -15,7 +15,7 @@ canvas{box-shadow:0 2px 12px rgba(0,0,0,.3)}
 <script>
 const M = 'M0.3 0L10.5 0.5L46.2 57.6L46.1 59.4L39.1 70.5L0.2 9.2ZM0.2 20.5L13.2 40.4L13.2 84L0.2 84ZM17 0L31.4 0L49.1 29.6L67.5 0L82.3 0.3L49.8 52.9ZM18.9 50.2L31.1 69.1L30.9 84L18.9 84ZM89.5 0L99.8 0.2L99.8 8.8L52.6 84L46.7 84L41.9 75.8ZM80.8 49.9L81.1 83.8L68.8 84L68.8 68.6ZM99.7 20.2L99.8 84L87 84L87 40.2Z';
 const C = { leinen:'#EDEBE0', moos:'#26341F', oliv:'#1E2718', gruen:'#3B6526', dim:'#5A6150', hell:'#F0EEE3', linie:'rgba(30,39,24,0.18)' };
-const D = "'Cabinet Grotesk'", B = "'Schibsted Grotesk'";
+const D = "'Mona Sans'", B = "'Schibsted Grotesk'";
 
 function canvas(w, h) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -43,10 +43,10 @@ function teilbild() {
 
   // Kopf: Monogramm und Wortmarke
   monogramm(x, R, 58, 44, C.oliv);
-  versal(x, 'Mathew WebAgency', R + 58, 92, 34, C.oliv, 700, -0.01);
+  versal(x, 'Mathew WebAgency', R + 58, 91, 31, C.oliv, 700, -0.01);
 
   // Die These, genau wie im Hero: Behauptung in Olivschwarz, Widerspruch in Moos
-  const px = 98, lh = px * 1.04;
+  const px = 84, lh = px * 1.04;
   let y = 250;
   versal(x, 'Deine Arbeit ist gut.', R, y, px, C.oliv);
   y += lh; versal(x, 'Deine Website sollte', R, y, px, C.gruen);

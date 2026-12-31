@@ -37,7 +37,7 @@ Alle Tokens stehen oben in `assets/css/site.css` unter `:root`.
 
 Schriften (selbst gehostet in `assets/fonts/`):
 
-- **Cabinet Grotesk** (variabel) für Überschriften, in Versalien, Gewicht 800.
+- **Mona Sans** (variabel) für Überschriften, in Versalien, Gewicht 800.
   Eine schmale Grotesk aus der Tradition von Schildern und Fahrzeugbeschriftung.
 - **Karla** (variabel) für Fließtext, Knöpfe und Beschriftungen.
 - **Space Mono** nur im Browserrahmen des Beispiels (`--code`).
