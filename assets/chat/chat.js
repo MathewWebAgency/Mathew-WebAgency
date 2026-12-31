@@ -4,7 +4,7 @@
    Wissen und Suche werden erst beim Öffnen geladen. */
 (function () {
   'use strict';
-  var V = '20261231d';
+  var V = '20261231e';
   var knopf = document.querySelector('[data-chat]');
   if (!knopf || !window.fetch || !window.Promise) return;
   knopf.hidden = false;
