@@ -120,11 +120,10 @@ durchgehend. Der Betrieb heißt „Betrieb", nicht „Unternehmen" oder „Busin
 **Offene Entscheidungen — nicht erfinden, sondern klären:**
 
 - *Preismodell.* Zwei Teile: einmalig für den Aufbau, danach ein fester Monatsbetrag für
-  Hosting, Domain, SSL, Wartung und laufende Auffindbarkeit; monatlich kündbar. Als
-  Größenordnung im Gespräch genannt: rund 1999 € einmalig und 49 € monatlich — **beide
-  Zahlen sind noch nicht final und dürfen nirgends auf der Website erscheinen.** Die Seite
-  verkauft das Modell (ein Betrag statt vier Verträge, ein Ansprechpartner, kündbar), nicht
-  den Preis. Erst wenn der Inhaber die Zahlen freigibt, dürfen sie genannt werden.
+  Hosting, Domain, SSL, Wartung und laufende Auffindbarkeit; nach drei Monaten monatlich kündbar.
+  **Stand 2026-12-31, vom Inhaber:** Für den Aufbau darf der Assistent die Spanne 3.000 bis
+  4.000 € nennen (löst die alte Größenordnung 1999 € ab). Auf den Seiten selbst steht sie
+  noch nicht, das ist offen. Der Monatsbetrag ist nicht festgelegt und wird nirgends genannt.
 - *Kein regionaler Fokus.* Bestätigt: Die Agentur arbeitet bundesweit und vollständig
   aus der Ferne. Sie hat keinen regionalen Zielmarkt und keinen Sitz in Münster.
   Erledigt (Stand 2026-08-10): Sämtliche Ortsbehauptungen sind aus allen zehn Seiten
@@ -134,9 +133,9 @@ durchgehend. Der Betrieb heißt „Betrieb", nicht „Unternehmen" oder „Busin
   nicht mehr, bis das Impressum eine echte hat. Auch der Stufengiebel ist entfallen
   und das Designsystem heißt nicht mehr „Promenadengrün".
 - *Formular.* `kontakt.html` sendet über Formspree.
-- *Assistent (2026-12-30).* Antworten stehen in `.claude/chat/baue_wissen.py`, Einrichtung der
-  KI in `.claude/chat/EINRICHTEN.md`. Ohne Schlüssel läuft er nur im Browser. Er nennt keine
-  Preise und verweist bei Lücken auf WhatsApp. Ändert sich ein Fakt, dort mitziehen.
+- *Assistent (2026-12-31, KI-Modell: Opus, Entscheidung des Inhabers).* Antworten stehen in `.claude/chat/baue_wissen.py`, Einrichtung der
+  KI in `.claude/chat/EINRICHTEN.md`. Ohne Schlüssel läuft er nur im Browser. Er nennt nur die Spanne
+  für den Aufbau und verweist bei Lücken auf WhatsApp. Ändert sich ein Fakt, dort mitziehen.
 - *Referenzen.* Der gesamte Projekt-/Referenzbereich ist auf Wunsch des Inhabers entfernt
   (Seite `referenzen.html`, Startseiten-Sektion, Navigationseinträge, Platzhalter-SVGs).
   Kommt zurück, sobald echte Projekte mit Freigabe vorliegen.
