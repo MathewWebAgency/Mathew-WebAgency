@@ -180,6 +180,10 @@
     /* Zeiger öffnet einen weichen Kreis. */
     function oeffne(px, py, radius) {
       if (!w || aus) return;
+      loch(px, py, radius);
+      starte();
+    }
+    function loch(px, py, radius) {
       var R = radius || zelle * (touch ? 6.5 : 5.2);
       var x0 = Math.max(0, Math.floor((px - R) / zelle));
       var x1 = Math.min(spalten - 1, Math.ceil((px + R) / zelle));
@@ -196,8 +200,9 @@
           if (t > pv[i]) pv[i] = t > 1 ? 1 : t;
         }
       }
-      starte();
     }
+    /* Solange die Maus darüber ruht, bleibt ihr Fleck offen. */
+    var ruht = null;
 
     function schritt(jetzt) {
       var dt = Math.min(0.05, (jetzt - zuletzt) / 1000 || 0.016);
@@ -211,6 +216,10 @@
           if (pv[i] < 0) pv[i] = 0;
           else offen = true;
         }
+      }
+      if (ruht && !aus) {
+        loch(ruht[0], ruht[1]);
+        offen = true;
       }
       zeichnen();
       if (offen) requestAnimationFrame(schritt);
@@ -230,8 +239,13 @@
       var r = canvas.getBoundingClientRect();
       /* Im Vorlauf auf dem Telefon ist das Fenster noch verkleinert. */
       var k = r.width ? canvas.offsetWidth / r.width : 1;
-      oeffne((e.clientX - r.left) * k, (e.clientY - r.top) * k);
+      var px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k;
+      if (e.pointerType === 'mouse') ruht = [px, py];
+      oeffne(px, py);
     }
+    canvas.addEventListener('pointerleave', function () {
+      ruht = null;
+    });
     canvas.addEventListener('pointermove', zeiger, { passive: true });
     canvas.addEventListener('pointerdown', zeiger, { passive: true });
 
@@ -263,6 +277,7 @@
         if (weg !== aus) {
           aus = weg;
           canvas.style.visibility = weg ? 'hidden' : '';
+          if (weg) ruht = null;
         }
         if (!laeuft) zeichnen();
       }
@@ -425,7 +440,7 @@
       hole: function () {
         var selbst = this, name = box.getAttribute('data-film');
         var klein = window.matchMedia('(max-width: 699px)').matches ? '-m' : '';
-        return fetch('/assets/video/hero/' + name + klein + '.mp4?v=20261231').then(function (r) {
+        return fetch('/assets/video/hero/' + name + klein + '.mp4?v=20270101').then(function (r) {
           if (!r.ok) throw 0;
           return r.blob();
         }).then(function (b) {
@@ -477,7 +492,7 @@
   /* Auf dem Telefon ist das Fenster schmal: enger fächern, sonst ragen die
      äußeren Karten aus dem Bild. Mehr Karten stehen enger. */
   var SPREIZ = (schmal ? 11 : 18) * Math.min(1.15, 4 / (N - 1));
-  var KLEIN = (schmal ? 0.47 : 0.5) - Math.max(0, N - 5) * 0.03;
+  var KLEIN = (schmal ? 0.56 : 0.5) - Math.max(0, N - 5) * 0.03;
   var mitte = (N - 1) / 2;
   /* Die verdeckten Seiten sind beim Wischen um 9 % nach links gewichen.
      Solange das Fenster beschneidet, sieht man das nicht; sobald es sich
@@ -494,7 +509,7 @@
       panes[i],
       {
         xPercent: d * SPREIZ,
-        yPercent: Math.abs(d) * 4 - (schmal ? 12 : 9),
+        yPercent: Math.abs(d) * 4 - (schmal ? 6 : 9),
         rotation: d * 5.5,
         scale: KLEIN,
         borderRadius: 18,

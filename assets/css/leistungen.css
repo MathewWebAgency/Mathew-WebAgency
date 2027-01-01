@@ -125,7 +125,7 @@
 }
 @keyframes lszblink { 50% { opacity: 0; } }
 
-/* Der Stadtplan. Straßen und Wasser sind frei gezeichnet. */
+/* Echtes Luftbild: Wolfsburg, Nordkopf und Mittellandkanal. LGLN, CC BY 4.0. */
 .lsz__plan {
   position: relative;
   height: 11.5rem;
@@ -138,19 +138,26 @@
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  /* Der Kanal liegt oben im Bild. */
+  object-position: 50% 0;
 }
-.pl-park { fill: #3d5233; }
-.pl-wasser { fill: none; stroke: #4d7383; stroke-width: 15; }
-.pl-weg { fill: none; stroke: #48593e; stroke-width: 4; }
-.pl-strasse { fill: none; stroke: #66775a; stroke-width: 9; }
+.lsz__plan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 39, 24, 0.22);
+}
 .lsz__nadel {
+  z-index: 1;
   --s: 0.62;
   position: absolute;
   width: 2.6rem;
   height: 2.6rem;
   margin: -3.1rem 0 0 -1.3rem;
   border-radius: 50% 50% 50% 0;
-  background: #aab59c;
+  background: #fbfaf5;
+  box-shadow: -3px 3px 8px rgba(0, 0, 0, 0.45);
   transform: rotate(-45deg) scale(var(--s));
   transform-origin: 0 100%;
   transition: transform 0.7s var(--ease), opacity 0.3s, background 0.4s;
@@ -162,15 +169,16 @@
   border-radius: 50%;
   background: #33422c;
 }
-.lsz__nadel--a { left: 21%; top: 58%; }
+.lsz__nadel--a { left: 15%; top: 84%; }
 .lsz__nadel--b { left: 80%; top: 86%; }
 .lsz__nadel--du {
+  z-index: 2;
   --s: 1.25;
   left: 52%;
   top: 74%;
   background: var(--gruen-hell);
 }
-.lsz--warten:not(.is-oben) .lsz__nadel--du { --s: 0.62; background: #aab59c; }
+.lsz--warten:not(.is-oben) .lsz__nadel--du { --s: 0.62; background: #fbfaf5; }
 .lsz--warten:not(.is-treffer) .lsz__nadel {
   opacity: 0;
   transform: translateY(-2.5rem) rotate(-45deg) scale(var(--s));
@@ -216,7 +224,8 @@
   min-width: 0;
 }
 .lsz__t strong,
-.lsz__t small { text-shadow: none; }
+.lsz__t small,
+.lsz__ruf { text-shadow: none; }
 .lsz__t strong { font-size: 1rem; font-weight: 700; line-height: 1.25; }
 .lsz__t small { font-size: 0.82rem; color: var(--on-ink-dim); transition: color 0.6s; }
 .lsz__ruf {

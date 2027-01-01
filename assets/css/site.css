@@ -733,26 +733,23 @@ a:not([class]):focus-visible {
   cursor: pointer;
   position: relative;
 }
+/* Von der Mitte aus gesetzt: Die Abstände zum Kreis sind links und rechts,
+   oben und unten gleich, auch mit Rahmen. */
 .burger span {
   position: absolute;
-  left: 13px;
-  width: 18px;
+  left: 50%;
+  top: 50%;
+  width: 20px;
   height: 2px;
+  margin: -1px 0 0 -10px;
+  border-radius: 1px;
   background: currentColor;
-  transition: transform 0.35s var(--ease), opacity 0.2s;
+  transition: transform 0.3s var(--ease);
 }
-.burger span:nth-child(1) {
-  top: 18px;
-}
-.burger span:nth-child(2) {
-  top: 24px;
-}
-.burger[aria-expanded='true'] span:nth-child(1) {
-  transform: translateY(3px) rotate(45deg);
-}
-.burger[aria-expanded='true'] span:nth-child(2) {
-  transform: translateY(-3px) rotate(-45deg);
-}
+.burger span:nth-child(1) { transform: translateY(-4px); }
+.burger span:nth-child(2) { transform: translateY(4px); }
+.burger[aria-expanded='true'] span:nth-child(1) { transform: rotate(45deg); }
+.burger[aria-expanded='true'] span:nth-child(2) { transform: rotate(-45deg); }
 
 /* Mobiles Menü */
 .mnav {
@@ -765,6 +762,9 @@ a:not([class]):focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   clip-path: inset(0 0 100% 0);
   /* Geschlossen auch unsichtbar, nicht nur weggeschnitten: sonst liegt die
      dunkle Fläche für Prüfwerkzeuge hinter dem durchsichtigen Kopf. Die
@@ -779,29 +779,57 @@ a:not([class]):focus-visible {
   transition: clip-path 0.6s var(--ease), visibility 0s linear 0s;
   pointer-events: auto;
 }
+/* Große Namen, die nacheinander aus ihrer Zeile hochsteigen. Rechts der
+   Pfeil, die offene Seite steht in Flechtengrün. */
+.mnav__list {
+  display: grid;
+  gap: 0.2rem;
+}
+.mnav__list li { overflow: hidden; }
 .mnav__list a {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   font-family: var(--display);
-  font-size: 1.9rem;
+  font-size: min(12vw, 7.4svh, 3.8rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  padding: 0.7rem 0;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  padding: 0.2em 0;
   /* Die Marker-Regel für Textlinks zieht Links um 0.14em nach links; hier
      gibt es keinen Innenabstand, der das ausgleicht. */
   margin-inline: 0;
+  transform: translateY(105%);
+  transition: transform 0.55s var(--ease), color 0.2s;
 }
-.mnav__list small {
-  display: block;
-  margin-top: 0.1rem;
-  font-family: var(--body);
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--on-ink-dim);
+.mnav.is-open .mnav__list a { transform: none; }
+.mnav.is-open .mnav__list li:nth-child(1) a { transition-delay: 0.12s, 0s; }
+.mnav.is-open .mnav__list li:nth-child(2) a { transition-delay: 0.17s, 0s; }
+.mnav.is-open .mnav__list li:nth-child(3) a { transition-delay: 0.22s, 0s; }
+.mnav.is-open .mnav__list li:nth-child(4) a { transition-delay: 0.27s, 0s; }
+.mnav__list .pfeil {
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  color: var(--gruen-hell);
+  transition: transform 0.25s var(--ease);
 }
+.mnav__list a:active,
 .mnav__list a[aria-current='page'] {
   color: var(--gruen-hell);
+}
+.mnav__list a:active .pfeil { transform: translate(0.12em, -0.12em); }
+.mnav__foot {
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.mnav.is-open .mnav__foot {
+  opacity: 1;
+  transition-delay: 0.35s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mnav__list a { transform: none; }
 }
 .mnav__foot {
   display: grid;
@@ -811,8 +839,11 @@ a:not([class]):focus-visible {
   color: var(--on-ink-dim);
 }
 .mnav__foot .btn {
-  margin-bottom: 0.9rem;
+  width: 100%;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
 }
+.mnav__foot a:not(.btn) { padding-block: 0.3rem; }
 .mnav__foot a:hover {
   color: var(--gruen-hell);
 }
@@ -2356,6 +2387,8 @@ a:not([class]):focus-visible {
 .faq summary::after {
   content: '';
   flex: none;
+  /* Gedreht ragt das Quadrat über seine Kante. */
+  margin-right: 4px;
   width: 11px;
   height: 11px;
   border-right: 1.5px solid currentColor;
@@ -2950,11 +2983,28 @@ a:not([class]):focus-visible {
    Am Rechner bleiben die Werte, dort stimmt das Verhältnis. */
 @media (max-width: 619px) {
   :root {
-    --t-body: 1.2rem;
-    --t-small: 1.1rem;
+    --t-body: 1.125rem;
+    --t-small: 1.0625rem;
     --t-label: 0.95rem;
-    --t-lead: 1.18rem;
+    --t-lead: 1.1875rem;
+    /* Überschriften deutlich über dem Text, sonst liest sich am Handy
+       alles gleich laut. */
+    --t-display-xl: clamp(1.85rem, 9.4vw, 3rem);
+    --t-display-l: clamp(1.75rem, 8.8vw, 2.8rem);
+    --t-display-m: clamp(1.75rem, 8vw, 2.6rem);
+    --t-h3: clamp(1.35rem, 6vw, 1.7rem);
+    --section-y: 4.5rem;
   }
+  .split { margin-bottom: 1.75rem; }
+  /* Schritt: Nummer und Dauer in einer Zeile, darunter der Text. */
+  .step {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.75rem;
+  }
+  .step__no { grid-area: 1 / 1; }
+  .step__dur { grid-area: 1 / 2; justify-self: end; align-self: center; }
+  .step__body { grid-area: 2 / 1 / auto / -1; }
   /* Auf dem Handy: Titel, dann sofort der Knopf. Die Konditionen stehen
      weiter unten ohnehin (Ablauf, FAQ) und drückten das Erstgespräch aus
      dem ersten Bildschirm. */
@@ -3766,4 +3816,31 @@ a:not([class]):focus-visible {
   .hdr .brand { font-size: 0.95rem; gap: 0.45rem; }
   .btn:has(.btn__lang) { padding-inline: 1rem; }
   .btn:has(.btn__lang) .btn__arrow { display: none; }
+}
+
+/* --- Handy: Fußzeile kompakt, Platz für die Knöpfe unten ---------------- */
+@media (max-width: 619px) {
+  .ftr__top { gap: 1.75rem; padding-bottom: 1.75rem; }
+  .ftr__cols { gap: 1.5rem 1.75rem; }
+  .ftr__cols h2 { margin-bottom: 0.5rem; }
+  .ftr__cols > div:last-child { grid-column: 1 / -1; }
+  .ftr__cols > div:last-child h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ftr__cols > div:last-child ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .ftr__bottom { padding-top: 1.25rem; }
+}
+@media (max-width: 819px) {
+  .ftr { padding-bottom: calc(5.9rem + env(safe-area-inset-bottom)); }
+  .dock .btn { height: 3rem; padding-block: 0; }
+  /* Kontakt: Formular und direkte Wege sind zwei Dinge. */
+  .split__side:has(.direct) { margin-top: 1.75rem; }
+}
+@media (max-width: 359px) {
+  .mnav { padding-top: 5.25rem; padding-bottom: 1.25rem; gap: 1rem; }
+  .mnav__foot .btn { padding-inline: 1.1rem; font-size: 1rem; }
 }

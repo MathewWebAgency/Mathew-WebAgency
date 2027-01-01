@@ -275,3 +275,10 @@ Kein vom Nutzer gesetzter Standard. Aus dem Code ablesbare, bereits gelebte Prax
 an allen Bedienelementen, Screenreader-Textalternative zum Laufband, sichtbarer
 Fokus-Ring, und eine vollständige ruhige Fassung der Baustellen-Animation unter
 `prefers-reduced-motion: reduce`. Dieses Niveau ist der Ausgangspunkt für weitere Arbeit.
+
+## Vorgaben vom 1. Januar 2027
+
+- Die Handyansicht ist mit Abstand am wichtigsten und muss genau sitzen.
+- Mobiles Menü ohne Untertexte: große Namen, Pfeil rechts, offene Seite in Flechtengrün.
+- Auffindbarkeit zeigt ein echtes Luftbild von Wolfsburg (LGLN Niedersachsen, CC BY 4.0). Der Vermerk in der Bildunterschrift ist Pflicht. Pizza- und Pastafoto sind gemeinfrei (Openverse: Public Domain und CC0).
+- Ablauf auf der Startseite kurz, die Einzelheiten stehen nur auf der Ablaufseite.

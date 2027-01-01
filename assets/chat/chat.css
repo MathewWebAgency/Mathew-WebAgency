@@ -45,6 +45,25 @@ body:has(.hdr.menu-auf) .helfer { visibility: hidden; }
   }
   .helfer__k { width: 3rem; height: 3rem; }
   .dock .dock__note { display: none; }
+  /* Steht die Leiste nicht da (Seitenende, Kontakt), bekommen die Knöpfe
+     ihren eigenen Streifen. Sonst lägen sie auf dem Text. */
+  .helfer::before {
+    content: 'Noch Fragen?';
+    position: fixed;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(4.4rem + env(safe-area-inset-bottom));
+    padding: 1.35rem var(--gutter) 0;
+    background: var(--ink);
+    border-top: 1px solid var(--line-ink);
+    color: var(--on-ink);
+    font-weight: 600;
+    line-height: 1.6;
+    pointer-events: none;
+  }
+  body:has(.dock.is-on) .helfer::before { content: none; }
 }
 /* Am Handy und quer gehalten: nichts über dem ersten Bild und dem Formular. */
 @media (max-width: 819px), (max-height: 500px) {
