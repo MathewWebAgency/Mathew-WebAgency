@@ -47,8 +47,7 @@ nicht auf die Seite.
   das ein Risiko ohne Gegenwert. Sobald Kundenprojekte vorzeigbar sind, neu bewerten.
 - **Keine Bewertungen im Schema.** `AggregateRating` und `Review` bleiben draußen, bis es
   echte, nachweisbare Bewertungen gibt.
-- **Kein HSTS.** Bewusste Entscheidung: bindet die Domain verbindlich an HTTPS, ohne
-  nennenswerten Rankingnutzen.
+- **HSTS ist seit 2027-01-02 an** (ein Jahr, nur diese Domain, ohne Subdomains).
 - **Keine Breadcrumbs.** Bei vier Unterseiten und Klicktiefe 1 ist der Nutzen gering, die
   sichtbare Pfadzeile widerspricht dem Layout.
 

@@ -440,7 +440,7 @@
       hole: function () {
         var selbst = this, name = box.getAttribute('data-film');
         var klein = window.matchMedia('(max-width: 699px)').matches ? '-m' : '';
-        return fetch('/assets/video/hero/' + name + klein + '.mp4?v=20270102').then(function (r) {
+        return fetch('/assets/video/hero/' + name + klein + '.mp4?v=20270102b').then(function (r) {
           if (!r.ok) throw 0;
           return r.blob();
         }).then(function (b) {
@@ -482,7 +482,18 @@
      bleiben die Standbilder. */
   function holeFilme() {
     if ((navigator.connection && navigator.connection.saveData) || !window.fetch || !window.URL) return;
-    filme.reduce(function (kette, f) { return kette.then(function () { return f.hole(); }); }, Promise.resolve());
+    if (!filme.length) return;
+    /* Der erste Film sofort, die übrigen erst, wenn jemand wirklich scrollt.
+       Wer nur kurz schaut, lädt so gut 1 MB weniger. */
+    var erster = filme[0].hole(), los = false;
+    function rest() {
+      if (los) return;
+      los = true;
+      window.removeEventListener('scroll', rest);
+      filme.slice(1).reduce(function (kette, f) { return kette.then(function () { return f.hole(); }); }, erster);
+    }
+    if (window.scrollY > 0) rest();
+    else window.addEventListener('scroll', rest, { passive: true });
   }
   if (document.readyState === 'complete') holeFilme();
   else window.addEventListener('load', holeFilme);

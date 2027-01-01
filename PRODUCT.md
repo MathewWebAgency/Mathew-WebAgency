@@ -282,3 +282,8 @@ Fokus-Ring, und eine vollständige ruhige Fassung der Baustellen-Animation unter
 - Mobiles Menü ohne Untertexte: große Namen, Pfeil rechts, offene Seite in Flechtengrün.
 - Auffindbarkeit zeigt ein echtes Luftbild von Wolfsburg (LGLN Niedersachsen, CC BY 4.0). Der Vermerk in der Bildunterschrift ist Pflicht. Pizza- und Pastafoto sind gemeinfrei (Openverse: Public Domain und CC0).
 - Ablauf auf der Startseite kurz, die Einzelheiten stehen nur auf der Ablaufseite.
+
+Entscheidungen vom Inhaber (2027-01-02): Die Beispiele im Hero werden nicht extra
+gekennzeichnet, das sagt die Domain. Deshalb enden erfundene Betriebe immer auf `.example`,
+nie auf einer echten Domain. Laufende KI-Kosten eines Kunden-Chatbots stecken im Monatsbetrag.
+Kian und Aaron teilen sich alles, vom Verkauf bis zur Umsetzung.

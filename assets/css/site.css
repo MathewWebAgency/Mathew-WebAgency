@@ -500,8 +500,10 @@ a:not([class]):focus-visible {
   transition: background 0.2s var(--ease), transform 0.2s var(--ease),
     color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
+@media (hover: hover) {
 .btn:hover {
   --btn-bg: var(--gruen-2);
+}
 }
 .pfeil {
   width: 1.1em;
@@ -546,12 +548,14 @@ a:not([class]):focus-visible {
   --btn-bg: var(--gruen-hell);
   --btn-fg: var(--on-paper);
 }
+@media (hover: hover) {
 .band--ink .btn:not(.btn--ghost):hover,
 .phead .btn:not(.btn--ghost):hover,
 .hdr.on-dark .btn:hover,
 .mnav .btn:hover,
 .dock .btn:hover {
   --btn-bg: #d8e28a;
+}
 }
 
 /* Druck quittieren: der Knopf gibt nach, schnell und ohne Nachlauf. */
@@ -565,25 +569,31 @@ a:not([class]):focus-visible {
   --btn-fg: var(--on-paper);
   border-color: var(--line-paper-stark);
 }
+@media (hover: hover) {
 .btn--ghost:hover {
   --btn-bg: var(--on-paper);
   --btn-fg: var(--paper);
+}
 }
 .band--ink .btn--ghost {
   --btn-fg: var(--on-ink);
   border-color: var(--line-ink);
 }
+@media (hover: hover) {
 .band--ink .btn--ghost:hover {
   --btn-bg: var(--on-ink);
   --btn-fg: var(--ink);
+}
 }
 
 .btn--light {
   --btn-bg: var(--paper-2);
   --btn-fg: var(--ink);
 }
+@media (hover: hover) {
 .btn--light:hover {
   --btn-bg: #fff;
+}
 }
 
 .btn-row {
@@ -606,8 +616,10 @@ a:not([class]):focus-visible {
   background-position: 0 100%;
   transition: background-size 0.4s var(--ease);
 }
+@media (hover: hover) {
 .tlink:hover {
   background-size: 0% 1px;
+}
 }
 .band--ink .tlink {
   color: var(--gruen-hell);
@@ -844,8 +856,10 @@ a:not([class]):focus-visible {
   margin-bottom: 0.7rem;
 }
 .mnav__foot a:not(.btn) { padding-block: 0.3rem; }
+@media (hover: hover) {
 .mnav__foot a:hover {
   color: var(--gruen-hell);
+}
 }
 
 /* --- Hero: das Angebotsblatt -------------------------------------------- */
@@ -2258,9 +2272,11 @@ a:not([class]):focus-visible {
   object-fit: cover;
   transition: transform 0.7s var(--ease);
 }
+@media (hover: hover) {
 .case:hover .case__shot img,
 .case:hover .case__shot svg {
   transform: scale(1.035);
+}
 }
 .case__meta {
   display: flex;
@@ -2386,8 +2402,10 @@ a:not([class]):focus-visible {
 .faq summary::-webkit-details-marker {
   display: none;
 }
+@media (hover: hover) {
 .faq summary:hover {
   color: var(--gruen);
+}
 }
 .faq summary::after {
   content: '';
@@ -2779,8 +2797,10 @@ a:not([class]):focus-visible {
   font-size: var(--t-small);
   color: var(--on-ink-dim);
 }
+@media (hover: hover) {
 .ftr li a:hover {
   color: var(--on-ink);
+}
 }
 .ftr li a {
   --wash: rgba(201, 213, 110, 0.26);
@@ -3582,6 +3602,11 @@ a:not([class]):focus-visible {
   max-width: 40ch;
 }
 .dazu__liste .dazu__gross p { max-width: 58ch; }
+
+/* --- Handy: Antippen ---------------------------------------------------- */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, input { touch-action: manipulation; }
+.check input[type='checkbox'] { width: 24px; height: 24px; }
 
 /* --- Über uns ----------------------------------------------------------- */
 .wir {

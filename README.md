@@ -134,14 +134,11 @@ Weiterleitung auf https und ohne `www`, die Sicherheits-Kopfzeilen und die
 3. In der Google Search Console `sitemap.xml` einreichen
 4. Rich-Results-Test für Start- und Kontaktseite (dort liegt das FAQ-Markup)
 
-**Vor jedem Upload: Cache-Version hochzählen.** `site.css` und `site.js` sind in
-allen HTML-Dateien mit `?v=JJJJMMTT` verlinkt. Ohne Bump bekommen wiederkehrende
-Besucher altes CSS zu neuem HTML serviert – der Browser hält die Dateien sonst
-tagelang. Ein Durchlauf für alle Seiten:
-
-```bash
-sed -i '' 's|site\.css?v=[0-9]*|site.css?v=20260810|g; s|site\.js?v=[0-9]*|site.js?v=20260810|g' *.html
-```
+**Nach jeder CSS- oder JS-Änderung: `python3 .claude/schlank.py`.** Bearbeitet werden
+`assets/css`, `assets/js` und `assets/chat`. Ausgeliefert wird `assets/min` (gleicher Inhalt
+ohne Kommentare). Das Skript baut diese Dateien und setzt die Version in allen HTML-Seiten.
+Ohne den Lauf sieht man die Änderung nicht. Nach neuem Wissen für den Assistenten zusätzlich
+`V` in `assets/chat/chat.js` erhöhen, nach neuen Filmen die Version in `verwandlung.js`.
 
 Die Bibliotheken in `assets/js/` (GSAP, ScrollTrigger, Lenis) ändern sich nicht und
 brauchen keine Version.
