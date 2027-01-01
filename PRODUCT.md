@@ -18,7 +18,7 @@ liegt vor), Fahrschule Kemper (erfunden) sowie ZISCH und Casa Pestello (Beispiel
 der Agentur). Die Leistungsseite zeigt (Stand 2026-12-30) Aufnahmen
 dreier Beispielprojekte der Agentur (Zuschlag Studio, LÜNETTE, Trattoria da Salvo) und in
 der Betreuung die echte Seite irodion-luenen.de. Irodion, ZISCH und Casa Pestello sind Filme der echten Seiten
-(`assets/video/hero/`, aufgenommen mit `.claude/film/film.mjs`), die der Scroll des Besuchers vor und zurück treibt,
+(`assets/video/hero/`, aufgenommen mit `.claude/film/film.mjs`; ZISCH läuft auf Aarons Wunsch auch am Handy seitlich nach rechts), die der Scroll des Besuchers vor und zurück treibt,
 und unter dem Hero steht sichtbar, was Kunde und was Beispiel ist.
 
 Die Situation: Der Betrieb liefert gute Arbeit, hat aber eine Baukasten- oder Alt-Website,

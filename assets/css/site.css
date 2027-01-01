@@ -2200,7 +2200,12 @@ a:not([class]):focus-visible {
   justify-items: start;
   max-width: 44ch;
 }
-.tp h2 {
+.tp .tp__titel {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+  text-wrap: balance;
   font-size: clamp(2.2rem, 5.2vw, 4rem);
   line-height: 0.95;
 }
@@ -2740,13 +2745,13 @@ a:not([class]):focus-visible {
 @media (min-width: 820px) and (max-width: 1099px) {
   .ftr__cols { grid-template-columns: minmax(0, 1fr) auto; justify-content: normal; }
 }
-.ftr__cols h2 {
+.ftr__titel {
   /* Beschriftungen, keine Überschriften im Sinne der Gestaltung: sie
      bleiben in der Textschrift und in normaler Schreibweise. */
   text-transform: none;
   line-height: 1.5;
 }
-.ftr__cols h2 {
+.ftr__titel {
   font-family: var(--label);
   font-size: var(--t-label);
   font-weight: 400;
@@ -3563,20 +3568,20 @@ a:not([class]):focus-visible {
   gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
   margin: 0;
 }
-.dazu dt {
+.dazu h3 {
   font-family: var(--display);
   font-size: var(--t-h3);
   font-weight: 700;
   letter-spacing: -0.02em;
   margin-bottom: 0.35rem;
 }
-.dazu dd {
+.dazu__liste p {
   margin: 0;
   font-size: 1.125rem;
   color: var(--on-paper-dim);
   max-width: 40ch;
 }
-.dazu__gross dd { max-width: 58ch; }
+.dazu__liste .dazu__gross p { max-width: 58ch; }
 
 /* --- Über uns ----------------------------------------------------------- */
 .wir {
@@ -3807,7 +3812,7 @@ a:not([class]):focus-visible {
   .hdr__cta .btn { padding-inline: 1rem; }
   .hdr__cta .btn__arrow { display: none; }
 }
-.ftr__cols h2 { white-space: nowrap; }
+.ftr__titel { white-space: nowrap; }
 @media (max-width: 1099px) {
   .lsz__checks { flex-wrap: wrap; justify-content: flex-start; gap: 0.4rem 0.9rem; }
 }
@@ -3822,9 +3827,9 @@ a:not([class]):focus-visible {
 @media (max-width: 619px) {
   .ftr__top { gap: 1.75rem; padding-bottom: 1.75rem; }
   .ftr__cols { gap: 1.5rem 1.75rem; }
-  .ftr__cols h2 { margin-bottom: 0.5rem; }
+  .ftr__titel { margin-bottom: 0.5rem; }
   .ftr__cols > div:last-child { grid-column: 1 / -1; }
-  .ftr__cols > div:last-child h2 {
+  .ftr__cols > div:last-child .ftr__titel {
     position: absolute;
     width: 1px;
     height: 1px;

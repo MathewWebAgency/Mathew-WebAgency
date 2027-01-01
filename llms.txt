@@ -19,13 +19,13 @@
 - Nicht im Angebot: Apps, Werbeanzeigen, Social Media und Videoproduktion
 - Bezahlung: Bis zum Launch zahlt der Kunde nichts, die Rechnung für den Aufbau kommt nach der Freigabe
 - Betreuung: mindestens drei Monate, danach monatlich zum Monatsende kündbar; die Website gehört dem Kunden
-- Erstgespräch: kostenlos, 15 Minuten per Telefon oder Videocall, um das eigentliche Problem zu erkennen und ehrlich zu beraten, ob sich eine neue Website lohnt
+- Erstgespräch: kostenlos, 15 Minuten per Telefon oder Videocall, danach steht fest, was helfen würde und was es kostet; lohnt sich keine neue Website, wird das gesagt
 - Stand: Januar 2027
 
 ## Seiten
 
-- [Startseite](https://mathew-webagency.de/): Überblick, Beispiel einer Neugestaltung, häufige Fragen
-- [Leistungen](https://mathew-webagency.de/leistungen.html): Websites, Auffindbarkeit und Betreuung im Detail
+- [Startseite](https://mathew-webagency.de/): SEO, GEO, Webdesign und Betreuung im Überblick, häufige Fragen
+- [Leistungen](https://mathew-webagency.de/leistungen.html): Auffindbarkeit (SEO und GEO), Websites, Betreuung, dazu KI-Chatbot, E-Mail-Postfächer, Logo, Onlineshop und Buchungssystem
 - [Ablauf](https://mathew-webagency.de/ablauf.html): vom Erstgespräch bis zum Launch in zwei bis vier Wochen
 - [Über uns](https://mathew-webagency.de/ueber-uns.html): wer dahintersteht und wie gearbeitet wird
 - [Kontakt](https://mathew-webagency.de/kontakt.html): Erstgespräch anfragen, Telefon, WhatsApp, E-Mail

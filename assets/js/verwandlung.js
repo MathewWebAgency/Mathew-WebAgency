@@ -440,7 +440,7 @@
       hole: function () {
         var selbst = this, name = box.getAttribute('data-film');
         var klein = window.matchMedia('(max-width: 699px)').matches ? '-m' : '';
-        return fetch('/assets/video/hero/' + name + klein + '.mp4?v=20270101').then(function (r) {
+        return fetch('/assets/video/hero/' + name + klein + '.mp4?v=20270102').then(function (r) {
           if (!r.ok) throw 0;
           return r.blob();
         }).then(function (b) {
