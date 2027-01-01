@@ -509,9 +509,13 @@
       var hdr = document.querySelector('.hdr');
       var c = R(copy), b = R(stage);
       var oben = Math.min(0, (hdr ? R(hdr).bottom : 80) + 36 - c.top);
-      var hoch = liste ? R(liste).top - c.top : c.height;
+      /* Im flachen Querformat ist die Liste ausgeblendet und misst null. */
+      var hoch = liste && liste.offsetHeight ? R(liste).top - c.top : c.height;
       var s = Math.max(1, Math.min(1.8, (b.bottom - 56 - (c.top + oben)) / hoch,
         (b.right - 64 - c.left) / (h1 ? R(h1).width : c.width)));
+      /* Den freien Platz darunter aufteilen: Der Block steht knapp über der
+         Mitte, nicht oben angeklebt mit Leere darunter. */
+      oben += Math.max(0, b.bottom - 56 - (c.top + oben) - hoch * s) * 0.42;
       w.push([copy, { y: oben, scale: s, transformOrigin: '0 0' }]);
       if (device) w.push([device, { y: b.bottom - R(device).top + 24 }]);
     } else if (schmal && h1) {
