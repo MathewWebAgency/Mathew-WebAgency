@@ -37,7 +37,7 @@ GEO (KI-Suchen wie ChatGPT) stehen überall vorn, dann die Website, dann die Bet
 Keine Garantien, keine erfundenen Zahlen, das Versprechen bleibt bei dem, was wir tun.
 
 Auf Wunsch außerdem: E-Mail-Postfächer mit eigener Domain, Logos, Onlineshops,
-Buchungssysteme. **Nicht:** Apps, Werbeanzeigen, Social Media, Videoproduktion.
+Buchungssysteme, KI-Chatbots für die Website (seit 2027-01-01). **Nicht:** Apps, Werbeanzeigen, Social Media, Videoproduktion.
 
 Diese Website selbst ist das Verkaufsinstrument der Agentur: Sie muss Vertrauen herstellen
 und zu genau einer Handlung führen — dem kostenlosen 15-Minuten-Erstgespräch. Erfolg ist

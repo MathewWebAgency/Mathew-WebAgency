@@ -164,11 +164,6 @@
   outline-offset: 2px;
 }
 
-.vw__note {
-  margin-top: clamp(0.9rem, 2vh, 1.4rem);
-  font-size: 0.85rem;
-  color: var(--on-paper-dim);
-}
 
 /* --- Das Fenster ---------------------------------------------------------- */
 
@@ -306,8 +301,8 @@
     align-items: center;
   }
   .vw.is-live .vw__device {
-    /* Die Breite folgt der freien Höhe: Kopf, Abstände und Hinweis ab. */
-    width: min(100%, calc((100svh - var(--hdr-h) - 10.5rem) * 4 / 3));
+    /* Die Breite folgt der freien Höhe: Kopf und Abstände ab. */
+    width: min(100%, calc((100svh - var(--hdr-h) - 8.5rem) * 4 / 3));
     justify-self: end;
   }
   .vw.is-live .vw__screen {
@@ -345,12 +340,6 @@
   }
   .vw.is-live .vw__list {
     display: none;
-  }
-  .vw__note {
-    font-size: 0.78rem;
-  }
-  .vw.is-live .vw__note {
-    margin-top: 0.6rem;
   }
   .vw__url {
     font-size: 0.66rem;
@@ -675,10 +664,6 @@
     padding-top: calc(var(--hdr-h) + 0.5rem);
   }
   .vw.is-live .vw__device {
-    width: min(100%, calc((100svh - var(--hdr-h) - 6.5rem) * 4 / 3));
-  }
-  .vw__note {
-    margin-top: 0.4rem;
-    font-size: 0.75rem;
+    width: min(100%, calc((100svh - var(--hdr-h) - 5.5rem) * 4 / 3));
   }
 }
